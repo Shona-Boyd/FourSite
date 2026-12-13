@@ -128,6 +128,7 @@ Google Play requires new personal developer accounts to run a closed test with a
 | Finding 12 testers for 14 days | Production release slips | Recruit testers in week 3 |
 | The find phase feels slow without a word list | Players quit before sorting | Week 2 playtest showed it. The word list at a price (FR-15) and points back (FR-16) are the answer. |
 | The name FourSite is taken | Rename late | Search the Play Store and trademarks before week 4 |
+| The random filler letters, or two words side by side, spell an offensive word or phrase by accident | Players are hurt, and the store listing takes a hit | Owner flagged Dec 13; to plan later. Likely a puzzle tool check that reads every line in all eight directions against a blocklist and redraws the filler, run in CI on every puzzle |
 | Puzzle answers leak through the public repo | Spoilers for the whole pack | Keep the pack in a private repo ([ADR 0007](../decisions/0007-private-puzzle-pack.md)) |
 
 ## Open questions
