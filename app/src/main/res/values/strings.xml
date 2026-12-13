@@ -6,6 +6,14 @@
     <string name="greeting">Settle in. This is your time.</string>
     <string name="found_count">%1$d found, %2$d left</string>
     <string name="found_label">found</string>
+    <plurals name="score">
+        <item quantity="one">%1$d point</item>
+        <item quantity="other">%1$d points</item>
+    </plurals>
+    <plurals name="score_label">
+        <item quantity="one">point</item>
+        <item quantity="other">points</item>
+    </plurals>
     <string name="left_label">left</string>
     <string name="grid_description">Letter grid, %1$d by %1$d. Drag across letters, or tap the first and last letter of a word.</string>
     <string name="feedback_found">Found %1$s</string>

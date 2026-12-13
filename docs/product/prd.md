@@ -70,7 +70,7 @@ v1 has no analytics, so the closed test measures success with Play Console data 
 | FR-4 | Keep found words in a tray and highlight them in the grid. | Must |
 | FR-5 | Start the sort phase only when all 16 words are found. | Must |
 | FR-6 | Let the player submit four words as a group and say whether the group is correct. | Must |
-| FR-7 | Score each puzzle from 100: minus 10 per wrong group, minus 15 per hint, minus the word list price (FR-15), plus points back (FR-16). The score stays between 0 and 100. No puzzle ends in a loss. | Must |
+| FR-7 | Score each puzzle from 100: minus 10 per wrong group, minus 15 per hint, minus the word list price (FR-15), plus points back (FR-16). The score stays between 0 and 100 and shows under the found count during play. No puzzle ends in a loss. | Must |
 | FR-8 | Offer a find hint (first letter of an unfound word) and a sort hint (one word and its group's category). | Must |
 | FR-9 | Show a finish screen with points, time, mistakes, and a spoiler-free share text. | Must |
 | FR-10 | Ship one pack of 30 puzzles, unlocked in order, playable offline. | Must |

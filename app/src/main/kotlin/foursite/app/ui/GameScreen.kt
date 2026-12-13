@@ -147,6 +147,7 @@ private fun Playing(
                 ) {
                     Column {
                         FoundCount(found = game.found.size, total = total)
+                        Score(points = game.score)
                         Text(
                             text = state.feedback?.let { feedbackText(it) }.orEmpty(),
                             style = MaterialTheme.typography.bodyMedium,
@@ -222,6 +223,24 @@ private fun FoundCount(found: Int, total: Int) {
         fontWeight = FontWeight.SemiBold,
         color = LocalGameColors.current.muted,
         modifier = Modifier.semantics { contentDescription = spoken },
+    )
+}
+
+/** "87 points", in the same style as the count, so points back shows the moment it lands. */
+@Composable
+private fun Score(points: Int) {
+    val spoken = pluralStringResource(R.plurals.score, points, points)
+    val text = buildAnnotatedString {
+        withStyle(SpanStyle(fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)) { append(points.toString()) }
+        append(" ")
+        append(pluralStringResource(R.plurals.score_label, points))
+    }
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyLarge,
+        fontWeight = FontWeight.SemiBold,
+        color = LocalGameColors.current.muted,
+        modifier = Modifier.padding(top = 2.dp).semantics { contentDescription = spoken },
     )
 }
 
