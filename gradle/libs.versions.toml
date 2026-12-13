@@ -1,9 +1,9 @@
 [versions]
-kotlin = "2.2.20"
-serialization = "1.9.0"
+kotlin = "2.5.0"
+serialization = "1.13.0"
 junit = "5.11.3"
 junit4 = "4.13.2"
-agp = "8.13.0"
+agp = "9.5.3"
 composeBom = "2025.09.00"
 activityCompose = "1.10.1"
 lifecycle = "2.9.0"
@@ -27,6 +27,5 @@ androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-ru
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

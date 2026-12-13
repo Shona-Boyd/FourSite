@@ -1,8 +1,5 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
 
@@ -34,9 +31,7 @@ android {
     }
 }
 
-kotlin {
-    compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
-}
+// Kotlin is built into the Android plugin from 9.0, and its JVM target follows compileOptions.
 
 /**
  * Copies the built puzzles into the app's assets, so the app plays offline and reads exactly the
