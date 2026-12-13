@@ -87,21 +87,23 @@ fun WordGrid(
             .pointerInput(size) {
                 awaitEachGesture {
                     val down = awaitFirstDown()
+                    down.consume()
                     val start = cellAt(down.position)
                     var dragging = false
                     while (true) {
                         val event = awaitPointerEvent()
                         val change = event.changes.firstOrNull { it.id == down.id } ?: break
                         if (!change.pressed) break
+                        // The grid owns every touch that starts on it, from the first pixel of
+                        // movement. Otherwise the page's scroll claims a slow vertical swipe before
+                        // the finger reaches the next letter.
+                        change.consume()
                         val cell = cellAt(change.position)
                         if (!dragging && cell != start) {
                             dragging = true
                             dragStart(start)
                         }
-                        if (dragging) {
-                            drag(cell)
-                            change.consume()
-                        }
+                        if (dragging) drag(cell)
                     }
                     if (dragging) dragEnd() else tap(start)
                 }
