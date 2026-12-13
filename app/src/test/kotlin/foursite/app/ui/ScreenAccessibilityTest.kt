@@ -11,6 +11,7 @@ import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.lifecycle.ViewModelProvider
 import foursite.app.GameViewModel
 import foursite.app.MainActivity
+import foursite.app.PuzzleLibrary
 import foursite.app.ScreenState
 import foursite.core.Phase
 import org.junit.Assert.assertEquals
@@ -45,7 +46,9 @@ class ScreenAccessibilityTest {
         rule.enableAccessibilityChecks()
         rule.waitForIdle()
         viewModel = ViewModelProvider(rule.activity)[GameViewModel::class.java]
-        rule.waitUntil(LOAD_TIMEOUT_MS) { viewModel.state.value is ScreenState.Playing }
+        rule.waitUntil(LOAD_TIMEOUT_MS) { viewModel.state.value !is ScreenState.Loading }
+        val bundled = PuzzleLibrary(rule.activity.assets).names()
+        assertTrue("The puzzle didn't open. Bundled puzzles: $bundled", viewModel.state.value is ScreenState.Playing)
     }
 
     @Test
