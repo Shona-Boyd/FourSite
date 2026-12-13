@@ -2,7 +2,7 @@
 
 An Android puzzle game where 16 words hide in a letter grid with no word list. Find them, then sort them into four groups of four.
 
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+[![CI](https://github.com/Shona-Boyd/word-puzzle-game/actions/workflows/ci.yml/badge.svg)](https://github.com/Shona-Boyd/word-puzzle-game/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/code-MIT-blue)
 
 > **Status:** Week 1 of 4. The game rules and puzzle tool are built and tested. The Android app comes in week 2. See the [release plan](docs/product/prd.md#release-plan).
