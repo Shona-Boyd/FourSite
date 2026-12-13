@@ -88,8 +88,8 @@ As the puzzle author, I want the tool to place my words and fill the grid for me
 As a player, I want the game to keep score fairly and never end in a loss, so that a hard puzzle feels worth finishing.
 
 - The puzzle starts in the find phase and moves to the sort phase after all 16 words are found.
-- A correct group locks in. A wrong group costs 10 points. A hint costs 15 points. The score never drops below 0.
-- A find hint reveals the first letter of an unfound word. A sort hint reveals one word of an unsolved group and its category.
+- A correct group locks in. A wrong group costs 10 points. A hint costs 5 points (15 until Dec 13, 2026). The score never drops below 0.
+- A sort hint reveals one word of an unsolved group and its category. The find phase has no hint (FR-8).
 - After four correct groups, the puzzle is finished.
 
 ### WP-20: Keep puzzle answers out of the public repo
@@ -132,6 +132,41 @@ As a player, I want FourSite to look like its own game and be easy to read in an
 - A found word is marked by an outline and bold letters as well as by color, so color is never the only signal.
 - The look is FourSite's own: its own palette and icon, with no four-color group scheme and no name or art from another game.
 
-## Weeks 3 and 4
+## Week 3: sort, hints, and results
 
-Stories WP-11 to WP-19 get full acceptance criteria at the start of their week, after the previous week's demo and playtest.
+### WP-11: Sort found words into groups
+
+As a player of the game, I want to sort my found words into groups, so that I can start to visualize patterns.
+
+- Sorting starts only when all 16 words are found. The grid gives way to 16 word tiles in a shuffled order.
+- Tapping a tile picks it, and tapping it again unpicks it. At most four tiles are picked at once.
+- A picked tile turns dark and lifts, so picking never relies on color alone.
+- The Check button stays off until four tiles are picked, and says how many more to pick.
+- A correct group becomes a card that names its category, colored by the order it was solved, never by difficulty. A line from the rotating list (FR-17) shows with it.
+- A wrong group costs 10 points and says so. Checking the same four again costs nothing and says they were already tried.
+- Shuffle puts the tiles left in a new order. Clear unpicks every tile.
+- With TalkBack, each tile reads its word and whether it's picked, and the result of each check is read out. The sort screen passes the screen accessibility tests (NFR-9).
+
+### WP-12: Use hints
+
+As a player of the game, I want a hint when I'm stuck, so that I feel like I'm making progress, not getting frustrated.
+
+- During sorting, Hint shows one word from an unsolved group and that group's category.
+- A hint costs 5 points, and the button shows the cost. The score never drops below 0.
+- The hint stays on screen until the player solves a group.
+- When no hints are left, the game says so and takes no points.
+- The find phase has no hint. Show word list (FR-15) is the help there.
+- With TalkBack, a new hint is read out as soon as it appears.
+
+### WP-13: See results and share them
+
+As a player of the game, I want the option to share how I did, so that I can enjoy the experience with my friends.
+
+- After the last group, a results screen shows a headline from the rotating list (FR-17), the score out of 100, the time, the mistakes, the hints used, and the four group cards.
+- Share opens Android's share sheet with icon text: the puzzle title, then ⭐ score, ⏱️ time, ❌ mistakes, and 💡 hints. It never includes words, categories, or a grid of colors.
+- Next puzzle opens the next bundled puzzle. With only one puzzle, the button is Play again.
+- With TalkBack, each result reads as its label and value, like "Time: 4:12". The results screen passes the screen accessibility tests (NFR-9).
+
+## Weeks 3 and 4, still to come
+
+Stories WP-14 to WP-19 get full acceptance criteria at the start of their week, after the previous week's demo and playtest.

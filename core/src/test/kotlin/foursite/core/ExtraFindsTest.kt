@@ -76,11 +76,11 @@ class ExtraFindsTest {
 
     @Test
     fun `extra finds win back points only up to what was lost`() {
-        val hinted = GameState(puzzle).hint().state
-        assertEquals(85, hinted.score)
+        val hinted = GameState(puzzle, hintsUsed = 1)
+        assertEquals(95, hinted.score)
         val outcome = hinted.selectRun()
         assertEquals(SelectionResult.ExtraFind(word, 2), outcome.result)
-        assertEquals(87, outcome.state.score)
+        assertEquals(97, outcome.state.score)
     }
 
     @Test

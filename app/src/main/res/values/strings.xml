@@ -48,7 +48,7 @@
         <item quantity="other">Pick %1$d more</item>
     </plurals>
     <string name="sort_shuffle">Shuffle</string>
-    <string name="sort_hint">Hint (\u221215)</string>
+    <string name="sort_hint">Hint (\u22125)</string>
     <string name="sort_clear">Clear</string>
     <string name="sort_wrong">Not quite. 10 points off.</string>
     <string name="sort_already_tried">You already tried that group, so no points come off.</string>
