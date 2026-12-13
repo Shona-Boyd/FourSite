@@ -83,7 +83,7 @@ The look came out of six rounds of mockups and feedback, from muted first drafts
 
 ## Build and run
 
-Prerequisites: JDK 17 or later and the Android SDK (Android Studio installs it).
+Prerequisites: JDK 21 or later and the Android SDK (Android Studio installs it).
 
 ```
 ./gradlew build                     # compile, test, and lint every module

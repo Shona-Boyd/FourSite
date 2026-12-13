@@ -5,7 +5,7 @@ name: CodeQL
 
 on:
   push:
-    branches: [main]
+    branches: [main, "claude/accessibility-security-checks"]
   pull_request:
   schedule:
     - cron: "17 9 * * 1"
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
       - uses: gradle/actions/setup-gradle@v6
       - uses: github/codeql-action/init@v4
         with:
