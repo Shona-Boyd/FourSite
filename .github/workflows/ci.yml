@@ -2,7 +2,6 @@ name: CI
 
 on:
   push:
-    branches: [main]
   pull_request:
 
 permissions:
@@ -18,7 +17,13 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build and test
+      - name: Build, test, and lint every module
         run: ./gradlew build
       - name: Check every puzzle against the content rules
         run: ./gradlew :tools:checkPuzzles
+      - name: Keep a test build to install on a phone
+        uses: actions/upload-artifact@v4
+        with:
+          name: foursite-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14

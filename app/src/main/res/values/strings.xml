@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FourSite</string>
+    <string name="loading">Loading the puzzle</string>
+    <string name="load_failed">This puzzle couldn\'t be opened. Reinstalling the app should fix it.</string>
+    <string name="found_count">%1$d of %2$d found</string>
+    <string name="grid_description">Letter grid, %1$d by %1$d. Drag across letters, or tap the first and last letter of a word.</string>
+    <string name="feedback_found">Found %1$s</string>
+    <string name="feedback_already_found">You already found that one.</string>
+    <string name="feedback_no_match">That isn\'t one of the hidden words.</string>
+    <string name="feedback_not_a_line">Pick two letters on a straight line.</string>
+    <string name="feedback_first_tap">Now tap the last letter of the word.</string>
+    <string name="tray_empty">Words you find show up here.</string>
+    <string name="all_found_title">You found all 16 words</string>
+    <string name="all_found_body">Next, you\'ll sort them into four groups of four. Sorting arrives in the next build.</string>
+</resources>

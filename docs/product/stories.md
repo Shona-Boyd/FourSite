@@ -98,6 +98,38 @@ As the puzzle author, I want my puzzle pack in a private repo, so that people ca
 - The puzzle tool can check any folder with `-PpuzzlesDir`.
 - The public repo keeps one sample puzzle, so the tools and tests run for anyone who clones it.
 
-## Weeks 2 to 4
+## Week 2: the find phase on a phone
 
-Stories WP-8 to WP-19 get full acceptance criteria at the start of their week, after the previous week's demo and playtest.
+### WP-8: Show the grid and select words on a phone
+
+As a player, I want to find words by dragging across the grid or by tapping two letters, so that I can play one-handed on my phone.
+
+- The grid fills the screen width in portrait, and each letter cell is at least 32 dp wide on a 360 dp wide screen.
+- Given I drag from a letter, when my finger moves, then the selection snaps to the nearest straight line (across, down, or diagonal) and stays inside the grid.
+- Given I tap a letter and then a second letter on a straight line, then the game checks the letters between them. Tapping the first letter again clears it.
+- Given a selection that matches a hidden word, then the word stays marked in the grid and joins the found tray.
+- Given a selection that matches no hidden word, or a word already found, then the selection clears and a short message says why. TalkBack reads the message aloud.
+- The tray shows the found words and a count out of 16, and never shows a word that is still hidden.
+- When all 16 words are found, the screen says that sorting comes next. Sorting itself is WP-11.
+
+### WP-9: Load bundled puzzles
+
+As a player, I want puzzles to come with the app, so that I can play with no connection.
+
+- At build time, the app bundles every built puzzle from `content/puzzles/built`, or from `<puzzlesDir>/built` when the build gets `-PpuzzlesDir`.
+- The app reads puzzles with the same `PuzzleJson` code that the puzzle tool uses, so the two always agree on the format.
+- The app has no network permission, and it opens and plays the first bundled puzzle offline.
+- Given a puzzle file the app can't read, then it shows a message instead of crashing.
+
+### WP-10: Apply the game's own theme, light and dark
+
+As a player, I want FourSite to look like its own game and be easy to read in any light, so that it's comfortable to play at night or outdoors.
+
+- The app follows the phone's light or dark setting. It doesn't take its colors from the phone's wallpaper.
+- Every text color in both themes has at least 4.5 to 1 contrast against its background, and a unit test checks this on every build.
+- A found word is marked by an outline and bold letters as well as by color, so color is never the only signal.
+- The look is FourSite's own: its own palette and icon, with no four-color group scheme and no name or art from another game.
+
+## Weeks 3 and 4
+
+Stories WP-11 to WP-19 get full acceptance criteria at the start of their week, after the previous week's demo and playtest.
