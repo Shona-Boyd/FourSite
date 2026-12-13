@@ -1,0 +1,94 @@
+# User stories
+
+Stories trace back to the [PRD](prd.md) requirements. Each one has acceptance criteria and a target week. When the repo moves to GitHub, each story becomes an issue with the same ID, and each week becomes a milestone.
+
+Sizes are S (half a day or less), M (about a day), and L (two days or more).
+
+## Summary
+
+| ID | Story | Epic | Week | Size | Traces to |
+| --- | --- | --- | --- | --- | --- |
+| WP-1 | Set up the repo, build, and CI | Foundation | 1 | S | Goal 3 |
+| WP-2 | Model a grid and its words | Game logic | 1 | M | FR-1 |
+| WP-3 | Turn a selection into a word | Game logic | 1 | M | FR-2, FR-3 |
+| WP-4 | Define the puzzle file format | Content | 1 | S | FR-12 |
+| WP-5 | Check a puzzle against the content rules | Content | 1 | M | CR-1 to CR-4 |
+| WP-6 | Build a grid from a puzzle file | Content | 1 | L | FR-12, CR-4 |
+| WP-7 | Track game progress and score | Game logic | 1 | M | FR-5 to FR-8 |
+| WP-8 | Show the grid and select words on a phone | Find phase | 2 | L | FR-1, FR-2, FR-4 |
+| WP-9 | Load bundled puzzles | Find phase | 2 | S | FR-10 |
+| WP-10 | Apply the game's own theme, light and dark | Find phase | 2 | M | NFR-5, NFR-7 |
+| WP-11 | Sort found words into groups | Sort phase | 3 | L | FR-5, FR-6 |
+| WP-12 | Use hints | Sort phase | 3 | M | FR-8 |
+| WP-13 | See results and share them | Finish | 3 | M | FR-9 |
+| WP-14 | Save and resume progress | Progress | 3 | M | FR-11, FR-13 |
+| WP-15 | Play the pack in order | Progress | 3 | S | FR-10 |
+| WP-16 | Play with TalkBack and taps only | Accessibility | 3 | M | NFR-6 |
+| WP-17 | Prepare the store listing and privacy policy | Release | 4 | M | NFR-2 |
+| WP-18 | Ship a signed build to the closed test | Release | 4 | M | Goal 1 |
+| WP-19 | Finish the portfolio README | Release | 4 | M | Goal 3 |
+
+## Week 1: game logic and puzzle tool
+
+### WP-1: Set up the repo, build, and CI
+
+As a reviewer of this portfolio, I want the project to build and test with one command, so that I can trust the code without setting anything up by hand.
+
+- Given a fresh clone, when I run `./gradlew build`, then all modules compile and all tests pass.
+- Given a push or pull request, when CI runs, then it builds, tests, and validates every bundled puzzle.
+- The repo has an MIT license for code and a separate notice for puzzle content and branding.
+
+### WP-2: Model a grid and its words
+
+As a player, I want a square grid of letters with words hidden in any of eight directions, so that the search is a real challenge.
+
+- A grid holds a square of uppercase letters A to Z.
+- A word placement has a start cell and one of eight directions, and stays inside the grid.
+- Reading a placement from the grid returns the word.
+
+### WP-3: Turn a selection into a word
+
+As a player, I want to select a line of letters and have the game recognize a hidden word, so that finding a word feels immediate.
+
+- Given two cells on a straight line (across, down, or diagonal), when I select them, then the game reads the letters between them.
+- Given two cells not on a straight line, when I select them, then nothing is selected.
+- Given a selection that matches a hidden word read forward or backward, then that word counts as found.
+- Given a selection that matches no hidden word, or a word already found, then nothing changes.
+
+### WP-4: Define the puzzle file format
+
+As the puzzle author, I want to write a puzzle as a short JSON file, so that I can focus on words and categories, not grids.
+
+- An authored file has an ID, a title, and four groups, each with a category, a tier from 1 to 4, and four words.
+- A built file adds the grid rows and each word's placement.
+- The format is documented with an example in the repo.
+
+### WP-5: Check a puzzle against the content rules
+
+As the puzzle author, I want the tool to tell me exactly which rule my puzzle breaks, so that I can fix it fast.
+
+- The check reports every broken rule, not only the first.
+- It enforces CR-1 to CR-4 from the PRD.
+- Across a folder of puzzles, it warns when a word appears in more than one puzzle.
+
+### WP-6: Build a grid from a puzzle file
+
+As the puzzle author, I want the tool to place my words and fill the grid for me, so that every puzzle is valid before anyone plays it.
+
+- Given a valid authored file, when I run the build command, then it writes a built file where every word appears exactly once.
+- The same file and seed always produce the same grid.
+- Filler letters come from the puzzle's own letters, so the grid doesn't give words away.
+- If no valid grid is found within the attempt limit, the tool says so and exits with an error.
+
+### WP-7: Track game progress and score
+
+As a player, I want the game to keep score fairly and never end in a loss, so that a hard puzzle feels worth finishing.
+
+- The puzzle starts in the find phase and moves to the sort phase after all 16 words are found.
+- A correct group locks in. A wrong group costs 10 points. A hint costs 15 points. The score never drops below 0.
+- A find hint reveals the first letter of an unfound word. A sort hint reveals one word of an unsolved group and its category.
+- After four correct groups, the puzzle is finished.
+
+## Weeks 2 to 4
+
+Stories WP-8 to WP-19 get full acceptance criteria at the start of their week, after the previous week's demo and playtest.
