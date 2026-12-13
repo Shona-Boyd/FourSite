@@ -129,7 +129,7 @@ class ScreenAccessibilityTest {
             val height = node.boundsInRoot.height / density
             val name = words.first { it.isNotBlank() }
             assertTrue(
-                "$screen: \"$name\" is %.0f by %.0f dp, under 48 by 48".format(width, height),
+                "$screen: \"$name\" is ${"%.0f".format(width)} by ${"%.0f".format(height)} dp, under 48 by 48",
                 width >= MIN_TARGET_DP && height >= MIN_TARGET_DP,
             )
         }
