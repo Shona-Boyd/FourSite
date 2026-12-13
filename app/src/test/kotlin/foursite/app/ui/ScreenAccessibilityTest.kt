@@ -22,6 +22,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLooper
 
 /**
  * Accessibility is a requirement on every screen (NFR-6, NFR-9). These tests open the real app,
@@ -46,7 +47,14 @@ class ScreenAccessibilityTest {
         rule.enableAccessibilityChecks()
         rule.waitForIdle()
         viewModel = ViewModelProvider(rule.activity)[GameViewModel::class.java]
-        rule.waitUntil(LOAD_TIMEOUT_MS) { viewModel.state.value !is ScreenState.Loading }
+        // The puzzle loads on a background thread and lands on the main thread. Robolectric only
+        // runs main-thread work when asked, so this waits by hand and runs it.
+        val deadline = System.currentTimeMillis() + LOAD_TIMEOUT_MS
+        while (viewModel.state.value is ScreenState.Loading && System.currentTimeMillis() < deadline) {
+            Thread.sleep(20)
+            ShadowLooper.idleMainLooper()
+        }
+        rule.waitForIdle()
         val bundled = PuzzleLibrary(rule.activity.assets).names()
         assertTrue("The puzzle didn't open. Bundled puzzles: $bundled", viewModel.state.value is ScreenState.Playing)
     }
