@@ -4,7 +4,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,7 +19,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,7 +40,9 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -48,6 +54,7 @@ import foursite.app.Feedback
 import foursite.app.GameViewModel
 import foursite.app.R
 import foursite.app.ScreenState
+import foursite.core.GameState
 import foursite.core.Phase
 
 @Composable
@@ -68,6 +75,7 @@ fun GameScreen(viewModel: GameViewModel) {
                 onDragStart = viewModel::onDragStart,
                 onDrag = viewModel::onDrag,
                 onDragEnd = viewModel::onDragEnd,
+                onToggleWordList = viewModel::onToggleWordList,
             )
         }
     }
@@ -89,6 +97,7 @@ private fun Playing(
     onDragStart: (foursite.core.Cell) -> Unit,
     onDrag: (foursite.core.Cell) -> Unit,
     onDragEnd: () -> Unit,
+    onToggleWordList: () -> Unit,
 ) {
     val game = state.game
     val total = state.puzzle.placements.size
@@ -141,6 +150,9 @@ private fun Playing(
                         )
                     }
                     if (game.phase == Phase.SORT) AllFoundCard()
+                    if (game.phase == Phase.FIND) {
+                        WordList(game = game, showing = state.wordListShowing, onToggle = onToggleWordList)
+                    }
                     FoundTray(words = game.found)
                 }
             }
@@ -236,10 +248,83 @@ private fun Modifier.paper(colors: GameColors, background: Color): Modifier = dr
 private fun feedbackText(feedback: Feedback): String = when (feedback) {
     is Feedback.Found -> stringResource(R.string.feedback_found, feedback.word)
     Feedback.AlreadyFound -> stringResource(R.string.feedback_already_found)
+    is Feedback.ExtraFind -> if (feedback.points > 0) {
+        pluralStringResource(R.plurals.feedback_extra_find, feedback.points, feedback.word, feedback.points)
+    } else {
+        stringResource(R.string.feedback_extra_find_full, feedback.word)
+    }
+    is Feedback.ExtraAlreadyFound -> stringResource(R.string.feedback_extra_already_found, feedback.word)
     Feedback.NoMatch -> stringResource(R.string.feedback_no_match)
     Feedback.NotALine -> stringResource(R.string.feedback_not_a_line)
     Feedback.FirstTap -> stringResource(R.string.feedback_first_tap)
 }
+
+/**
+ * The word list (ADR 0010): the 16 hidden words in A to Z order, found ones ticked and muted. The
+ * first look costs 1 point per word still hidden. After that, hiding and showing it is free.
+ */
+@Composable
+private fun WordList(game: GameState, showing: Boolean, onToggle: () -> Unit) {
+    val colors = LocalGameColors.current
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (showing) {
+            val words = game.puzzle.placements.map { it.word }.sorted()
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(colors.cellFill, RoundedCornerShape(12.dp))
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                words.chunked(WORD_LIST_COLUMNS).forEach { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        row.forEach { word ->
+                            val got = word in game.found
+                            val spoken = if (got) stringResource(R.string.word_list_found, word) else word
+                            Text(
+                                text = if (got) "\u2713 $word" else word,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = if (got) FontWeight.Medium else FontWeight.ExtraBold,
+                                color = if (got) colors.muted else MaterialTheme.colorScheme.onBackground,
+                                maxLines = 1,
+                                modifier = Modifier.weight(1f).semantics { contentDescription = spoken },
+                            )
+                        }
+                        repeat(WORD_LIST_COLUMNS - row.size) { Box(Modifier.weight(1f)) }
+                    }
+                }
+            }
+        }
+        val label = when {
+            showing -> stringResource(R.string.word_list_hide)
+            game.wordListOpen -> stringResource(R.string.word_list_show)
+            else -> stringResource(R.string.word_list_show_price, game.wordListPrice)
+        }
+        OutlinedButton(
+            onClick = onToggle,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            shape = RoundedCornerShape(50),
+            border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onBackground),
+        ) {
+            Text(text = label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+        }
+        val paid = game.wordListCost
+        Text(
+            text = if (paid == null) {
+                stringResource(R.string.word_list_price_note)
+            } else {
+                pluralStringResource(R.plurals.word_list_paid_note, paid, paid)
+            },
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.muted,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+private const val WORD_LIST_COLUMNS = 4
 
 @Composable
 private fun AllFoundCard() {

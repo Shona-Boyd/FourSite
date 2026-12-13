@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import foursite.core.BuiltPuzzle
 import foursite.core.Cell
+import foursite.core.Dictionary
 import foursite.core.GameState
 import foursite.core.SelectionResult
 import foursite.core.cellsBetween
@@ -20,6 +21,10 @@ import kotlinx.coroutines.withContext
 sealed interface Feedback {
     data class Found(val word: String) : Feedback
     data object AlreadyFound : Feedback
+
+    /** A real word that isn't hidden. [points] is what it won back, which can be 0. */
+    data class ExtraFind(val word: String, val points: Int) : Feedback
+    data class ExtraAlreadyFound(val word: String) : Feedback
     data object NoMatch : Feedback
     data object NotALine : Feedback
     data object FirstTap : Feedback
@@ -37,6 +42,8 @@ sealed interface ScreenState {
         val dragFrom: Cell? = null,
         val dragTo: Cell? = null,
         val feedback: Feedback? = null,
+        /** Whether the word list is showing. Paying for it once lets the player hide and show it. */
+        val wordListShowing: Boolean = false,
     ) : ScreenState {
         val puzzle: BuiltPuzzle get() = game.puzzle
 
@@ -58,6 +65,9 @@ class GameViewModel(private val library: PuzzleLibrary) : ViewModel() {
     private val _state = MutableStateFlow<ScreenState>(ScreenState.Loading)
     val state: StateFlow<ScreenState> = _state.asStateFlow()
 
+    /** Empty until the word list loads, so play can start right away. */
+    private var dictionary: Dictionary = Dictionary.Empty
+
     init {
         viewModelScope.launch {
             _state.value = try {
@@ -66,6 +76,20 @@ class GameViewModel(private val library: PuzzleLibrary) : ViewModel() {
             } catch (e: Exception) {
                 ScreenState.Failed
             }
+            dictionary = try {
+                withContext(Dispatchers.IO) { library.dictionary() }
+            } catch (e: Exception) {
+                Dictionary.Empty
+            }
+        }
+    }
+
+    /** Shows or hides the word list. The first time costs 1 point per word still hidden. */
+    fun onToggleWordList() = updatePlaying { playing ->
+        if (playing.wordListShowing) {
+            playing.copy(wordListShowing = false)
+        } else {
+            playing.copy(game = playing.game.openWordList(), wordListShowing = true)
         }
     }
 
@@ -93,10 +117,12 @@ class GameViewModel(private val library: PuzzleLibrary) : ViewModel() {
     }
 
     private fun submit(playing: ScreenState.Playing, from: Cell, to: Cell): ScreenState.Playing {
-        val outcome = playing.game.select(from, to)
+        val outcome = playing.game.select(from, to, dictionary)
         val feedback = when (val result = outcome.result) {
             is SelectionResult.Found -> Feedback.Found(result.word)
             SelectionResult.AlreadyFound -> Feedback.AlreadyFound
+            is SelectionResult.ExtraFind -> Feedback.ExtraFind(result.word, result.pointsBack)
+            is SelectionResult.ExtraAlreadyFound -> Feedback.ExtraAlreadyFound(result.word)
             SelectionResult.NoMatch -> Feedback.NoMatch
             SelectionResult.NotALine -> Feedback.NotALine
             SelectionResult.NotInFindPhase -> null

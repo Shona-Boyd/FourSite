@@ -1,6 +1,6 @@
 # 0002: Score from 100 and never end in a loss
 
-- Status: Accepted
+- Status: Accepted, amended by [ADR 0010](0010-word-list-and-points-back.md)
 - Date: December 12, 2026
 
 ## Context

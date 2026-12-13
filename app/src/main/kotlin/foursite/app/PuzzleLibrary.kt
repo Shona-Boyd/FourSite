@@ -3,6 +3,7 @@ package foursite.app
 import android.content.res.AssetManager
 import foursite.core.BuiltPuzzle
 import foursite.core.ContentRules
+import foursite.core.Dictionary
 import foursite.core.PuzzleJson
 
 /**
@@ -20,7 +21,15 @@ class PuzzleLibrary(private val assets: AssetManager) {
         return puzzle
     }
 
+    /**
+     * The real words that earn points back (ADR 0010). It's a filtered copy of the public-domain
+     * ENABLE word list. See licenses/word-list.md.
+     */
+    fun dictionary(): Dictionary =
+        assets.open(DICTIONARY).bufferedReader().use { Dictionary.parse(it.readText()) }
+
     private companion object {
         const val FOLDER = "puzzles"
+        const val DICTIONARY = "dictionary/words.txt"
     }
 }

@@ -10,9 +10,24 @@
     <string name="grid_description">Letter grid, %1$d by %1$d. Drag across letters, or tap the first and last letter of a word.</string>
     <string name="feedback_found">Found %1$s</string>
     <string name="feedback_already_found">You already found that one.</string>
+    <plurals name="feedback_extra_find">
+        <item quantity="one">%1$s is a real word, just not one of these 16. +%2$d point.</item>
+        <item quantity="other">%1$s is a real word, just not one of these 16. +%2$d points.</item>
+    </plurals>
+    <string name="feedback_extra_find_full">%1$s is a real word, just not one of these 16. Your score is already full.</string>
+    <string name="feedback_extra_already_found">You already found %1$s.</string>
     <string name="feedback_no_match">That isn\'t one of the hidden words.</string>
     <string name="feedback_not_a_line">Pick two letters on a straight line.</string>
     <string name="feedback_first_tap">Now tap the last letter of the word.</string>
+    <string name="word_list_show_price">Show word list (\u2212%1$d)</string>
+    <string name="word_list_show">Show word list</string>
+    <string name="word_list_hide">Hide word list</string>
+    <string name="word_list_price_note">1 point for each word you haven\'t found yet.</string>
+    <plurals name="word_list_paid_note">
+        <item quantity="one">%1$d point used. Showing it again is free.</item>
+        <item quantity="other">%1$d points used. Showing it again is free.</item>
+    </plurals>
+    <string name="word_list_found">Found: %1$s</string>
     <string name="tray_empty">Words you find show up here.</string>
     <string name="all_found_title">You found all 16 words</string>
     <string name="all_found_body">Next, you\'ll sort them into four groups of four. Sorting arrives in the next build.</string>

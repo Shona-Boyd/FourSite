@@ -1,6 +1,6 @@
 # FourSite
 
-FourSite is an Android puzzle game where 16 words hide in a letter grid with no word list. Find them, then sort them into four groups of four.
+FourSite is an Android puzzle game where 16 words hide in a letter grid, and the word list costs points to see. Find them, then sort them into four groups of four.
 
 [![CI](https://github.com/Shona-Boyd/foursite/actions/workflows/ci.yml/badge.svg)](https://github.com/Shona-Boyd/foursite/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/code-MIT-blue)
@@ -11,10 +11,10 @@ FourSite is an Android puzzle game where 16 words hide in a letter grid with no 
 
 ## How to play
 
-1. Search the grid for 16 hidden words. They run across, down, or diagonally, forward or backward, and there's no list to tell you what they are.
+1. Search the grid for 16 hidden words. They run across, down, or diagonally, forward or backward. If you're stuck, you can open the word list for 1 point per word you haven't found.
 2. Select a word by dragging across it or by tapping its first and last letter.
 3. When you've found all 16, sort them into four groups of four.
-4. Your score starts at 100. Each wrong group costs 10 points and each hint costs 15. You can't lose; you can only finish with a better or worse score.
+4. Your score starts at 100. Each wrong group costs 10 points and each hint costs 15. If you find a real word that isn't one of the 16, you win back 2 points, up to what you've spent. You can't lose; you can only finish with a better or worse score.
 
 ## Why I built it
 
@@ -73,6 +73,7 @@ All game rules live in `core`, which has no Android code. The app and the puzzle
 | Keep the puzzle pack in a private repo | [ADR 0007](docs/decisions/0007-private-puzzle-pack.md) |
 | Use a 12 by 12 grid with space between words | [ADR 0008](docs/decisions/0008-bigger-grid-with-space-between-words.md) |
 | Use a warm, playful look with smooth loops | [ADR 0009](docs/decisions/0009-warm-hand-drawn-look.md) |
+| Price the word list and give points back for real words | [ADR 0010](docs/decisions/0010-word-list-and-points-back.md) |
 
 The product requirements are in the [PRD](docs/product/prd.md), and the work is broken into [user stories](docs/product/stories.md).
 
@@ -109,4 +110,4 @@ Prerequisites: JDK 17 or later and the Android SDK (Android Studio installs it).
 
 ## License
 
-The source code is under the [MIT License](LICENSE). The Bricolage Grotesque font is under the [SIL Open Font License](licenses/BricolageGrotesque-OFL.txt). Puzzle content, the game's name, and its art are all rights reserved; see [content/LICENSE](content/LICENSE).
+The source code is under the [MIT License](LICENSE). The Bricolage Grotesque font is under the [SIL Open Font License](licenses/BricolageGrotesque-OFL.txt). The word list for points back comes from the public-domain ENABLE list; see [licenses/word-list.md](licenses/word-list.md). Puzzle content, the game's name, and its art are all rights reserved; see [content/LICENSE](content/LICENSE).

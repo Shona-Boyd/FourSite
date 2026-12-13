@@ -64,13 +64,13 @@ v1 has no analytics, so the closed test measures success with Play Console data 
 
 | ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-1 | Show a puzzle grid of 12 by 12 letters with 16 hidden words and no word list. | Must |
+| FR-1 | Show a puzzle grid of 12 by 12 letters with 16 hidden words. The word list stays hidden unless the player pays to see it (FR-15). | Must |
 | FR-2 | Let the player select a straight line of letters in any of eight directions by drag or by two taps. | Must |
 | FR-3 | Accept a selection in either reading direction when it matches a hidden word. | Must |
 | FR-4 | Keep found words in a tray and highlight them in the grid. | Must |
 | FR-5 | Start the sort phase only when all 16 words are found. | Must |
 | FR-6 | Let the player submit four words as a group and say whether the group is correct. | Must |
-| FR-7 | Score each puzzle from 100: minus 10 per wrong group, minus 15 per hint, never below 0. No puzzle ends in a loss. | Must |
+| FR-7 | Score each puzzle from 100: minus 10 per wrong group, minus 15 per hint, minus the word list price (FR-15), plus points back (FR-16). The score stays between 0 and 100. No puzzle ends in a loss. | Must |
 | FR-8 | Offer a find hint (first letter of an unfound word) and a sort hint (one word and its group's category). | Must |
 | FR-9 | Show a finish screen with points, time, mistakes, and a spoiler-free share text. | Must |
 | FR-10 | Ship one pack of 30 puzzles, unlocked in order, playable offline. | Must |
@@ -78,6 +78,8 @@ v1 has no analytics, so the closed test measures success with Play Console data 
 | FR-12 | Provide a command-line tool that builds and validates a puzzle from an authored file. | Must |
 | FR-13 | Let players replay a finished puzzle. | Should |
 | FR-14 | Turn sound and haptics on or off. | Should |
+| FR-15 | During the find phase, offer a Show word list button. The first look costs 1 point per word still hidden. After that, hiding and showing it is free. Found words show as ticked. | Must |
+| FR-16 | When the player selects a real word of 4 or more letters that isn't a hidden word, say so kindly and give back 2 points, up to what hints, mistakes, and the word list have cost. A word that sits inside a hidden word doesn't count. | Must |
 
 ### Puzzle content rules
 
@@ -124,7 +126,7 @@ Google Play requires new personal developer accounts to run a closed test with a
 | Puzzle writing takes longer than 8 per week | Fewer puzzles at launch | Launch with 20, add the rest in an update |
 | A puzzle has two valid groupings | Players feel cheated | Every puzzle gets a playtest by someone who didn't write it |
 | Finding 12 testers for 14 days | Production release slips | Recruit testers in week 3 |
-| The find phase feels slow without a word list | Players quit before sorting | Week 2 playtest; word-length hint is the first fallback |
+| The find phase feels slow without a word list | Players quit before sorting | Week 2 playtest showed it. The word list at a price (FR-15) and points back (FR-16) are the answer. |
 | The name FourSite is taken | Rename late | Search the Play Store and trademarks before week 4 |
 | Puzzle answers leak through the public repo | Spoilers for the whole pack | Keep the pack in a private repo ([ADR 0007](../decisions/0007-private-puzzle-pack.md)) |
 
