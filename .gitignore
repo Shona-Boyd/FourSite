@@ -1,0 +1,22 @@
+# Build output
+build/
+.gradle/
+.kotlin/
+out/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+local.properties
+
+# Signing keys and secrets never go in this public repo
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+play-service-account*.json
+
+# OS
+.DS_Store
+Thumbs.db

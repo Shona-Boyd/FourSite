@@ -1,0 +1,99 @@
+# Word puzzle (working title)
+
+An Android puzzle game where 16 words hide in a letter grid with no word list. Find them, then sort them into four groups of four.
+
+[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/code-MIT-blue)
+
+> **Status:** Week 1 of 4. The game rules and puzzle tool are built and tested. The Android app comes in week 2. See the [release plan](docs/product/prd.md#release-plan).
+
+<!-- Gameplay GIF goes here in week 4. -->
+
+## How to play
+
+1. Search the grid for 16 hidden words. They run across, down, or diagonally, forward or backward, and there's no list to tell you what they are.
+2. Select a word by dragging across it or by tapping its first and last letter.
+3. When you've found all 16, sort them into four groups of four.
+4. Your score starts at 100. Each wrong group costs 10 points and each hint costs 15. You can't lose; you can only finish with a better or worse score.
+
+## Why I built it
+
+Most word searches hand you the word list, so the only challenge is scanning. Most grouping puzzles hand you the words, so the only challenge is the links. I wanted a puzzle that makes you think about meaning while you search, with categories that are hard because they're clever, not because the words are obscure.
+
+I also built it the way I'd build any product: a PRD, user stories with acceptance criteria, and a decision record for each tradeoff. Those live in [`docs/`](docs/) next to the code.
+
+## Puzzle design
+
+A puzzle is hard in a good way when:
+
+- Every word is one a general adult reader knows. The difficulty is in the link: "things with keys" (piano, map, Florida, answer) beats "musical instruments."
+- At least two words plausibly fit two groups.
+- Groups run from tier 1 (direct) to tier 4 (wordplay, such as hidden words).
+- Words run in all eight directions and cross where they share letters.
+
+The puzzle tool checks the rules code can check, and a human playtest checks the rest. See [content rules](docs/product/prd.md#puzzle-content-rules) and [how to write a puzzle](content/README.md).
+
+## Architecture
+
+```
+content/puzzles/authored/*.json      words and categories, written by hand
+        │
+        ▼  tools (command line)      places words, fills the grid, checks the rules
+content/puzzles/built/*.json         grid, placements, and groups
+        │
+        ▼  app (Android, week 2)     loads bundled puzzles and runs a game
+core (plain Kotlin)                  grid, selection, content rules, game state and scoring
+```
+
+All game rules live in `core`, which has no Android code. The app and the puzzle tool share it, so they can't disagree about the rules, and its tests run in seconds without an emulator. See [ADR 0005](docs/decisions/0005-kotlin-compose-pure-core.md).
+
+## Tech stack
+
+| Part | Choice |
+| --- | --- |
+| Language | Kotlin |
+| UI | Jetpack Compose with Material 3 (week 2) |
+| Game logic | Plain Kotlin module, `core` |
+| Puzzle format | JSON with kotlinx.serialization |
+| Tests | JUnit 5 |
+| CI | GitHub Actions |
+
+## Product decisions
+
+| Decision | Record |
+| --- | --- |
+| Find all words before sorting | [ADR 0001](docs/decisions/0001-strict-find-then-sort.md) |
+| Score from 100 and never end in a loss | [ADR 0002](docs/decisions/0002-no-lose-scoring.md) |
+| Hand-written groups, generated grids | [ADR 0003](docs/decisions/0003-hand-authored-puzzles.md) |
+| Ship a puzzle pack before a daily puzzle | [ADR 0004](docs/decisions/0004-pack-before-daily.md) |
+| Kotlin and Compose, with logic in plain Kotlin | [ADR 0005](docs/decisions/0005-kotlin-compose-pure-core.md) |
+| MIT for code, all rights reserved for puzzles | [ADR 0006](docs/decisions/0006-licensing.md) |
+
+The product requirements are in the [PRD](docs/product/prd.md), and the work is broken into [user stories](docs/product/stories.md).
+
+## Build and run
+
+Prerequisite: JDK 17 or later.
+
+```
+./gradlew build                     # compile and run all tests
+./gradlew :tools:checkPuzzles       # check every puzzle against the content rules
+./gradlew :tools:run --args="build content/puzzles/authored/sample-001.json content/puzzles/built"
+./gradlew :tools:run --args="show content/puzzles/built/sample-001.json"
+```
+
+## Testing
+
+- `core` has unit tests for the grid, selection in all eight directions, every content rule, grid building across many seeds, and the full game flow from find to finish.
+- CI builds, tests, and checks every puzzle on each push and pull request.
+
+## Roadmap
+
+- **Week 2:** playable find phase on a phone
+- **Week 3:** sort phase, hints, scoring screen, saved progress, accessibility pass
+- **Week 4:** store listing and a Google Play closed test
+- **After launch:** more puzzle packs, then a daily puzzle
+
+## License
+
+The source code is under the [MIT License](LICENSE). Puzzle content, the game's name, and its art are all rights reserved; see [content/LICENSE](content/LICENSE).
