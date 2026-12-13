@@ -14,7 +14,7 @@ An Android puzzle game where each puzzle hides 16 words in a letter grid with no
 
 ## Problem
 
-Most word search apps are easy by design: they show you the word list, and the only challenge is scanning letters. Most grouping games skip the search and hand you the words. Players who want a puzzle that makes them think have two options that each exercise one skill.
+Most word search apps are easy by design: they show you the word list, and the only challenge is scanning letters. Most grouping games skip the search and hand you the words. I wanted something that would challenge me personally, so I am building this for me to increase my happiness.
 
 This game combines them. Because there's no word list, you have to guess at meaning while you search, and the words you find start to suggest the categories before you sort.
 
