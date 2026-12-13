@@ -71,8 +71,14 @@ All game rules live in `core`, which has no Android code. The app and the puzzle
 | Kotlin and Compose, with logic in plain Kotlin | [ADR 0005](docs/decisions/0005-kotlin-compose-pure-core.md) |
 | MIT for code, all rights reserved for puzzles | [ADR 0006](docs/decisions/0006-licensing.md) |
 | Keep the puzzle pack in a private repo | [ADR 0007](docs/decisions/0007-private-puzzle-pack.md) |
+| Use a 12 by 12 grid with space between words | [ADR 0008](docs/decisions/0008-bigger-grid-with-space-between-words.md) |
+| Use a warm, playful look with smooth loops | [ADR 0009](docs/decisions/0009-warm-hand-drawn-look.md) |
 
 The product requirements are in the [PRD](docs/product/prd.md), and the work is broken into [user stories](docs/product/stories.md).
+
+## Design process
+
+The look came out of six rounds of mockups and feedback, from muted first drafts to a warm, playful page with smooth loops. The [design log](docs/design/design-log.md) walks through each round, and [visual direction](docs/design/visual-direction.md) has the colors, type, and layout.
 
 ## Build and run
 
