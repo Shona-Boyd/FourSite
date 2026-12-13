@@ -29,6 +29,16 @@ android {
     buildFeatures {
         compose = true
     }
+
+    // The screen tests run on the build machine under Robolectric, which needs the app's resources.
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+
+    // Accessibility problems that lint can find stop the build instead of warning.
+    lint {
+        error += setOf("ContentDescription", "ClickableViewAccessibility", "KeyboardInaccessibleWidget", "LabelFor")
+    }
 }
 
 // Kotlin is built into the Android plugin from 9.0, and its JVM target follows compileOptions.
@@ -81,4 +91,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit4)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.androidx.compose.ui.test.junit4.accessibility)
+    testImplementation(libs.robolectric)
 }

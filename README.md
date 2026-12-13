@@ -99,6 +99,8 @@ Prerequisites: JDK 17 or later and the Android SDK (Android Studio installs it).
 - `core` also tests how a drag snaps to the nearest straight line, so a crooked swipe still selects a word.
 - The app has a unit test that checks every text color in both themes against WCAG 2.2 AA contrast (4.5 to 1).
 - CI builds, tests, lints, and checks every puzzle on each push and pull request, and keeps a debug APK from each run for playtests.
+- Accessibility is part of every screen, not a final pass. Screen tests open the real app under Robolectric, play a puzzle start to finish, and run Google's Accessibility Test Framework on each screen, plus checks for TalkBack labels, 48 dp touch targets, headings, and 200% text size. Lint treats its accessibility warnings as errors.
+- CodeQL scans the Kotlin code for security problems, and Dependabot opens a weekly pull request when a library or GitHub Action has an update.
 
 ## Roadmap
 

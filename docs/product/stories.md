@@ -4,6 +4,8 @@ Stories trace back to the [PRD](prd.md) requirements. Each one has acceptance cr
 
 Sizes are S (half a day or less), M (about a day), and L (two days or more).
 
+Every story that adds or changes a screen includes accessibility in its acceptance criteria (NFR-9). It works with TalkBack and with taps only, it passes the screen accessibility tests in CI, and color is never the only signal. WP-16 is the full TalkBack pass on a phone, not the first time accessibility comes up.
+
 ## Summary
 
 | ID | Story | Epic | Week | Size | Traces to |

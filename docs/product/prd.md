@@ -108,6 +108,7 @@ v1 has no analytics, so the closed test measures success with Play Console data 
 | NFR-6 | Every action works with TalkBack and with taps only. Groups are never told apart by color alone. |
 | NFR-7 | Uses its own name, look, and puzzles. No name, branding, color scheme, or puzzles from NYT Connections, NYT Strands, or any other game. |
 | NFR-8 | Puzzle answers never appear in the public code repo. The shipped pack lives in a private repo. |
+| NFR-9 | Accessibility is built into every screen from the start, never added at the end. A screen isn't done until it passes the automated accessibility tests in CI: Google's Accessibility Test Framework, labels on everything you can tap, 48 by 48 dp touch targets, a heading on each screen, and use at 200% text size. |
 
 ## Release plan
 
