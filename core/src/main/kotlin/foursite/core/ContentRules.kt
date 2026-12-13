@@ -54,7 +54,7 @@ object ContentRules {
         }
     }
 
-    /** Checks a built puzzle: its groups, plus that every word sits in the grid exactly once (CR-4). */
+    /** Checks a built puzzle: its groups, that every word sits in the grid exactly once (CR-4), and spacing (CR-9). */
     fun check(puzzle: BuiltPuzzle): List<Violation> = buildList {
         addAll(check(AuthoredPuzzle(puzzle.id, puzzle.title, puzzle.groups)))
         val grid = try {
@@ -76,6 +76,18 @@ object ContentRules {
         words.forEach { word ->
             val count = grid.occurrencesOf(word).size
             if (count != 1) add(Violation("CR-4", "$word appears $count times in the grid; it must appear once."))
+        }
+
+        // CR-9: space between words. Report each pair once.
+        puzzle.placements.forEachIndexed { i, first ->
+            puzzle.placements.drop(i + 1).forEach { second ->
+                val problem = Spacing.problems(first, listOf(second)).firstOrNull()
+                    ?: Spacing.problems(second, listOf(first)).firstOrNull()?.let { "${second.word} $it" }
+                if (problem != null) {
+                    val text = if (problem.startsWith(second.word)) problem else "${first.word} $problem"
+                    add(Violation("CR-9", "$text. Words need space between them."))
+                }
+            }
         }
     }
 }

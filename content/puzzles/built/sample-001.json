@@ -44,143 +44,145 @@
         }
     ],
     "rows": [
-        "RSPONGEPAM",
-        "AACADNEGEL",
-        "DNUADIROLF",
-        "ASPNHHTABA",
-        "MWEIEDROWS",
-        "RESHRPIANO",
-        "ARECPANSHH",
-        "CNEHBLANKP",
-        "DSHIPYARDL",
-        "GACHTAERBW"
+        "ADAMRARFAHDA",
+        "KNALBERLSHRH",
+        "CPANNHHOPDAC",
+        "DLGATWARPRYH",
+        "KORAAKPIIOPI",
+        "CHEESELDAWIN",
+        "BRARNERANSHA",
+        "BHNPGSPTOPSS",
+        "RSUNWICGNHAP",
+        "RCOPADNEGELA",
+        "NPOANSWEREOT",
+        "SDBATHAROAAL"
     ],
     "placements": [
         {
             "word": "SHIPYARD",
             "start": {
-                "row": 8,
-                "col": 1
-            },
-            "direction": "EAST"
-        },
-        {
-            "word": "FLORIDA",
-            "start": {
-                "row": 2,
-                "col": 9
-            },
-            "direction": "WEST"
-        },
-        {
-            "word": "ANSWER",
-            "start": {
-                "row": 1,
-                "col": 1
-            },
-            "direction": "SOUTH"
-        },
-        {
-            "word": "SPONGE",
-            "start": {
-                "row": 0,
-                "col": 1
-            },
-            "direction": "EAST"
-        },
-        {
-            "word": "CHEESE",
-            "start": {
-                "row": 9,
-                "col": 2
+                "row": 7,
+                "col": 10
             },
             "direction": "NORTH"
         },
         {
+            "word": "FLORIDA",
+            "start": {
+                "row": 0,
+                "col": 7
+            },
+            "direction": "SOUTH"
+        },
+        {
+            "word": "ANSWER",
+            "start": {
+                "row": 10,
+                "col": 3
+            },
+            "direction": "EAST"
+        },
+        {
+            "word": "SPONGE",
+            "start": {
+                "row": 11,
+                "col": 0
+            },
+            "direction": "NORTHEAST"
+        },
+        {
+            "word": "CHEESE",
+            "start": {
+                "row": 5,
+                "col": 0
+            },
+            "direction": "EAST"
+        },
+        {
             "word": "BREATH",
             "start": {
-                "row": 9,
-                "col": 8
+                "row": 7,
+                "col": 0
             },
-            "direction": "WEST"
+            "direction": "NORTHEAST"
         },
         {
             "word": "LEGEND",
             "start": {
-                "row": 1,
-                "col": 9
+                "row": 9,
+                "col": 10
             },
             "direction": "WEST"
         },
         {
             "word": "ARMADA",
             "start": {
-                "row": 6,
-                "col": 0
+                "row": 0,
+                "col": 5
             },
-            "direction": "NORTH"
+            "direction": "WEST"
         },
         {
             "word": "PIANO",
             "start": {
-                "row": 5,
-                "col": 5
+                "row": 3,
+                "col": 8
             },
-            "direction": "EAST"
+            "direction": "SOUTH"
         },
         {
             "word": "SWORD",
             "start": {
-                "row": 4,
-                "col": 9
-            },
-            "direction": "WEST"
-        },
-        {
-            "word": "BLANK",
-            "start": {
-                "row": 7,
-                "col": 4
-            },
-            "direction": "EAST"
-        },
-        {
-            "word": "CHINA",
-            "start": {
                 "row": 6,
-                "col": 3
+                "col": 9
             },
             "direction": "NORTH"
         },
         {
-            "word": "BATH",
+            "word": "BLANK",
             "start": {
-                "row": 3,
-                "col": 8
+                "row": 1,
+                "col": 4
             },
             "direction": "WEST"
+        },
+        {
+            "word": "CHINA",
+            "start": {
+                "row": 2,
+                "col": 11
+            },
+            "direction": "SOUTH"
+        },
+        {
+            "word": "BATH",
+            "start": {
+                "row": 11,
+                "col": 2
+            },
+            "direction": "EAST"
         },
         {
             "word": "MAP",
             "start": {
                 "row": 0,
-                "col": 9
+                "col": 3
             },
-            "direction": "WEST"
+            "direction": "SOUTHWEST"
         },
         {
             "word": "CUP",
             "start": {
-                "row": 1,
-                "col": 2
+                "row": 9,
+                "col": 1
             },
-            "direction": "SOUTH"
+            "direction": "NORTHEAST"
         },
         {
             "word": "PAN",
             "start": {
-                "row": 6,
-                "col": 4
+                "row": 2,
+                "col": 1
             },
             "direction": "EAST"
         }

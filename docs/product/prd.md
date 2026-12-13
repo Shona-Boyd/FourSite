@@ -54,7 +54,7 @@ v1 has no analytics, so the closed test measures success with Play Console data 
 
 ## Core experience
 
-1. **Find.** The player sees a 10 by 10 grid and a counter for 16 hidden words. Words run in eight directions. The player selects a word by dragging or by tapping its first and last letter. Found words move to a tray.
+1. **Find.** The player sees a 12 by 12 grid and a counter for 16 hidden words. Words run in eight directions, with space between them. The player selects a word by dragging or by tapping its first and last letter. Found words move to a tray.
 2. **Sort.** When all 16 words are found, the grid locks. The player selects four words and submits them as a group. A correct group locks in and shows its category name. A wrong group counts as a mistake.
 3. **Finish.** After four correct groups, the player sees points, time, and mistakes, and can share a text summary with no spoilers.
 
@@ -64,7 +64,7 @@ v1 has no analytics, so the closed test measures success with Play Console data 
 
 | ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-1 | Show a puzzle grid of 10 by 10 letters with 16 hidden words and no word list. | Must |
+| FR-1 | Show a puzzle grid of 12 by 12 letters with 16 hidden words and no word list. | Must |
 | FR-2 | Let the player select a straight line of letters in any of eight directions by drag or by two taps. | Must |
 | FR-3 | Accept a selection in either reading direction when it matches a hidden word. | Must |
 | FR-4 | Keep found words in a tray and highlight them in the grid. | Must |
@@ -91,6 +91,7 @@ v1 has no analytics, so the closed test measures success with Play Console data 
 | CR-6 | Each puzzle has at least two words that plausibly fit two groups. | Author and playtest |
 | CR-7 | Groups are tiered 1 to 4, with tier 4 built on wordplay. | Author |
 | CR-8 | Every word is one a general adult reader knows. | Playtest |
+| CR-9 | Words never overlap or touch end to end along the same line. They may cross at an angle. | Tool |
 
 ### Non-functional
 

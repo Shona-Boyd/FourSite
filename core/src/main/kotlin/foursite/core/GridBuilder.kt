@@ -7,12 +7,13 @@ class BuildFailure(message: String) : Exception(message)
 /**
  * Places an authored puzzle's words in a square grid and fills the rest.
  *
- * The same puzzle and seed always give the same grid. Words may cross where they share a letter.
+ * The same puzzle and seed always give the same grid. Words may cross at an angle where they share
+ * a letter, but never overlap or touch end to end along the same line (see [Spacing]).
  * Filler letters are drawn from the puzzle's own letters, so the filler looks like the answers
  * and doesn't give words away.
  */
 class GridBuilder(
-    private val gridSize: Int = 10,
+    private val gridSize: Int = DEFAULT_SIZE,
     private val maxAttempts: Int = 200,
 ) {
     fun build(puzzle: AuthoredPuzzle, seed: Long): BuiltPuzzle {
@@ -40,7 +41,8 @@ class GridBuilder(
         for (word in words) {
             val options = buildList {
                 for (row in 0 until gridSize) for (col in 0 until gridSize) for (direction in Direction.entries) {
-                    if (fits(letters, word, Cell(row, col), direction)) add(Placement(word, Cell(row, col), direction))
+                    val placement = Placement(word, Cell(row, col), direction)
+                    if (fits(letters, word, placement.start, direction) && Spacing.fits(placement, placements)) add(placement)
                 }
             }
             if (options.isEmpty()) return null
@@ -93,8 +95,10 @@ class GridBuilder(
         }
     }
 
-    private companion object {
-        const val EMPTY = '\u0000'
-        const val MAX_REPAIRS = 200
+    companion object {
+        /** 12 by 12 leaves room for space between 16 words; 10 by 10 left them packed side by side. */
+        const val DEFAULT_SIZE = 12
+        private const val EMPTY = '\u0000'
+        private const val MAX_REPAIRS = 200
     }
 }
