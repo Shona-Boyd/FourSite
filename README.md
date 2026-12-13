@@ -5,7 +5,7 @@ FourSite is an Android puzzle game where 16 words hide in a letter grid with no 
 [![CI](https://github.com/Shona-Boyd/foursite/actions/workflows/ci.yml/badge.svg)](https://github.com/Shona-Boyd/foursite/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/code-MIT-blue)
 
-> **Status:** Week 1 of 4. The game rules and puzzle tool are built and tested. The Android app comes in week 2. See the [release plan](docs/product/prd.md#release-plan).
+> **Status:** Week 2 of 4. The find phase plays on a phone: drag or tap to find all 16 words. Sorting, hints, and scoring arrive in week 3. See the [release plan](docs/product/prd.md#release-plan).
 
 <!-- Gameplay GIF goes here in week 4. -->
 
@@ -43,7 +43,7 @@ puzzles/authored/*.json              words and categories, written by hand (priv
         ▼  tools (command line)      places words, fills the grid, checks the rules
 puzzles/built/*.json                 grid, placements, and groups
         │
-        ▼  app (Android, week 2)     loads bundled puzzles and runs a game
+        ▼  app (Android)             bundles the built puzzles and runs a game
 core (plain Kotlin)                  grid, selection, content rules, game state and scoring
 ```
 
@@ -54,10 +54,10 @@ All game rules live in `core`, which has no Android code. The app and the puzzle
 | Part | Choice |
 | --- | --- |
 | Language | Kotlin |
-| UI | Jetpack Compose with Material 3 (week 2) |
+| UI | Jetpack Compose with Material 3, minimum Android 8.0 |
 | Game logic | Plain Kotlin module, `core` |
 | Puzzle format | JSON with kotlinx.serialization |
-| Tests | JUnit 5 |
+| Tests | JUnit 5 for `core` and `tools`, JUnit 4 for app unit tests, Android lint |
 | CI | GitHub Actions |
 
 ## Product decisions
@@ -76,10 +76,11 @@ The product requirements are in the [PRD](docs/product/prd.md), and the work is 
 
 ## Build and run
 
-Prerequisite: JDK 17 or later.
+Prerequisites: JDK 17 or later and the Android SDK (Android Studio installs it).
 
 ```
-./gradlew build                     # compile and run all tests
+./gradlew build                     # compile, test, and lint every module
+./gradlew :app:installDebug         # install the app on a connected phone or emulator
 ./gradlew :tools:checkPuzzles       # check the sample puzzle against the content rules
 ./gradlew :tools:run --args="build content/puzzles/authored/sample-001.json content/puzzles/built"
 ./gradlew :tools:run --args="show content/puzzles/built/sample-001.json"
@@ -88,11 +89,13 @@ Prerequisite: JDK 17 or later.
 ## Testing
 
 - `core` has unit tests for the grid, selection in all eight directions, every content rule, grid building across many seeds, and the full game flow from find to finish.
-- CI builds, tests, and checks every puzzle on each push and pull request.
+- `core` also tests how a drag snaps to the nearest straight line, so a crooked swipe still selects a word.
+- The app has a unit test that checks every text color in both themes against WCAG 2.2 AA contrast (4.5 to 1).
+- CI builds, tests, lints, and checks every puzzle on each push and pull request, and keeps a debug APK from each run for playtests.
 
 ## Roadmap
 
-- **Week 2:** playable find phase on a phone
+- **Week 2 (done):** playable find phase on a phone, with its own light and dark theme
 - **Week 3:** sort phase, hints, scoring screen, saved progress, accessibility pass
 - **Week 4:** store listing and a Google Play closed test
 - **After launch:** more puzzle packs, then a daily puzzle
