@@ -69,10 +69,10 @@ v1 has no analytics, so the closed test measures success with Play Console data 
 | FR-3 | Accept a selection in either reading direction when it matches a hidden word. | Must |
 | FR-4 | Keep found words in a tray and highlight them in the grid. | Must |
 | FR-5 | Start the sort phase only when all 16 words are found. | Must |
-| FR-6 | Let the player submit four words as a group and say whether the group is correct. | Must |
+| FR-6 | Let the player submit four words as a group and say whether the group is correct. Solved groups show as cards that name the category, colored by the order they were solved, never by difficulty. Difficulty tiers never show to the player. | Must |
 | FR-7 | Score each puzzle from 100: minus 10 per wrong group, minus 15 per hint, minus the word list price (FR-15), plus points back (FR-16). The score stays between 0 and 100 and shows on the found-count line, flush right, during play. No puzzle ends in a loss. | Must |
 | FR-8 | Offer a find hint (first letter of an unfound word) and a sort hint (one word and its group's category). | Must |
-| FR-9 | Show a finish screen with points, time, mistakes, and a spoiler-free share text. | Must |
+| FR-9 | Show a finish screen with points, time, mistakes, hints, and a spoiler-free share text that uses icons, never words, categories, or a grid of colors. | Must |
 | FR-10 | Ship one pack of 30 puzzles, unlocked in order, playable offline. | Must |
 | FR-11 | Save progress, including a puzzle in progress, on the device. | Must |
 | FR-12 | Provide a command-line tool that builds and validates a puzzle from an authored file. | Must |
@@ -80,6 +80,7 @@ v1 has no analytics, so the closed test measures success with Play Console data 
 | FR-14 | Turn sound and haptics on or off. | Should |
 | FR-15 | During the find phase, offer a Show word list button. The first look costs 1 point per word still hidden. After that, hiding and showing it is free. Found words show as ticked. | Must |
 | FR-16 | When the player selects a real word of 4 or more letters that isn't a hidden word, say so kindly and give back 2 points, up to what hints, mistakes, and the word list have cost. A word that sits inside a hidden word doesn't count. | Must |
+| FR-17 | After each solved group, and as the finish screen's headline, show one line picked at random from a list of 20 to 50 that the owner writes. | Should |
 
 ### Puzzle content rules
 

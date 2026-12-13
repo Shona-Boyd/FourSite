@@ -5,7 +5,7 @@ FourSite is an Android puzzle game where 16 words hide in a letter grid, and the
 [![CI](https://github.com/Shona-Boyd/foursite/actions/workflows/ci.yml/badge.svg)](https://github.com/Shona-Boyd/foursite/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/code-MIT-blue)
 
-> **Status:** Week 2 of 4. The find phase plays on a phone: drag or tap to find all 16 words. Sorting, hints, and scoring arrive in week 3. See the [release plan](docs/product/prd.md#release-plan).
+> **Status:** Week 3 of 4. The whole puzzle plays on a phone: find all 16 words, sort them into four groups, and see your score. Saved progress and the accessibility pass are next. See the [release plan](docs/product/prd.md#release-plan).
 
 <!-- Gameplay GIF goes here in week 4. -->
 
@@ -13,7 +13,7 @@ FourSite is an Android puzzle game where 16 words hide in a letter grid, and the
 
 1. Search the grid for 16 hidden words. They run across, down, or diagonally, forward or backward. If you're stuck, you can open the word list for 1 point per word you haven't found.
 2. Select a word by dragging across it or by tapping its first and last letter.
-3. When you've found all 16, sort them into four groups of four.
+3. When you've found all 16, sort them into four groups of four. Tap four words and check them. Solved groups take their color from the order you solve them, so a color never tells you how hard a group was.
 4. Your score starts at 100. Each wrong group costs 10 points and each hint costs 15. If you find a real word that isn't one of the 16, you win back 2 points, up to what you've spent. You can't lose; you can only finish with a better or worse score.
 
 ## Why I built it
@@ -103,8 +103,8 @@ Prerequisites: JDK 17 or later and the Android SDK (Android Studio installs it).
 ## Roadmap
 
 - **Week 2 (done):** playable find phase on a phone, with its own light and dark theme
-- **Week 3 (in progress):** the warmer look with smooth loops is in the app
-- **Week 3:** sort phase, hints, scoring screen, saved progress, accessibility pass
+- **Week 3 (in progress):** the warmer look, the sort phase, sort hints, and the results screen with icon share text are in the app
+- **Week 3:** saved progress, playing the pack in order, accessibility pass
 - **Week 4:** store listing and a Google Play closed test
 - **After launch:** more puzzle packs, then a daily puzzle
 

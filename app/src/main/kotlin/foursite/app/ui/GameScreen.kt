@@ -1,7 +1,6 @@
 package foursite.app.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.BorderStroke
@@ -74,14 +73,29 @@ fun GameScreen(viewModel: GameViewModel) {
             ScreenState.Failed -> Centered {
                 Text(stringResource(R.string.load_failed), style = MaterialTheme.typography.bodyLarge)
             }
-            is ScreenState.Playing -> Playing(
-                state = current,
-                onTap = viewModel::onTap,
-                onDragStart = viewModel::onDragStart,
-                onDrag = viewModel::onDrag,
-                onDragEnd = viewModel::onDragEnd,
-                onToggleWordList = viewModel::onToggleWordList,
-            )
+            is ScreenState.Playing -> if (current.game.phase == Phase.FINISHED) {
+                Results(
+                    state = current,
+                    onNextPuzzle = viewModel::onNextPuzzle,
+                    onPlayAgain = viewModel::onPlayAgain,
+                )
+            } else {
+                Playing(
+                    state = current,
+                    onTap = viewModel::onTap,
+                    onDragStart = viewModel::onDragStart,
+                    onDrag = viewModel::onDrag,
+                    onDragEnd = viewModel::onDragEnd,
+                    onToggleWordList = viewModel::onToggleWordList,
+                    sort = SortActions(
+                        onPick = viewModel::onPickWord,
+                        onCheck = viewModel::onCheckGroup,
+                        onShuffle = viewModel::onShuffle,
+                        onHint = viewModel::onSortHint,
+                        onClear = viewModel::onClearPicks,
+                    ),
+                )
+            }
         }
     }
 }
@@ -103,16 +117,91 @@ private fun Playing(
     onDrag: (foursite.core.Cell) -> Unit,
     onDragEnd: () -> Unit,
     onToggleWordList: () -> Unit,
+    sort: SortActions,
+) {
+    Page {
+        if (state.game.phase == Phase.SORT) {
+            SortContent(state = state, actions = sort)
+        } else {
+            FindContent(state, onTap, onDragStart, onDrag, onDragEnd, onToggleWordList)
+        }
+    }
+}
+
+@Composable
+private fun FindContent(
+    state: ScreenState.Playing,
+    onTap: (foursite.core.Cell) -> Unit,
+    onDragStart: (foursite.core.Cell) -> Unit,
+    onDrag: (foursite.core.Cell) -> Unit,
+    onDragEnd: () -> Unit,
+    onToggleWordList: () -> Unit,
 ) {
     val game = state.game
     val total = state.puzzle.placements.size
+    Header(title = state.puzzle.title, greeting = stringResource(R.string.greeting))
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .shadow(elevation = 1.dp, shape = RoundedCornerShape(16.dp))
+            .background(LocalGameColors.current.cellFill, RoundedCornerShape(16.dp))
+            .padding(10.dp),
+    ) {
+        WordGrid(
+            puzzle = state.puzzle,
+            found = game.found,
+            selection = state.selection,
+            onTap = onTap,
+            onDragStart = onDragStart,
+            onDrag = onDrag,
+            onDragEnd = onDragEnd,
+        )
+    }
+    Column(
+        modifier = Modifier.padding(horizontal = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Column {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                CountLine(
+                    done = game.found.size,
+                    doneLabel = stringResource(R.string.found_label),
+                    left = total - game.found.size,
+                    spoken = stringResource(R.string.found_count, game.found.size, total - game.found.size),
+                )
+                Score(points = game.score)
+            }
+            Text(
+                text = state.feedback?.let { feedbackText(it) }.orEmpty(),
+                style = MaterialTheme.typography.bodyMedium,
+                color = LocalGameColors.current.muted,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 24.dp)
+                    .padding(top = 4.dp)
+                    .semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
+        WordList(game = game, showing = state.wordListShowing, onToggle = onToggleWordList)
+        FoundTray(words = game.found)
+    }
+}
+
+/**
+ * The paper and the scrolling column every screen sits in. The top and sides keep clear of the
+ * status bar and cutouts. The bottom inset goes inside the scroll, so the last item can scroll up
+ * past the button bar instead of stopping at a hard edge above it.
+ */
+@Composable
+internal fun Page(content: @Composable () -> Unit) {
     Box(modifier = Modifier.fillMaxSize().paper(LocalGameColors.current, MaterialTheme.colorScheme.background)) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                // The top and sides keep clear of the status bar and cutouts. The bottom inset goes
-                // inside the scroll, so the last words can scroll up past the button bar instead of
-                // stopping at a hard edge above it.
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
                 .verticalScroll(rememberScrollState())
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
@@ -122,63 +211,14 @@ private fun Playing(
             Column(
                 modifier = Modifier.fillMaxWidth().widthIn(max = 560.dp),
                 verticalArrangement = Arrangement.spacedBy(28.dp),
-            ) {
-                Header(title = state.puzzle.title)
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .shadow(elevation = 1.dp, shape = RoundedCornerShape(16.dp))
-                        .background(LocalGameColors.current.cellFill, RoundedCornerShape(16.dp))
-                        .padding(10.dp),
-                ) {
-                    WordGrid(
-                        puzzle = state.puzzle,
-                        found = game.found,
-                        selection = state.selection,
-                        onTap = onTap,
-                        onDragStart = onDragStart,
-                        onDrag = onDrag,
-                        onDragEnd = onDragEnd,
-                    )
-                }
-                Column(
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
-                ) {
-                    Column {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            FoundCount(found = game.found.size, total = total)
-                            Score(points = game.score)
-                        }
-                        Text(
-                            text = state.feedback?.let { feedbackText(it) }.orEmpty(),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = LocalGameColors.current.muted,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 24.dp)
-                                .padding(top = 4.dp)
-                                .semantics { liveRegion = LiveRegionMode.Polite },
-                        )
-                    }
-                    if (game.phase == Phase.SORT) AllFoundCard()
-                    if (game.phase == Phase.FIND) {
-                        WordList(game = game, showing = state.wordListShowing, onToggle = onToggleWordList)
-                    }
-                    FoundTray(words = game.found)
-                }
-            }
+            ) { content() }
         }
     }
 }
 
-/** The name tag, the greeting, and the puzzle's title. */
+/** The name tag, a short line above the title, and the title. */
 @Composable
-private fun Header(title: String) {
+internal fun Header(title: String, greeting: String) {
     Column(
         modifier = Modifier.padding(horizontal = 4.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -194,7 +234,7 @@ private fun Header(title: String) {
                 .padding(horizontal = 12.dp, vertical = 4.dp),
         )
         Text(
-            text = stringResource(R.string.greeting),
+            text = greeting,
             style = MaterialTheme.typography.bodyLarge,
             color = LocalGameColors.current.muted,
             modifier = Modifier.padding(top = 6.dp),
@@ -208,16 +248,14 @@ private fun Header(title: String) {
     }
 }
 
-/** "7 found · 9 left", with the numbers in bold. */
+/** "7 found · 9 left" or "2 sorted · 2 left", with the numbers in bold. */
 @Composable
-private fun FoundCount(found: Int, total: Int) {
-    val left = total - found
-    val spoken = stringResource(R.string.found_count, found, left)
+internal fun CountLine(done: Int, doneLabel: String, left: Int, spoken: String) {
     val number = SpanStyle(fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
     val text = buildAnnotatedString {
-        withStyle(number) { append(found.toString()) }
+        withStyle(number) { append(done.toString()) }
         append(" ")
-        append(stringResource(R.string.found_label))
+        append(doneLabel)
         append("  \u00B7  ")
         withStyle(number) { append(left.toString()) }
         append(" ")
@@ -234,7 +272,7 @@ private fun FoundCount(found: Int, total: Int) {
 
 /** "87 points", flush right on the count line, so points back shows the moment it lands. */
 @Composable
-private fun Score(points: Int) {
+internal fun Score(points: Int) {
     val spoken = pluralStringResource(R.plurals.score, points, points)
     val text = buildAnnotatedString {
         withStyle(SpanStyle(fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)) { append(points.toString()) }
@@ -360,29 +398,6 @@ private fun WordList(game: GameState, showing: Boolean, onToggle: () -> Unit) {
 
 private const val WORD_LIST_COLUMNS = 4
 
-@Composable
-private fun AllFoundCard() {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 16.dp)
-            .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(12.dp))
-            .border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp))
-            .padding(16.dp),
-    ) {
-        Text(
-            text = stringResource(R.string.all_found_title),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.semantics { heading() },
-        )
-        Text(
-            text = stringResource(R.string.all_found_body),
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(top = 4.dp),
-        )
-    }
-}
-
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FoundTray(words: List<String>) {
@@ -428,4 +443,4 @@ private fun FoundTray(words: List<String>) {
 }
 
 /** A small, fixed tilt for each found-word chip, in degrees, so the tray feels placed by hand. */
-private val CHIP_TILTS = listOf(-3f, 2f, -1.5f, 3f, -2.5f, 1.5f, -1f)
+internal val CHIP_TILTS = listOf(-3f, 2f, -1.5f, 3f, -2.5f, 1.5f, -1f)

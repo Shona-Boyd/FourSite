@@ -56,6 +56,14 @@ Week 2 shipped a working find screen with a plain look: filled color bands over 
 
 **Decision:** Warmer.
 
+## Round 7: sort and results in the warm look
+
+**Tried:** The sort and results screens in the warmer look, with the count and score on one line, white word tiles that turn dark and tilt when picked, and solved groups as tilted color cards.
+
+**Feedback:** The plain "Yes!" after a solved group felt weak, so it became a dark sticker that pops in with a line, kept to one line. Showing difficulty tiers, and a purple group color, felt too close to another game, so the tiers never show and the colors follow solve order instead. The share text should use icons. The lines should rotate, from a list of 20 to 50.
+
+**Decision:** Build it. Picked words lift and turn dark, Shuffle stays, and the hint cost shows on its button.
+
 ## What the rounds taught
 
 - **Warmth comes from color, paper, and tilt, not from messy lines.** Smooth loops on a warm, playful page felt more human than wobbly ones.

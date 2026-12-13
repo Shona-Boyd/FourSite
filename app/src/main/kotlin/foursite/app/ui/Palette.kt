@@ -5,9 +5,13 @@ package foursite.app.ui
  * unit test can check them against WCAG 2.2 AA contrast (NFR-5).
  *
  * The light palette is the "warmer" direction from docs/design/visual-direction.md: peach paper,
- * warm decorative circles, and one loop color per found word. It has no four-color group scheme
- * (NFR-7). Found words are also marked by a loop shape and bold letters, so color is never the only
- * signal (NFR-6). The dark palette keeps the week 2 colors until a warm dark theme is designed.
+ * warm decorative circles, and one loop color per found word. Found words are also marked by a loop
+ * shape and bold letters, so color is never the only signal (NFR-6).
+ *
+ * Solved groups take [groupCards] in the order the player solves them, not by difficulty, so a
+ * color never gives away how hard a group was (NFR-7). Each card also names its category, so color
+ * is never the only way to tell groups apart (NFR-6). The dark palette keeps the week 2 colors until
+ * a warm dark theme is designed.
  */
 data class Palette(
     val background: Long,
@@ -23,6 +27,10 @@ data class Palette(
     val paperDots: Long,
     val circles: List<Long>,
     val loops: List<Long>,
+    /** The fill of a solved group's card, by the order it was solved. */
+    val groupCards: List<Long>,
+    /** The shadow and edge of a solved group's card, matching [groupCards]. */
+    val groupEdges: List<Long>,
 ) {
     /** Every text color paired with each background it's drawn on. Text needs 4.5 to 1. */
     val textPairs: Map<String, Pair<Long, Long>>
@@ -36,7 +44,8 @@ data class Palette(
             "text on accent" to (onAccent to accent),
             "text on chip" to (onChip to chip),
         ) + circles.mapIndexed { i, circle -> "ink on circle ${i + 1}" to (ink to circle) } +
-            circles.mapIndexed { i, circle -> "muted on circle ${i + 1}" to (muted to circle) }
+            circles.mapIndexed { i, circle -> "muted on circle ${i + 1}" to (muted to circle) } +
+            groupCards.mapIndexed { i, card -> "ink on group card ${i + 1}" to (ink to card) }
 
     /** Each loop color against the grid it's drawn on. Graphics need 3 to 1 (WCAG 1.4.11). */
     val loopPairs: Map<String, Pair<Long, Long>>
@@ -60,6 +69,8 @@ data class Palette(
             paperDots = 0x295E3D2E,
             circles = listOf(0xFFFFB98A, 0xFFFF9F8F, 0xFFFFD27F),
             loops = listOf(0xFFC8326B, 0xFFC2410C, 0xFF9A6A00, 0xFF9C2F2F, 0xFF8E3B8E),
+            groupCards = listOf(0xFFFFD27F, 0xFFFFB98A, 0xFFFF9F8F, 0xFFBFE3D0),
+            groupEdges = listOf(0xFF9A6A00, 0xFFC2410C, 0xFF9C2F2F, 0xFF2F6B4F),
         )
 
         val Dark = Palette(
@@ -76,6 +87,8 @@ data class Palette(
             paperDots = 0x14FFFFFF,
             circles = listOf(0xFF2A1F1A, 0xFF2E1E1C, 0xFF2C2418),
             loops = listOf(0xFFFF8FB8, 0xFFFFA06B, 0xFFE8C25A, 0xFFFF8A80, 0xFFD9A0E8),
+            groupCards = listOf(0xFF4A3812, 0xFF4F2A14, 0xFF4F2420, 0xFF1C4232),
+            groupEdges = listOf(0xFFE8C25A, 0xFFFFA06B, 0xFFFF8A80, 0xFF7FD1A8),
         )
     }
 }

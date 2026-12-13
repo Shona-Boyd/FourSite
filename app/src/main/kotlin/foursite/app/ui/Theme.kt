@@ -29,9 +29,17 @@ data class GameColors(
     val paperDots: Color,
     val circles: List<Color>,
     val loops: List<Color>,
+    val groupCards: List<Color>,
+    val groupEdges: List<Color>,
 ) {
     /** The loop color for the word found in this position, counting from 0. */
     fun loopFor(foundIndex: Int): Color = loops[foundIndex % loops.size]
+
+    /** The card fill for the group solved in this position, counting from 0. */
+    fun groupCardFor(solvedIndex: Int): Color = groupCards[solvedIndex % groupCards.size]
+
+    /** The card edge for the group solved in this position, counting from 0. */
+    fun groupEdgeFor(solvedIndex: Int): Color = groupEdges[solvedIndex % groupEdges.size]
 }
 
 val LocalGameColors = staticCompositionLocalOf { Palette.Light.toGameColors() }
@@ -45,6 +53,8 @@ private fun Palette.toGameColors() = GameColors(
     paperDots = Color(paperDots),
     circles = circles.map(::Color),
     loops = loops.map(::Color),
+    groupCards = groupCards.map(::Color),
+    groupEdges = groupEdges.map(::Color),
 )
 
 /** Bricolage Grotesque, bundled as one variable font (SIL Open Font License, see licenses/). */

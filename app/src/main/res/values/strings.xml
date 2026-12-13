@@ -37,6 +37,95 @@
     </plurals>
     <string name="word_list_found">Found: %1$s</string>
     <string name="tray_empty">Words you find show up here.</string>
-    <string name="all_found_title">You found all 16 words</string>
-    <string name="all_found_body">Next, you\'ll sort them into four groups of four. Sorting arrives in the next build.</string>
+    <!-- Sort phase (WP-11, WP-12) -->
+    <string name="sort_greeting">Now find the four groups of four.</string>
+    <string name="sorted_label">sorted</string>
+    <string name="sort_count">%1$d sorted, %2$d left</string>
+    <string name="sort_start">Tap four words you think belong together.</string>
+    <string name="sort_check">Check this group</string>
+    <plurals name="sort_pick_more">
+        <item quantity="one">Pick %1$d more</item>
+        <item quantity="other">Pick %1$d more</item>
+    </plurals>
+    <string name="sort_shuffle">Shuffle</string>
+    <string name="sort_hint">Hint (\u221215)</string>
+    <string name="sort_clear">Clear</string>
+    <string name="sort_wrong">Not quite. 10 points off.</string>
+    <string name="sort_already_tried">You already tried that group, so no points come off.</string>
+    <string name="sort_hint_label">Hint:</string>
+    <string name="sort_hint_text">%1$s goes with \u201C%2$s\u201D.</string>
+    <string name="sort_hint_none">You\'ve seen every hint for that group. Try a group of your own.</string>
+    <string name="sort_tile_picked">picked</string>
+    <string name="sort_tile_not_picked">not picked</string>
+    <string name="sort_group_solved">Solved: %1$s. %2$s</string>
+    <!-- The line on the sticker after each solved group. One is picked at random. First drafts for Shona. -->
+    <string-array name="sort_lines_first">
+        <item>Ooh, you saw that.</item>
+        <item>There it is.</item>
+        <item>First one down.</item>
+        <item>Okay, I see you.</item>
+        <item>Strong start.</item>
+        <item>That\'s how you open.</item>
+        <item>One down, three to go.</item>
+        <item>Nice eye.</item>
+    </string-array>
+    <string-array name="sort_lines_middle">
+        <item>Two down. You\'re cooking.</item>
+        <item>Keep that energy.</item>
+        <item>You\'re on a roll.</item>
+        <item>Okay, show off.</item>
+        <item>Smooth.</item>
+        <item>Another one.</item>
+        <item>That was a sneaky one.</item>
+        <item>Clean. Keep going.</item>
+    </string-array>
+    <string-array name="sort_lines_last">
+        <item>Clean sweep. All four.</item>
+        <item>And that\'s the whole board.</item>
+        <item>Done, and done well.</item>
+        <item>All sorted. Take a bow.</item>
+        <item>Every last one.</item>
+        <item>Finished. Proud of you.</item>
+        <item>That\'s a wrap.</item>
+        <item>Four for four.</item>
+    </string-array>
+
+    <!-- Results (WP-13) -->
+    <string name="results_out_of">points out of 100</string>
+    <string name="results_time">Time</string>
+    <string name="results_mistakes">Mistakes</string>
+    <string name="results_hints">Hints</string>
+    <string name="results_groups">The groups</string>
+    <string name="results_share_heading">What you\'d share</string>
+    <string name="results_next">Next puzzle</string>
+    <string name="results_share">Share</string>
+    <string name="results_play_again">Play again</string>
+    <string name="results_share_chooser">Share your result</string>
+    <!-- The results headline. One is picked at random. First drafts for Shona. -->
+    <string-array name="results_headlines">
+        <item>You did that.</item>
+        <item>Look at you.</item>
+        <item>That\'s how it\'s done.</item>
+        <item>Somebody\'s sharp today.</item>
+        <item>Puzzle handled.</item>
+        <item>Well, that was fun.</item>
+        <item>Sorted, every bit of it.</item>
+        <item>Not bad at all.</item>
+        <item>Your brain showed up today.</item>
+        <item>Go ahead, take a bow.</item>
+        <item>You made that look easy.</item>
+        <item>Done. Stretch, sip something.</item>
+        <item>That one\'s yours.</item>
+        <item>Pat yourself on the back.</item>
+        <item>Brain: warmed up.</item>
+        <item>Cleaned that right up.</item>
+        <item>Who taught you that?</item>
+        <item>Nice work, friend.</item>
+        <item>You came, you saw, you sorted.</item>
+        <item>That was a good one.</item>
+        <item>Proud of you.</item>
+        <item>Big brain energy.</item>
+        <item>Another one in the books.</item>
+        <item>Now that felt good.</item>
+    </string-array>
 </resources>
