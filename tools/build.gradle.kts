@@ -15,7 +15,7 @@ kotlin {
 }
 
 application {
-    mainClass.set("wordpuzzle.tools.MainKt")
+    mainClass.set("foursite.tools.MainKt")
     applicationName = "puzzle"
 }
 
@@ -29,13 +29,16 @@ dependencies {
 
 tasks.test { useJUnitPlatform() }
 
-// Validates every authored puzzle in the repo. CI runs this on every push.
+// Checks puzzles against the content rules. CI runs this on every push.
+// By default it checks the sample in this repo. To check the private pack, pass its folder:
+//   ./gradlew :tools:checkPuzzles -PpuzzlesDir=../foursite-puzzles/puzzles
 tasks.register<JavaExec>("checkPuzzles") {
     group = "verification"
     description = "Checks every authored and built puzzle against the content rules."
     classpath = sourceSets["main"].runtimeClasspath
-    mainClass.set("wordpuzzle.tools.MainKt")
-    args("check", rootProject.file("content/puzzles").absolutePath)
+    mainClass.set("foursite.tools.MainKt")
+    val dir = providers.gradleProperty("puzzlesDir").orElse("content/puzzles")
+    args("check", rootProject.file(dir.get()).absolutePath)
 }
 
 // Run the tool from the repo root, so paths like content/puzzles/... work as written in the docs.

@@ -1,8 +1,8 @@
-# Word puzzle (working title)
+# FourSite
 
-An Android puzzle game where 16 words hide in a letter grid with no word list. Find them, then sort them into four groups of four.
+FourSite is an Android puzzle game where 16 words hide in a letter grid with no word list. Find them, then sort them into four groups of four.
 
-[![CI](https://github.com/Shona-Boyd/word-puzzle-game/actions/workflows/ci.yml/badge.svg)](https://github.com/Shona-Boyd/word-puzzle-game/actions/workflows/ci.yml)
+[![CI](https://github.com/Shona-Boyd/foursite/actions/workflows/ci.yml/badge.svg)](https://github.com/Shona-Boyd/foursite/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/code-MIT-blue)
 
 > **Status:** Week 1 of 4. The game rules and puzzle tool are built and tested. The Android app comes in week 2. See the [release plan](docs/product/prd.md#release-plan).
@@ -33,13 +33,15 @@ A puzzle is hard in a good way when:
 
 The puzzle tool checks the rules code can check, and a human playtest checks the rest. See [content rules](docs/product/prd.md#puzzle-content-rules) and [how to write a puzzle](content/README.md).
 
+The shipped puzzles live in a separate private repo, because every puzzle file holds its answers. This repo has one sample puzzle so the tools and tests run for anyone. See [ADR 0007](docs/decisions/0007-private-puzzle-pack.md).
+
 ## Architecture
 
 ```
-content/puzzles/authored/*.json      words and categories, written by hand
+puzzles/authored/*.json              words and categories, written by hand (private repo)
         │
         ▼  tools (command line)      places words, fills the grid, checks the rules
-content/puzzles/built/*.json         grid, placements, and groups
+puzzles/built/*.json                 grid, placements, and groups
         │
         ▼  app (Android, week 2)     loads bundled puzzles and runs a game
 core (plain Kotlin)                  grid, selection, content rules, game state and scoring
@@ -68,6 +70,7 @@ All game rules live in `core`, which has no Android code. The app and the puzzle
 | Ship a puzzle pack before a daily puzzle | [ADR 0004](docs/decisions/0004-pack-before-daily.md) |
 | Kotlin and Compose, with logic in plain Kotlin | [ADR 0005](docs/decisions/0005-kotlin-compose-pure-core.md) |
 | MIT for code, all rights reserved for puzzles | [ADR 0006](docs/decisions/0006-licensing.md) |
+| Keep the puzzle pack in a private repo | [ADR 0007](docs/decisions/0007-private-puzzle-pack.md) |
 
 The product requirements are in the [PRD](docs/product/prd.md), and the work is broken into [user stories](docs/product/stories.md).
 
@@ -77,7 +80,7 @@ Prerequisite: JDK 17 or later.
 
 ```
 ./gradlew build                     # compile and run all tests
-./gradlew :tools:checkPuzzles       # check every puzzle against the content rules
+./gradlew :tools:checkPuzzles       # check the sample puzzle against the content rules
 ./gradlew :tools:run --args="build content/puzzles/authored/sample-001.json content/puzzles/built"
 ./gradlew :tools:run --args="show content/puzzles/built/sample-001.json"
 ```

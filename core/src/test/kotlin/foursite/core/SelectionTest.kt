@@ -1,4 +1,4 @@
-package wordpuzzle.core
+package foursite.core
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

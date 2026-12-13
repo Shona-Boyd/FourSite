@@ -1,4 +1,4 @@
-package wordpuzzle.core
+package foursite.core
 
 enum class Phase { FIND, SORT, FINISHED }
 

@@ -1,4 +1,4 @@
-# Product requirements: word search and grouping puzzle (v1)
+# Product requirements: FourSite (v1)
 
 | | |
 | --- | --- |
@@ -6,7 +6,7 @@
 | Status | Draft for review |
 | Last updated | December 12, 2026 |
 | Target | Google Play closed test by January 10, 2027 |
-| Working title | To be decided (see [open questions](#open-questions)) |
+| Name | FourSite (pending a Play Store and trademark check) |
 
 ## Summary
 
@@ -103,6 +103,7 @@ v1 has no analytics, so the closed test measures success with Play Console data 
 | NFR-5 | Meets WCAG 2.2 AA contrast (4.5 to 1 for text) in light and dark themes. |
 | NFR-6 | Every action works with TalkBack and with taps only. Groups are never told apart by color alone. |
 | NFR-7 | Uses its own name, look, and puzzles. No name, branding, color scheme, or puzzles from NYT Connections, NYT Strands, or any other game. |
+| NFR-8 | Puzzle answers never appear in the public code repo. The shipped pack lives in a private repo. |
 
 ## Release plan
 
@@ -123,13 +124,14 @@ Google Play requires new personal developer accounts to run a closed test with a
 | A puzzle has two valid groupings | Players feel cheated | Every puzzle gets a playtest by someone who didn't write it |
 | Finding 12 testers for 14 days | Production release slips | Recruit testers in week 3 |
 | The find phase feels slow without a word list | Players quit before sorting | Week 2 playtest; word-length hint is the first fallback |
-| The name is taken | Rename late | Search the Play Store and trademarks before week 4 |
+| The name FourSite is taken | Rename late | Search the Play Store and trademarks before week 4 |
+| Puzzle answers leak through the public repo | Spoilers for the whole pack | Keep the pack in a private repo ([ADR 0007](../decisions/0007-private-puzzle-pack.md)) |
 
 ## Open questions
 
 | Question | Recommendation | Decide by |
 | --- | --- | --- |
-| What is the game called? | Pick after a Play Store and trademark search. Avoid names that echo existing games. | Week 3 |
+| Is FourSite clear to use? | Run a Play Store and trademark search before the store listing. | Week 3 |
 | Should players start sorting before finding all 16 words? | No for v1 (see [ADR 0001](../decisions/0001-strict-find-then-sort.md)). Revisit after week 2 playtests. | Week 2 |
 | Add a daily puzzle? | Not in v1 (see [ADR 0004](../decisions/0004-pack-before-daily.md)). | After launch |
 

@@ -1,7 +1,7 @@
-package wordpuzzle.tools
+package foursite.tools
 
-import wordpuzzle.core.GridBuilder
-import wordpuzzle.core.PuzzleJson
+import foursite.core.GridBuilder
+import foursite.core.PuzzleJson
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals

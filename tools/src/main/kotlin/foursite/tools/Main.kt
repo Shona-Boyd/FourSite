@@ -1,12 +1,12 @@
-package wordpuzzle.tools
+package foursite.tools
 
-import wordpuzzle.core.AuthoredPuzzle
-import wordpuzzle.core.BuildFailure
-import wordpuzzle.core.BuiltPuzzle
-import wordpuzzle.core.ContentRules
-import wordpuzzle.core.GridBuilder
-import wordpuzzle.core.PuzzleJson
-import wordpuzzle.core.Violation
+import foursite.core.AuthoredPuzzle
+import foursite.core.BuildFailure
+import foursite.core.BuiltPuzzle
+import foursite.core.ContentRules
+import foursite.core.GridBuilder
+import foursite.core.PuzzleJson
+import foursite.core.Violation
 import java.io.File
 import kotlin.system.exitProcess
 

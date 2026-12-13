@@ -1,4 +1,4 @@
-package wordpuzzle.core
+package foursite.core
 
 /** A broken content rule. [rule] matches an ID in the PRD, such as CR-1. */
 data class Violation(val rule: String, val message: String) {

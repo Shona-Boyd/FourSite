@@ -1,4 +1,4 @@
-package wordpuzzle.core
+package foursite.core
 
 object TestPuzzles {
     val authored = AuthoredPuzzle(

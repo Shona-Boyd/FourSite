@@ -27,6 +27,7 @@ Sizes are S (half a day or less), M (about a day), and L (two days or more).
 | WP-17 | Prepare the store listing and privacy policy | Release | 4 | M | NFR-2 |
 | WP-18 | Ship a signed build to the closed test | Release | 4 | M | Goal 1 |
 | WP-19 | Finish the portfolio README | Release | 4 | M | Goal 3 |
+| WP-20 | Keep puzzle answers out of the public repo | Content | 1 | S | NFR-8 |
 
 ## Week 1: game logic and puzzle tool
 
@@ -88,6 +89,14 @@ As a player, I want the game to keep score fairly and never end in a loss, so th
 - A correct group locks in. A wrong group costs 10 points. A hint costs 15 points. The score never drops below 0.
 - A find hint reveals the first letter of an unfound word. A sort hint reveals one word of an unsolved group and its category.
 - After four correct groups, the puzzle is finished.
+
+### WP-20: Keep puzzle answers out of the public repo
+
+As the puzzle author, I want my puzzle pack in a private repo, so that people can read the code without seeing every answer.
+
+- The shipped pack lives in a private repo with the same `puzzles/authored` and `puzzles/built` folders.
+- The puzzle tool can check any folder with `-PpuzzlesDir`.
+- The public repo keeps one sample puzzle, so the tools and tests run for anyone who clones it.
 
 ## Weeks 2 to 4
 

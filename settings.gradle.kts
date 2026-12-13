@@ -11,6 +11,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "word-puzzle"
+rootProject.name = "foursite"
 
 include(":core", ":tools")

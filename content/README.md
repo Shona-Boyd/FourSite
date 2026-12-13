@@ -7,7 +7,7 @@ Puzzle content, the game's name, and its art are all rights reserved. They aren'
 - `puzzles/authored`: puzzles as the author writes them, with words and categories only
 - `puzzles/built`: the same puzzles with a grid, made by the puzzle tool
 
-`sample-001` is an example for tests and the docs. It isn't part of the shipped pack.
+`sample-001` is an example for tests and the docs. It isn't part of the shipped pack, which lives in a separate private repo so its answers stay private ([ADR 0007](../docs/decisions/0007-private-puzzle-pack.md)).
 
 ## Write a puzzle
 

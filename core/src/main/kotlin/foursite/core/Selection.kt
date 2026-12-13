@@ -1,4 +1,4 @@
-package wordpuzzle.core
+package foursite.core
 
 import kotlin.math.abs
 import kotlin.math.sign
