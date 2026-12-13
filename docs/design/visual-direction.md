@@ -10,21 +10,21 @@ A warm, playful page that invites you to settle in for a few minutes. Personalit
 
 | Role | Color | Notes |
 | --- | --- | --- |
-| Page | `#FFDCC2` peach | With a dot texture, `rgba(107, 74, 58, 0.16)` dots every 14 dp |
+| Page | `#FFDCC2` peach | With a dot texture, dots in the secondary text color at 16% opacity, every 14 dp |
 | Background circles | `#FFB98A`, `#FF9F8F`, `#FFD27F` | Solid circles and two outline rings, behind all content |
 | Grid card | `#FFFFFF` | Rounded corners, 16 dp |
 | Text | `#2B1610` | Grid letters, title, and counts |
-| Secondary text | `#6B4A3A` | Greeting and labels |
+| Secondary text | `#5E3D2E` | Greeting and labels. A shade darker than the mockup's `#6B4A3A`, so it still passes 4.5 to 1 where it crosses a background circle |
 | Name tag | `#C2410C` with white text | Tilted -3 degrees |
 | Word chips | `#2B1610` with white text | Shadow in the word's loop color |
 | Loop colors | `#C8326B`, `#C2410C`, `#9A6A00`, `#9C2F2F`, `#8E3B8E` | One per found word, in turn |
 
-Every text color passes WCAG 2.2 AA (4.5 to 1) on its background. Every loop color has at least 4.7 to 1 contrast on white. A dark theme for this direction is still to come.
+Every text color passes WCAG 2.2 AA (4.5 to 1) on its background. Every loop color has at least 4.7 to 1 contrast on white. The app's unit test checks every text pair, including text over each circle, and every loop color against the grid at 3 to 1. A dark theme for this direction is still to come; until then, dark mode keeps the week 2 colors with lighter loop colors.
 
 ## Type
 
 - **Bricolage Grotesque** for everything on the find screen: 28 sp extra bold for the puzzle title, 15 sp semibold for grid letters.
-- **Caveat** is kept for small handwritten touches, if any return.
+- The app bundles Bricolage Grotesque as one variable font under the SIL Open Font License; see [licenses](../../licenses/).
 
 ## Grid and loops
 

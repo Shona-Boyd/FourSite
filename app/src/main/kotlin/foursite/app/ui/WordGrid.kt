@@ -1,7 +1,6 @@
 package foursite.app.ui
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
@@ -10,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,10 +19,14 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -33,13 +35,17 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import foursite.app.R
 import foursite.core.BuiltPuzzle
 import foursite.core.Cell
+import kotlin.math.atan2
 
 /**
  * The letter grid. A player selects a word by dragging across it, or by tapping its first and
- * last letters (WP-8). Found words get a filled band with an outline, and their letters turn bold.
+ * last letters (WP-8). Each found word gets a smooth loop in its own color, and its letters turn
+ * bold, so color is never the only sign that a word is found (NFR-6). The grid draws no background
+ * of its own: the screen puts it on a card.
  */
 @Composable
 fun WordGrid(
@@ -57,7 +63,7 @@ fun WordGrid(
     val size = grid.size
     val foundPlacements = puzzle.placements.filter { it.word in found }
     val boldCells = foundPlacements.flatMap { it.cells }.toSet() + selection
-    val outline = with(LocalDensity.current) { 2.dp.toPx() }
+    val loopWidth = with(LocalDensity.current) { 2.2.dp.toPx() }
 
     var widthPx by remember { mutableIntStateOf(0) }
     val tap by rememberUpdatedState(onTap)
@@ -77,7 +83,6 @@ fun WordGrid(
         modifier = modifier
             .fillMaxWidth()
             .aspectRatio(1f)
-            .background(colors.cellFill, RoundedCornerShape(12.dp))
             .onSizeChanged { widthPx = it.width }
             .pointerInput(size) {
                 awaitEachGesture {
@@ -105,11 +110,10 @@ fun WordGrid(
         val description = stringResource(R.string.grid_description, size)
         Canvas(modifier = Modifier.fillMaxSize().semantics { contentDescription = description }) {
             val cellPx = this.size.width / size
+            if (selection.isNotEmpty()) band(selection, cellPx, colors.selected, widthFactor = 0.76f)
             foundPlacements.forEach { placement ->
-                band(placement.cells, cellPx, colors.foundOutline, widthFactor = 0.78f)
-                band(placement.cells, cellPx, colors.found, widthFactor = 0.78f, inset = outline)
+                loop(placement.cells, cellPx, colors.loopFor(found.indexOf(placement.word)), loopWidth)
             }
-            if (selection.isNotEmpty()) band(selection, cellPx, colors.selected, widthFactor = 0.84f)
         }
         Column(modifier = Modifier.fillMaxSize()) {
             for (row in 0 until size) {
@@ -119,8 +123,8 @@ fun WordGrid(
                         Box(modifier = Modifier.weight(1f).fillMaxSize(), contentAlignment = Alignment.Center) {
                             Text(
                                 text = grid[cell].toString(),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = if (cell in boldCells) FontWeight.ExtraBold else FontWeight.Medium,
+                                style = MaterialTheme.typography.titleMedium.copy(fontSize = 15.sp),
+                                fontWeight = if (cell in boldCells) FontWeight.ExtraBold else FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                         }
@@ -131,14 +135,39 @@ fun WordGrid(
     }
 }
 
+/** How far a loop sits from the word's center line, as a share of one square. */
+private const val LOOP_RADIUS = 0.38f
+
+/**
+ * Draws one smooth loop around a word: a rounded oval that runs from just past the first letter to
+ * just past the last, at the word's angle.
+ */
+private fun DrawScope.loop(cells: List<Cell>, cellPx: Float, color: Color, strokePx: Float) {
+    fun center(cell: Cell) = Offset((cell.col + 0.5f) * cellPx, (cell.row + 0.5f) * cellPx)
+    val start = center(cells.first())
+    val end = center(cells.last())
+    val radius = cellPx * LOOP_RADIUS
+    val length = (end - start).getDistance()
+    val degrees = Math.toDegrees(atan2((end.y - start.y).toDouble(), (end.x - start.x).toDouble())).toFloat()
+    rotate(degrees = degrees, pivot = start) {
+        drawRoundRect(
+            color = color,
+            topLeft = Offset(start.x - radius, start.y - radius),
+            size = Size(length + 2 * radius, 2 * radius),
+            cornerRadius = CornerRadius(radius, radius),
+            style = Stroke(width = strokePx),
+        )
+    }
+}
+
 /** Draws a rounded band from the first cell's center to the last cell's center. */
-private fun DrawScope.band(cells: List<Cell>, cellPx: Float, color: Color, widthFactor: Float, inset: Float = 0f) {
+private fun DrawScope.band(cells: List<Cell>, cellPx: Float, color: Color, widthFactor: Float) {
     fun center(cell: Cell) = Offset((cell.col + 0.5f) * cellPx, (cell.row + 0.5f) * cellPx)
     drawLine(
         color = color,
         start = center(cells.first()),
         end = center(cells.last()),
-        strokeWidth = cellPx * widthFactor - 2 * inset,
+        strokeWidth = cellPx * widthFactor,
         cap = StrokeCap.Round,
     )
 }

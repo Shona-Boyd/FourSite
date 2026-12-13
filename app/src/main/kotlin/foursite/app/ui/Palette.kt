@@ -2,10 +2,12 @@ package foursite.app.ui
 
 /**
  * FourSite's own colors, as ARGB values. They live in plain Kotlin, apart from Compose, so a fast
- * unit test can check every text color against WCAG 2.2 AA contrast (NFR-5).
+ * unit test can check them against WCAG 2.2 AA contrast (NFR-5).
  *
- * The palette is warm paper and terracotta. It has no four-color group scheme (NFR-7), and found
- * words are also marked by an outline and bold letters, so color is never the only signal (NFR-6).
+ * The light palette is the "warmer" direction from docs/design/visual-direction.md: peach paper,
+ * warm decorative circles, and one loop color per found word. It has no four-color group scheme
+ * (NFR-7). Found words are also marked by a loop shape and bold letters, so color is never the only
+ * signal (NFR-6). The dark palette keeps the week 2 colors until a warm dark theme is designed.
  */
 data class Palette(
     val background: Long,
@@ -15,34 +17,49 @@ data class Palette(
     val muted: Long,
     val accent: Long,
     val onAccent: Long,
-    val found: Long,
+    val chip: Long,
+    val onChip: Long,
     val selected: Long,
+    val paperDots: Long,
+    val circles: List<Long>,
+    val loops: List<Long>,
 ) {
-    /** Every text color paired with each background it's drawn on. */
+    /** Every text color paired with each background it's drawn on. Text needs 4.5 to 1. */
     val textPairs: Map<String, Pair<Long, Long>>
         get() = mapOf(
             "ink on background" to (ink to background),
             "ink on surface" to (ink to surface),
             "ink on grid" to (ink to cellFill),
-            "ink on found word" to (ink to found),
             "ink on selection" to (ink to selected),
             "muted on background" to (muted to background),
             "muted on surface" to (muted to surface),
-            "accent on background" to (accent to background),
             "text on accent" to (onAccent to accent),
-        )
+            "text on chip" to (onChip to chip),
+        ) + circles.mapIndexed { i, circle -> "ink on circle ${i + 1}" to (ink to circle) } +
+            circles.mapIndexed { i, circle -> "muted on circle ${i + 1}" to (muted to circle) }
+
+    /** Each loop color against the grid it's drawn on. Graphics need 3 to 1 (WCAG 1.4.11). */
+    val loopPairs: Map<String, Pair<Long, Long>>
+        get() = loops.mapIndexed { i, loop -> "loop ${i + 1} on grid" to (loop to cellFill) }.toMap()
+
+    /** The loop color for the word found in this position, counting from 0. */
+    fun loopFor(foundIndex: Int): Long = loops[foundIndex % loops.size]
 
     companion object {
         val Light = Palette(
-            background = 0xFFFBF7F1,
+            background = 0xFFFFDCC2,
             surface = 0xFFFFFFFF,
-            cellFill = 0xFFF3E7DC,
-            ink = 0xFF1F1A17,
-            muted = 0xFF5E544D,
-            accent = 0xFF9C3D1B,
+            cellFill = 0xFFFFFFFF,
+            ink = 0xFF2B1610,
+            muted = 0xFF5E3D2E,
+            accent = 0xFFC2410C,
             onAccent = 0xFFFFFFFF,
-            found = 0xFFF1D9C4,
-            selected = 0xFFEDBFA4,
+            chip = 0xFF2B1610,
+            onChip = 0xFFFFFFFF,
+            selected = 0xFFFFD9BF,
+            paperDots = 0x295E3D2E,
+            circles = listOf(0xFFFFB98A, 0xFFFF9F8F, 0xFFFFD27F),
+            loops = listOf(0xFFC8326B, 0xFFC2410C, 0xFF9A6A00, 0xFF9C2F2F, 0xFF8E3B8E),
         )
 
         val Dark = Palette(
@@ -53,8 +70,12 @@ data class Palette(
             muted = 0xFFC2B6AC,
             accent = 0xFFFFB08A,
             onAccent = 0xFF4A1A06,
-            found = 0xFF5A3420,
+            chip = 0xFFF2EBE4,
+            onChip = 0xFF16120F,
             selected = 0xFF7A3F22,
+            paperDots = 0x14FFFFFF,
+            circles = listOf(0xFF2A1F1A, 0xFF2E1E1C, 0xFF2C2418),
+            loops = listOf(0xFFFF8FB8, 0xFFFFA06B, 0xFFE8C25A, 0xFFFF8A80, 0xFFD9A0E8),
         )
     }
 }

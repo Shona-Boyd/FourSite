@@ -102,10 +102,11 @@ Prerequisites: JDK 17 or later and the Android SDK (Android Studio installs it).
 ## Roadmap
 
 - **Week 2 (done):** playable find phase on a phone, with its own light and dark theme
+- **Week 3 (in progress):** the warmer look with smooth loops is in the app
 - **Week 3:** sort phase, hints, scoring screen, saved progress, accessibility pass
 - **Week 4:** store listing and a Google Play closed test
 - **After launch:** more puzzle packs, then a daily puzzle
 
 ## License
 
-The source code is under the [MIT License](LICENSE). Puzzle content, the game's name, and its art are all rights reserved; see [content/LICENSE](content/LICENSE).
+The source code is under the [MIT License](LICENSE). The Bricolage Grotesque font is under the [SIL Open Font License](licenses/BricolageGrotesque-OFL.txt). Puzzle content, the game's name, and its art are all rights reserved; see [content/LICENSE](content/LICENSE).

@@ -3,7 +3,10 @@
     <string name="app_name">FourSite</string>
     <string name="loading">Loading the puzzle</string>
     <string name="load_failed">This puzzle couldn\'t be opened. Reinstalling the app should fix it.</string>
-    <string name="found_count">%1$d of %2$d found</string>
+    <string name="greeting">Settle in. This is your time.</string>
+    <string name="found_count">%1$d found, %2$d left</string>
+    <string name="found_label">found</string>
+    <string name="left_label">left</string>
     <string name="grid_description">Letter grid, %1$d by %1$d. Drag across letters, or tap the first and last letter of a word.</string>
     <string name="feedback_found">Found %1$s</string>
     <string name="feedback_already_found">You already found that one.</string>

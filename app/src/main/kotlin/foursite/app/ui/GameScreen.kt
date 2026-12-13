@@ -24,6 +24,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
@@ -80,53 +92,144 @@ private fun Playing(
 ) {
     val game = state.game
     val total = state.puzzle.placements.size
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .safeDrawingPadding()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Column(modifier = Modifier.fillMaxWidth().widthIn(max = 560.dp)) {
-            Text(
-                text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-            )
-            Text(
-                text = state.puzzle.title,
-                style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.semantics { heading() },
-            )
-            Text(
-                text = stringResource(R.string.found_count, game.found.size, total),
-                style = MaterialTheme.typography.bodyMedium,
-                color = LocalGameColors.current.muted,
-                modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),
-            )
-            WordGrid(
-                puzzle = state.puzzle,
-                found = game.found,
-                selection = state.selection,
-                onTap = onTap,
-                onDragStart = onDragStart,
-                onDrag = onDrag,
-                onDragEnd = onDragEnd,
-            )
-            Text(
-                text = state.feedback?.let { feedbackText(it) }.orEmpty(),
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .padding(top = 12.dp)
-                    .semantics { liveRegion = LiveRegionMode.Polite },
-            )
-            if (game.phase == Phase.SORT) AllFoundCard()
-            FoundTray(words = game.found)
+    Box(modifier = Modifier.fillMaxSize().paper(LocalGameColors.current, MaterialTheme.colorScheme.background)) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .safeDrawingPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 16.dp, end = 16.dp, top = 32.dp, bottom = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth().widthIn(max = 560.dp),
+                verticalArrangement = Arrangement.spacedBy(28.dp),
+            ) {
+                Header(title = state.puzzle.title)
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .shadow(elevation = 1.dp, shape = RoundedCornerShape(16.dp))
+                        .background(LocalGameColors.current.cellFill, RoundedCornerShape(16.dp))
+                        .padding(10.dp),
+                ) {
+                    WordGrid(
+                        puzzle = state.puzzle,
+                        found = game.found,
+                        selection = state.selection,
+                        onTap = onTap,
+                        onDragStart = onDragStart,
+                        onDrag = onDrag,
+                        onDragEnd = onDragEnd,
+                    )
+                }
+                Column(
+                    modifier = Modifier.padding(horizontal = 4.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    Column {
+                        FoundCount(found = game.found.size, total = total)
+                        Text(
+                            text = state.feedback?.let { feedbackText(it) }.orEmpty(),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = LocalGameColors.current.muted,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 24.dp)
+                                .padding(top = 4.dp)
+                                .semantics { liveRegion = LiveRegionMode.Polite },
+                        )
+                    }
+                    if (game.phase == Phase.SORT) AllFoundCard()
+                    FoundTray(words = game.found)
+                }
+            }
         }
     }
+}
+
+/** The name tag, the greeting, and the puzzle's title. */
+@Composable
+private fun Header(title: String) {
+    Column(
+        modifier = Modifier.padding(horizontal = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.app_name),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.ExtraBold,
+            color = MaterialTheme.colorScheme.onPrimary,
+            modifier = Modifier
+                .rotate(-3f)
+                .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(50))
+                .padding(horizontal = 12.dp, vertical = 4.dp),
+        )
+        Text(
+            text = stringResource(R.string.greeting),
+            style = MaterialTheme.typography.bodyLarge,
+            color = LocalGameColors.current.muted,
+            modifier = Modifier.padding(top = 6.dp),
+        )
+        Text(
+            text = title,
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.ExtraBold,
+            modifier = Modifier.semantics { heading() },
+        )
+    }
+}
+
+/** "7 found · 9 left", with the numbers in bold. */
+@Composable
+private fun FoundCount(found: Int, total: Int) {
+    val left = total - found
+    val spoken = stringResource(R.string.found_count, found, left)
+    val number = SpanStyle(fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
+    val text = buildAnnotatedString {
+        withStyle(number) { append(found.toString()) }
+        append(" ")
+        append(stringResource(R.string.found_label))
+        append("  \u00B7  ")
+        withStyle(number) { append(left.toString()) }
+        append(" ")
+        append(stringResource(R.string.left_label))
+    }
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyLarge,
+        fontWeight = FontWeight.SemiBold,
+        color = LocalGameColors.current.muted,
+        modifier = Modifier.semantics { contentDescription = spoken },
+    )
+}
+
+/**
+ * Peach paper with a fine dot texture and a few big, soft circles behind everything. The circles
+ * sit at fixed shares of the screen, so they land in the same places on any phone.
+ */
+private fun Modifier.paper(colors: GameColors, background: Color): Modifier = drawBehind {
+    drawRect(background)
+    val step = 14.dp.toPx()
+    val dot = 1.dp.toPx()
+    var y = step / 2
+    while (y < size.height) {
+        var x = step / 2
+        while (x < size.width) {
+            drawCircle(colors.paperDots, radius = dot, center = Offset(x, y))
+            x += step
+        }
+        y += step
+    }
+    fun at(fx: Float, fy: Float) = Offset(size.width * fx, size.height * fy)
+    val (first, second, third) = colors.circles
+    drawCircle(first, radius = 60.dp.toPx(), center = at(0.12f, 0.06f))
+    drawCircle(second, radius = 46.dp.toPx(), center = at(0.92f, 0.28f))
+    drawCircle(second, radius = 13.dp.toPx(), center = at(0.82f, 0.04f), style = Stroke(width = 4.dp.toPx()))
+    drawCircle(third, radius = 20.dp.toPx(), center = at(0.03f, 0.40f))
+    drawCircle(second, radius = 72.dp.toPx(), center = at(0.10f, 0.95f))
+    drawCircle(first, radius = 34.dp.toPx(), center = at(0.95f, 0.84f))
+    drawCircle(third, radius = 16.5.dp.toPx(), center = at(0.68f, 0.98f), style = Stroke(width = 5.dp.toPx()))
 }
 
 @Composable
@@ -164,28 +267,46 @@ private fun AllFoundCard() {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FoundTray(words: List<String>) {
+    val colors = LocalGameColors.current
     if (words.isEmpty()) {
         Text(
             text = stringResource(R.string.tray_empty),
             style = MaterialTheme.typography.bodyMedium,
-            color = LocalGameColors.current.muted,
+            color = colors.muted,
         )
         return
     }
-    val colors = LocalGameColors.current
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        words.forEach { word ->
+        words.forEachIndexed { index, word ->
+            val shape = RoundedCornerShape(10.dp)
             Box(
                 modifier = Modifier
-                    .background(colors.found, RoundedCornerShape(50))
-                    .border(1.5.dp, colors.foundOutline, RoundedCornerShape(50))
-                    .padding(horizontal = 14.dp, vertical = 8.dp),
+                    .rotate(CHIP_TILTS[index % CHIP_TILTS.size])
+                    .drawBehind {
+                        val offset = 2.dp.toPx()
+                        drawRoundRect(
+                            color = colors.loopFor(index),
+                            topLeft = Offset(offset, offset),
+                            size = size,
+                            cornerRadius = CornerRadius(10.dp.toPx()),
+                        )
+                    }
+                    .background(colors.chip, shape)
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
             ) {
-                Text(text = word, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                Text(
+                    text = word,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = colors.onChip,
+                )
             }
         }
     }
 }
+
+/** A small, fixed tilt for each found-word chip, in degrees, so the tray feels placed by hand. */
+private val CHIP_TILTS = listOf(-3f, 2f, -1.5f, 3f, -2.5f, 1.5f, -1f)
