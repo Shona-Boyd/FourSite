@@ -1,0 +1,189 @@
+{
+    "id": "sample-001",
+    "title": "Sample: Under lock and key",
+    "groups": [
+        {
+            "category": "Things with keys",
+            "tier": 1,
+            "words": [
+                "PIANO",
+                "MAP",
+                "FLORIDA",
+                "ANSWER"
+            ]
+        },
+        {
+            "category": "___ cake",
+            "tier": 2,
+            "words": [
+                "SPONGE",
+                "CUP",
+                "PAN",
+                "CHEESE"
+            ]
+        },
+        {
+            "category": "Things you can draw",
+            "tier": 3,
+            "words": [
+                "BATH",
+                "SWORD",
+                "BREATH",
+                "BLANK"
+            ]
+        },
+        {
+            "category": "Hidden body parts",
+            "tier": 4,
+            "words": [
+                "CHINA",
+                "LEGEND",
+                "ARMADA",
+                "SHIPYARD"
+            ]
+        }
+    ],
+    "rows": [
+        "RSPONGEPAM",
+        "AACADNEGEL",
+        "DNUADIROLF",
+        "ASPNHHTABA",
+        "MWEIEDROWS",
+        "RESHRPIANO",
+        "ARECPANSHH",
+        "CNEHBLANKP",
+        "DSHIPYARDL",
+        "GACHTAERBW"
+    ],
+    "placements": [
+        {
+            "word": "SHIPYARD",
+            "start": {
+                "row": 8,
+                "col": 1
+            },
+            "direction": "EAST"
+        },
+        {
+            "word": "FLORIDA",
+            "start": {
+                "row": 2,
+                "col": 9
+            },
+            "direction": "WEST"
+        },
+        {
+            "word": "ANSWER",
+            "start": {
+                "row": 1,
+                "col": 1
+            },
+            "direction": "SOUTH"
+        },
+        {
+            "word": "SPONGE",
+            "start": {
+                "row": 0,
+                "col": 1
+            },
+            "direction": "EAST"
+        },
+        {
+            "word": "CHEESE",
+            "start": {
+                "row": 9,
+                "col": 2
+            },
+            "direction": "NORTH"
+        },
+        {
+            "word": "BREATH",
+            "start": {
+                "row": 9,
+                "col": 8
+            },
+            "direction": "WEST"
+        },
+        {
+            "word": "LEGEND",
+            "start": {
+                "row": 1,
+                "col": 9
+            },
+            "direction": "WEST"
+        },
+        {
+            "word": "ARMADA",
+            "start": {
+                "row": 6,
+                "col": 0
+            },
+            "direction": "NORTH"
+        },
+        {
+            "word": "PIANO",
+            "start": {
+                "row": 5,
+                "col": 5
+            },
+            "direction": "EAST"
+        },
+        {
+            "word": "SWORD",
+            "start": {
+                "row": 4,
+                "col": 9
+            },
+            "direction": "WEST"
+        },
+        {
+            "word": "BLANK",
+            "start": {
+                "row": 7,
+                "col": 4
+            },
+            "direction": "EAST"
+        },
+        {
+            "word": "CHINA",
+            "start": {
+                "row": 6,
+                "col": 3
+            },
+            "direction": "NORTH"
+        },
+        {
+            "word": "BATH",
+            "start": {
+                "row": 3,
+                "col": 8
+            },
+            "direction": "WEST"
+        },
+        {
+            "word": "MAP",
+            "start": {
+                "row": 0,
+                "col": 9
+            },
+            "direction": "WEST"
+        },
+        {
+            "word": "CUP",
+            "start": {
+                "row": 1,
+                "col": 2
+            },
+            "direction": "SOUTH"
+        },
+        {
+            "word": "PAN",
+            "start": {
+                "row": 6,
+                "col": 4
+            },
+            "direction": "EAST"
+        }
+    ],
+    "seed": 141934478
+}
