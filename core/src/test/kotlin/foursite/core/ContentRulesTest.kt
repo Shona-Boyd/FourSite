@@ -47,14 +47,13 @@ class ContentRulesTest {
     }
 
     @Test
-    fun `CR-7 needs one group per tier`() {
-        val groups = good.groups.map { it.copy(tier = 1) }
-        assertTrue("CR-7" in rulesBroken(good.copy(groups = groups)))
+    fun `groups need no difficulty ranking`() {
+        assertTrue(ContentRules.check(good).isEmpty())
     }
 
     @Test
     fun `reports every problem, not only the first`() {
-        val groups = listOf(Group("", 1, listOf("OX")))
+        val groups = listOf(Group("", listOf("OX")))
         assertTrue(ContentRules.check(good.copy(title = "", groups = groups)).size >= 4)
     }
 

@@ -62,7 +62,7 @@ As a player, I want to select a line of letters and have the game recognize a hi
 
 As the puzzle author, I want to write a puzzle as a short JSON file, so that I can focus on words and categories, not grids.
 
-- An authored file has an ID, a title, and four groups, each with a category, a tier from 1 to 4, and four words.
+- An authored file has an ID, a title, and four groups, each with a category and four words. (Until Dec 13, 2026, each group also had a tier from 1 to 4.)
 - A built file adds the grid rows and each word's placement.
 - The format is documented with an example in the repo.
 

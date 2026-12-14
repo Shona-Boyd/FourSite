@@ -28,7 +28,7 @@ A puzzle is hard in a good way when:
 
 - Every word is one a general adult reader knows. The difficulty is in the link: "things with keys" (piano, map, Florida, answer) beats "musical instruments."
 - At least two words plausibly fit two groups.
-- Groups run from tier 1 (direct) to tier 4 (wordplay, such as hidden words).
+- Groups have no difficulty ranking. Each puzzle mixes straight links with wordplay by feel, and some words fit two groups on purpose.
 - Words run in all eight directions and cross where they share letters.
 
 The puzzle tool checks the rules code can check, and a human playtest checks the rest. See [content rules](docs/product/prd.md#puzzle-content-rules) and [how to write a puzzle](content/README.md).

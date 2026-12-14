@@ -2,9 +2,9 @@
   "id": "sample-001",
   "title": "Sample: Under lock and key",
   "groups": [
-    { "category": "Things with keys", "tier": 1, "words": ["PIANO", "MAP", "FLORIDA", "ANSWER"] },
-    { "category": "___ cake", "tier": 2, "words": ["SPONGE", "CUP", "PAN", "CHEESE"] },
-    { "category": "Things you can draw", "tier": 3, "words": ["BATH", "SWORD", "BREATH", "BLANK"] },
-    { "category": "Hidden body parts", "tier": 4, "words": ["CHINA", "LEGEND", "ARMADA", "SHIPYARD"] }
+    { "category": "Things with keys", "words": ["PIANO", "MAP", "FLORIDA", "ANSWER"] },
+    { "category": "___ cake", "words": ["SPONGE", "CUP", "PAN", "CHEESE"] },
+    { "category": "Things you can draw", "words": ["BATH", "SWORD", "BREATH", "BLANK"] },
+    { "category": "Hidden body parts", "words": ["CHINA", "LEGEND", "ARMADA", "SHIPYARD"] }
   ]
 }

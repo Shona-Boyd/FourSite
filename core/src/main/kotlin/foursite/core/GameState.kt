@@ -142,7 +142,7 @@ data class GameState(
     fun hint(): Outcome<Hint> = when (phase) {
         Phase.FIND -> Outcome(this, Hint.NoneLeft)
         Phase.SORT -> {
-            val group = puzzle.groups.filter { it !in solved }.minByOrNull { it.tier }
+            val group = puzzle.groups.firstOrNull { it !in solved }
             val word = group?.words?.firstOrNull { it !in revealedGroupWords }
             if (group == null || word == null) {
                 Outcome(this, Hint.NoneLeft)

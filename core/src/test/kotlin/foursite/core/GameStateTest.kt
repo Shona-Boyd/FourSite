@@ -104,10 +104,10 @@ class GameStateTest {
     }
 
     @Test
-    fun `a sort hint reveals a word from the easiest unsolved group`() {
+    fun `a sort hint reveals a word from the first unsolved group, in the order the author wrote them`() {
         val outcome = allFound().hint()
-        val tier1 = puzzle.groups.first { it.tier == 1 }
-        assertEquals(Hint.GroupWord(tier1.words.first(), tier1.category), outcome.result)
+        val first = puzzle.groups.first()
+        assertEquals(Hint.GroupWord(first.words.first(), first.category), outcome.result)
     }
 
     @Test

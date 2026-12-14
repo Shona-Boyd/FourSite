@@ -69,7 +69,7 @@ v1 has no analytics, so the closed test measures success with Play Console data 
 | FR-3 | Accept a selection in either reading direction when it matches a hidden word. | Must |
 | FR-4 | Keep found words in a tray and highlight them in the grid. | Must |
 | FR-5 | Start the sort phase only when all 16 words are found. | Must |
-| FR-6 | Let the player submit four words as a group and say whether the group is correct. Solved groups show as cards that name the category, colored by the order they were solved, never by difficulty. Difficulty tiers never show to the player. | Must |
+| FR-6 | Let the player submit four words as a group and say whether the group is correct. Solved groups show as cards that name the category, colored by the order they were solved, never by difficulty. Puzzles have no difficulty ranking. | Must |
 | FR-7 | Score each puzzle from 100: minus 10 per wrong group, minus 5 per hint, minus the word list price (FR-15), plus points back (FR-16). The score stays between 0 and 100 and shows on the found-count line, flush right, during play. No puzzle ends in a loss. | Must |
 | FR-8 | During the sort phase, offer a hint that shows one word and its group's category. The find phase has no hint. Show word list (FR-15) is the help there. | Must |
 | FR-9 | Show a finish screen with points, time, mistakes, hints, and a spoiler-free share text that uses icons, never words, categories, or a grid of colors. | Must |
@@ -92,7 +92,7 @@ v1 has no analytics, so the closed test measures success with Play Console data 
 | CR-4 | Each word appears in the grid exactly once. | Tool |
 | CR-5 | Each puzzle has exactly one correct grouping. | Playtest |
 | CR-6 | Each puzzle has at least two words that plausibly fit two groups. | Author and playtest |
-| CR-7 | Groups are tiered 1 to 4, with tier 4 built on wordplay. | Author |
+| CR-7 | Retired Dec 13, 2026. Groups have no difficulty ranking; the author mixes straight links and wordplay by feel. | Author |
 | CR-8 | Every word is one a general adult reader knows. | Playtest |
 | CR-9 | Words never overlap or touch end to end along the same line. They may cross at an angle. | Tool |
 
