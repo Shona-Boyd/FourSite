@@ -84,6 +84,10 @@ The product requirements are in the [PRD](docs/product/prd.md), and the work is 
 
 The look came out of six rounds of mockups and feedback, from muted first drafts to a warm, playful page with smooth loops. The [design log](docs/design/design-log.md) walks through each round, and [visual direction](docs/design/visual-direction.md) has the colors, type, and layout.
 
+## Build log
+
+The [build log](docs/build-log.md) records what got done each day, who made each call, and why, including how AI drafts are directed and checked.
+
 ## Build and run
 
 Prerequisites: JDK 21 or later and the Android SDK (Android Studio installs it).
