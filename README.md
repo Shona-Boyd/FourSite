@@ -18,6 +18,8 @@ FourSite is an Android puzzle game where 16 words hide in a letter grid, and the
 
 ## Why I built it
 
+The reason why I wanted to make the app is not only because I wanted to showcase my skills, but that most apps on the market are not geared toward me in this space: a consumer who likes language challenges, the need to pull out a dictionary, and who is not satisfied with basic knowledge.
+
 Most word searches hand you the word list, so the only challenge is scanning. Most grouping puzzles hand you the words, so the only challenge is the links. I wanted a puzzle that makes you think about meaning while you search, with categories that are hard because they're clever, not because the words are obscure.
 
 I also built it the way I'd build any product: a PRD, user stories with acceptance criteria, and a decision record for each tradeoff. Those live in [`docs/`](docs/) next to the code.
@@ -74,6 +76,7 @@ All game rules live in `core`, which has no Android code. The app and the puzzle
 | Use a 12 by 12 grid with space between words | [ADR 0008](docs/decisions/0008-bigger-grid-with-space-between-words.md) |
 | Use a warm, playful look with smooth loops | [ADR 0009](docs/decisions/0009-warm-hand-drawn-look.md) |
 | Price the word list and give points back for real words | [ADR 0010](docs/decisions/0010-word-list-and-points-back.md) |
+| Check AI-drafted puzzles for microaggressions as well as accuracy | [ADR 0011](docs/decisions/0011-check-ai-drafts-for-microaggressions.md) |
 
 The product requirements are in the [PRD](docs/product/prd.md), and the work is broken into [user stories](docs/product/stories.md).
 

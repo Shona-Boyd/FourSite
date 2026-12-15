@@ -95,6 +95,7 @@ v1 has no analytics, so the closed test measures success with Play Console data 
 | CR-7 | Retired Dec 13, 2026. Groups have no difficulty ranking; the author mixes straight links and wordplay by feel. | Author |
 | CR-8 | Every word is one a general adult reader knows. | Playtest |
 | CR-9 | Words never overlap or touch end to end along the same line. They may cross at an angle. | Tool |
+| CR-10 | Every AI-drafted puzzle is assessed for microaggressions as well as accuracy before it's built. See [ADR 0011](../decisions/0011-check-ai-drafts-for-microaggressions.md). | Owner |
 
 ### Non-functional
 
