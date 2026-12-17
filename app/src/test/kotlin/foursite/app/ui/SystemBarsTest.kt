@@ -112,7 +112,9 @@ class SystemBarsTest {
 
     /** The scrolling area starts below the status bar and ends above the button bar. */
     private fun assertClearOfBars(screen: String) {
-        rule.waitForIdle()
+        // Robolectric hands the app its own empty insets again after a new screen lays out, which
+        // a real phone never does, so the bars go back on before each measurement.
+        giveThePhoneSystemBars()
         val density = rule.activity.resources.displayMetrics.density
         val screenHeight = rule.onRoot().fetchSemanticsNode().size.height / density
         val page = rule.onNodeWithTag(PAGE_SCROLL_TAG).fetchSemanticsNode().boundsInRoot
@@ -131,6 +133,7 @@ class SystemBarsTest {
 
     /** Scrolled to, the All puzzles link sits fully above the button bar. */
     private fun assertLinkClearOfBars(screen: String) {
+        giveThePhoneSystemBars()
         val density = rule.activity.resources.displayMetrics.density
         val screenHeight = rule.onRoot().fetchSemanticsNode().size.height / density
         val link = rule.onNodeWithText(string(R.string.all_puzzles)).performScrollTo().fetchSemanticsNode().boundsInRoot
