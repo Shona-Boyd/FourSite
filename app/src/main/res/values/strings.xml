@@ -139,6 +139,28 @@
     <string name="feedback_not_ready">The feedback form isn\'t set up yet. Please check back in the next build.</string>
     <string name="feedback_no_browser">There\'s no browser on this phone to open the feedback form.</string>
     <string name="feedback_ok">OK</string>
+    <string name="grid_large_note">Drag to move around the grid. Tap the first and last letter of a word to pick it.</string>
+
+    <!-- Menu and Accessibility page (FR-19). First drafts for the owner's markup. -->
+    <string name="menu_button">Menu</string>
+    <string name="menu_accessibility">Accessibility</string>
+    <string name="a11y_title">Accessibility</string>
+    <string name="a11y_greeting">Make FourSite work your way.</string>
+    <string name="a11y_phone_note">TalkBack and text size come from your phone\'s settings, and FourSite follows them. If your phone\'s animations are off, FourSite\'s motion stays off too.</string>
+    <string name="a11y_large_title">Larger letters</string>
+    <string name="a11y_large_detail">A bigger grid that you drag to move around. Pick a word by tapping its first and last letters.</string>
+    <string name="a11y_contrast_title">High contrast</string>
+    <string name="a11y_contrast_detail">Darker text, stronger colors, and a plain background.</string>
+    <string name="a11y_symbols_title">Shapes on groups</string>
+    <string name="a11y_symbols_detail">Each solved group gets a shape as well as a color: %1$s.</string>
+    <string name="a11y_motion_title">Reduce motion</string>
+    <string name="a11y_motion_detail">Stops stickers from popping in.</string>
+    <string name="a11y_motion_detail_phone">Already on, because your phone\'s animations are off.</string>
+    <string name="a11y_timer_title">Hide the timer</string>
+    <string name="a11y_timer_detail">Leaves your time off the results and the share text.</string>
+    <string name="a11y_vibration_title">Vibration</string>
+    <string name="a11y_vibration_detail">A short buzz when you find a word or solve a group, and a different one for a wrong group.</string>
+    <string name="a11y_done">Done</string>
 
     <!-- Pack screen (WP-15). First drafts for Shona. -->
     <string name="pack_title">The pack</string>

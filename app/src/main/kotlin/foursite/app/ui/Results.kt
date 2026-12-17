@@ -52,7 +52,14 @@ internal fun Results(
     val headlines = stringArrayResource(R.array.results_headlines)
     val seconds = state.finishedSeconds ?: 0
     val time = ShareText.clock(seconds)
-    val share = ShareText.build(state.puzzle.title, game.score, seconds, game.mistakes, game.hintsUsed)
+    val hideTimer = LocalUiSettings.current.hideTimer
+    val share = ShareText.build(
+        state.puzzle.title,
+        game.score,
+        if (hideTimer) null else seconds,
+        game.mistakes,
+        game.hintsUsed,
+    )
     val chooserTitle = stringResource(R.string.results_share_chooser)
     val onShare = {
         val send = Intent(Intent.ACTION_SEND).apply {
@@ -88,7 +95,7 @@ internal fun Results(
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Stat(stringResource(R.string.results_time), time, slot = 0, Modifier.weight(1f))
+            if (!hideTimer) Stat(stringResource(R.string.results_time), time, slot = 0, Modifier.weight(1f))
             Stat(stringResource(R.string.results_mistakes), game.mistakes.toString(), slot = 2, Modifier.weight(1f))
             Stat(stringResource(R.string.results_hints), game.hintsUsed.toString(), slot = 3, Modifier.weight(1f))
         }
@@ -138,7 +145,7 @@ internal fun Results(
                 }
             }
         }
-        BottomLinks(puzzleId = state.puzzle.id, onAllPuzzles = onAllPuzzles)
+        BottomLinks(onAllPuzzles = onAllPuzzles)
     }
 }
 

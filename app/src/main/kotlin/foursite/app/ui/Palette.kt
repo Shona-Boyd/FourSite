@@ -74,6 +74,55 @@ data class Palette(
             groupEdges = listOf(0xFF9A6A00, 0xFFC2410C, 0xFF9C2F2F, 0xFF2F6B4F),
         )
 
+        /**
+         * High contrast (FR-19): near-black ink on pale paper, every text pair at 7 to 1 or more
+         * (WCAG AAA), and no decorative circles or dots behind the text.
+         */
+        val LightHighContrast = Palette(
+            background = 0xFFFFF3EA,
+            surface = 0xFFFFFFFF,
+            cellFill = 0xFFFFFFFF,
+            ink = 0xFF140804,
+            muted = 0xFF3D2216,
+            accent = 0xFF8A2A06,
+            onAccent = 0xFFFFFFFF,
+            chip = 0xFF140804,
+            onChip = 0xFFFFFFFF,
+            selected = 0xFFFFD2B0,
+            paperDots = 0x00000000,
+            circles = listOf(0xFFFFF3EA, 0xFFFFF3EA, 0xFFFFF3EA),
+            loops = listOf(0xFFA3164F, 0xFF8A2A06, 0xFF6B4A00, 0xFF7A1D1D, 0xFF6E2470),
+            groupCards = listOf(0xFFFFE7A8, 0xFFFFD3B5, 0xFFFFCCC4, 0xFFD6F0E2),
+            groupEdges = listOf(0xFF6B4A00, 0xFF8A2A06, 0xFF7A1D1D, 0xFF1F5139),
+        )
+
+        /** High contrast for dark mode: white ink on black, with the same rules as [LightHighContrast]. */
+        val DarkHighContrast = Palette(
+            background = 0xFF000000,
+            surface = 0xFF14100D,
+            cellFill = 0xFF1E1814,
+            ink = 0xFFFFFFFF,
+            muted = 0xFFEADFD6,
+            accent = 0xFFFFC2A3,
+            onAccent = 0xFF2A0D02,
+            chip = 0xFFFFFFFF,
+            onChip = 0xFF000000,
+            selected = 0xFF5A2A12,
+            paperDots = 0x00000000,
+            circles = listOf(0xFF000000, 0xFF000000, 0xFF000000),
+            loops = listOf(0xFFFFB3D0, 0xFFFFBE96, 0xFFF5D98C, 0xFFFFB1A9, 0xFFE9C2F2),
+            groupCards = listOf(0xFF3A2A06, 0xFF3D1E0C, 0xFF3D1A16, 0xFF0F3222),
+            groupEdges = listOf(0xFFF5D98C, 0xFFFFBE96, 0xFFFFB1A9, 0xFF9FE3C2),
+        )
+
+        /** The palette for this theme and contrast choice. */
+        fun of(dark: Boolean, highContrast: Boolean): Palette = when {
+            dark && highContrast -> DarkHighContrast
+            dark -> Dark
+            highContrast -> LightHighContrast
+            else -> Light
+        }
+
         val Dark = Palette(
             background = 0xFF16120F,
             surface = 0xFF221C18,

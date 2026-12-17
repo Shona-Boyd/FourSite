@@ -41,3 +41,23 @@ class PaletteContrastTest {
         }
     }
 }
+
+/** FR-19: high contrast text meets WCAG AAA (7 to 1), and its loops reach 4.5 to 1. */
+class HighContrastPaletteTest {
+    @Test
+    fun lightHighContrastMeetsAAA() = assertStrong("light high contrast", Palette.LightHighContrast)
+
+    @Test
+    fun darkHighContrastMeetsAAA() = assertStrong("dark high contrast", Palette.DarkHighContrast)
+
+    private fun assertStrong(theme: String, palette: Palette) {
+        palette.textPairs.forEach { (name, pair) ->
+            val ratio = contrastRatio(pair.first, pair.second)
+            assertTrue("$theme, $name is %.2f to 1".format(ratio), ratio >= 7.0)
+        }
+        palette.loopPairs.forEach { (name, pair) ->
+            val ratio = contrastRatio(pair.first, pair.second)
+            assertTrue("$theme, $name is %.2f to 1".format(ratio), ratio >= 4.5)
+        }
+    }
+}

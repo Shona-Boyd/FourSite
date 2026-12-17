@@ -13,6 +13,12 @@ class ShareTextTest {
     }
 
     @Test
+    fun leavesTheTimeOutWhenTheTimerIsHidden() {
+        val text = ShareText.build(title = "Under lock and key", score = 85, seconds = null, mistakes = 1, hints = 0)
+        assertEquals("FourSite · Under lock and key\n⭐ 85   ❌ 1   💡 0", text)
+    }
+
+    @Test
     fun neverIncludesWordsOrCategories() {
         val text = ShareText.build(title = "Under lock and key", score = 70, seconds = 61, mistakes = 3, hints = 0)
         listOf("PIANO", "SPONGE", "keys", "cake").forEach { assertFalse(it, text.contains(it, ignoreCase = true)) }

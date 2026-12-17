@@ -1,6 +1,20 @@
 package foursite.app.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import foursite.app.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -65,47 +79,117 @@ import foursite.core.GameState
 import foursite.core.Phase
 
 @Composable
-fun GameScreen(viewModel: GameViewModel) {
+fun GameScreen(viewModel: GameViewModel, settings: Settings, onChangeSettings: ((Settings) -> Settings) -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    var showingAccessibility by rememberSaveable { mutableStateOf(false) }
+    val fontScale = LocalDensity.current.fontScale
+    val phoneMotionOff = phoneAnimationsOff()
+    val largeLetters = settings.largeLettersFor(fontScale)
+    val ui = UiSettings(
+        largeLetters = largeLetters,
+        groupSymbols = settings.groupSymbols,
+        motion = !(settings.reduceMotion || phoneMotionOff),
+        hideTimer = settings.hideTimer,
+        vibration = settings.vibration,
+    )
+    val puzzleId = (state as? ScreenState.Playing)?.puzzle?.id.orEmpty()
+    val menu = MenuActions(puzzleId = puzzleId, onAccessibility = { showingAccessibility = true })
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onPause() }
         LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onResume() }
         // Back from a puzzle goes to the pack, with the puzzle saved where it stands.
         BackHandler(enabled = state is ScreenState.Playing) { viewModel.onBackToPack() }
-        when (val current = state) {
-            is ScreenState.Pack -> PackScreen(state = current, onOpen = viewModel::onOpenPuzzle)
-            ScreenState.Loading -> Centered {
-                CircularProgressIndicator()
-                Text(stringResource(R.string.loading), modifier = Modifier.padding(top = 16.dp))
-            }
-            ScreenState.Failed -> Centered {
-                Text(stringResource(R.string.load_failed), style = MaterialTheme.typography.bodyLarge)
-            }
-            is ScreenState.Playing -> if (current.game.phase == Phase.FINISHED) {
-                Results(
-                    state = current,
-                    onNextPuzzle = viewModel::onNextPuzzle,
-                    onPlayAgain = viewModel::onPlayAgain,
-                    onAllPuzzles = viewModel::onBackToPack,
-                )
+        // Back from the Accessibility page goes to the screen it was opened from.
+        BackHandler(enabled = showingAccessibility) { showingAccessibility = false }
+        CompositionLocalProvider(LocalUiSettings provides ui, LocalMenu provides menu) {
+            (state as? ScreenState.Playing)?.let { Buzz(it.game, enabled = ui.vibration) }
+            if (showingAccessibility) {
+                CompositionLocalProvider(LocalMenu provides null) {
+                    AccessibilityScreen(
+                        settings = settings,
+                        largeLetters = largeLetters,
+                        phoneMotionOff = phoneMotionOff,
+                        onChange = onChangeSettings,
+                        onDone = { showingAccessibility = false },
+                    )
+                }
             } else {
-                Playing(
-                    state = current,
-                    onTap = viewModel::onTap,
-                    onDragStart = viewModel::onDragStart,
-                    onDrag = viewModel::onDrag,
-                    onDragEnd = viewModel::onDragEnd,
-                    onToggleWordList = viewModel::onToggleWordList,
-                    onAllPuzzles = viewModel::onBackToPack,
-                    sort = SortActions(
-                        onPick = viewModel::onPickWord,
-                        onCheck = viewModel::onCheckGroup,
-                        onShuffle = viewModel::onShuffle,
-                        onHint = viewModel::onSortHint,
-                        onClear = viewModel::onClearPicks,
-                    ),
+                Screen(state, viewModel)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Screen(state: ScreenState, viewModel: GameViewModel) {
+    when (state) {
+        is ScreenState.Pack -> PackScreen(state = state, onOpen = viewModel::onOpenPuzzle)
+        ScreenState.Loading -> Centered {
+            CircularProgressIndicator()
+            Text(stringResource(R.string.loading), modifier = Modifier.padding(top = 16.dp))
+        }
+        ScreenState.Failed -> Centered {
+            Text(stringResource(R.string.load_failed), style = MaterialTheme.typography.bodyLarge)
+        }
+        is ScreenState.Playing -> if (state.game.phase == Phase.FINISHED) {
+            Results(
+                state = state,
+                onNextPuzzle = viewModel::onNextPuzzle,
+                onPlayAgain = viewModel::onPlayAgain,
+                onAllPuzzles = viewModel::onBackToPack,
+            )
+        } else {
+            Playing(
+                state = state,
+                onTap = viewModel::onTap,
+                onDragStart = viewModel::onDragStart,
+                onDrag = viewModel::onDrag,
+                onDragEnd = viewModel::onDragEnd,
+                onToggleWordList = viewModel::onToggleWordList,
+                onAllPuzzles = viewModel::onBackToPack,
+                sort = SortActions(
+                    onPick = viewModel::onPickWord,
+                    onCheck = viewModel::onCheckGroup,
+                    onShuffle = viewModel::onShuffle,
+                    onHint = viewModel::onSortHint,
+                    onClear = viewModel::onClearPicks,
+                ),
+            )
+        }
+    }
+}
+
+/** True when the phone's own animations are turned off, in Android's accessibility settings. */
+@Composable
+private fun phoneAnimationsOff(): Boolean {
+    val context = LocalContext.current
+    return remember {
+        android.provider.Settings.Global.getFloat(
+            context.contentResolver,
+            android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,
+            1f,
+        ) == 0f
+    }
+}
+
+/**
+ * A short buzz when a word is found or a group is solved, and a different one for a wrong group,
+ * when vibration is on (FR-19). It uses Android's touch feedback, which also follows the phone's
+ * own touch vibration setting, so it needs no vibration permission.
+ */
+@Composable
+private fun Buzz(game: GameState, enabled: Boolean) {
+    val haptics = LocalHapticFeedback.current
+    val now = Triple(game.found.size, game.solved.size, game.mistakes)
+    var last by remember(game.puzzle.id) { mutableStateOf(now) }
+    LaunchedEffect(now) {
+        if (now != last) {
+            if (enabled) {
+                haptics.performHapticFeedback(
+                    if (now.third > last.third) HapticFeedbackType.Reject else HapticFeedbackType.Confirm,
                 )
             }
+            last = now
         }
     }
 }
@@ -136,7 +220,7 @@ private fun Playing(
         } else {
             FindContent(state, onTap, onDragStart, onDrag, onDragEnd, onToggleWordList)
         }
-        BottomLinks(puzzleId = state.puzzle.id, onAllPuzzles = onAllPuzzles)
+        BottomLinks(onAllPuzzles = onAllPuzzles)
     }
 }
 
@@ -152,6 +236,15 @@ private fun FindContent(
     val game = state.game
     val total = state.puzzle.placements.size
     Header(title = state.puzzle.title, greeting = stringResource(R.string.greeting))
+    val large = LocalUiSettings.current.largeLetters
+    if (large) {
+        Text(
+            text = stringResource(R.string.grid_large_note),
+            style = MaterialTheme.typography.bodyMedium,
+            color = LocalGameColors.current.muted,
+            modifier = Modifier.padding(horizontal = 4.dp),
+        )
+    }
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -159,15 +252,33 @@ private fun FindContent(
             .background(LocalGameColors.current.cellFill, RoundedCornerShape(16.dp))
             .padding(10.dp),
     ) {
-        WordGrid(
-            puzzle = state.puzzle,
-            found = game.found,
-            selection = state.selection,
-            onTap = onTap,
-            onDragStart = onDragStart,
-            onDrag = onDrag,
-            onDragEnd = onDragEnd,
-        )
+        if (large) {
+            // Large letters: each letter gets a full 48 dp square, and the grid scrolls sideways.
+            // Dragging moves the grid, so a word is picked by tapping its first and last letters.
+            Box(modifier = Modifier.horizontalScroll(rememberScrollState())) {
+                WordGrid(
+                    puzzle = state.puzzle,
+                    found = game.found,
+                    selection = state.selection,
+                    onTap = onTap,
+                    onDragStart = onDragStart,
+                    onDrag = onDrag,
+                    onDragEnd = onDragEnd,
+                    large = true,
+                    modifier = Modifier.width(LARGE_CELL * state.puzzle.grid.size),
+                )
+            }
+        } else {
+            WordGrid(
+                puzzle = state.puzzle,
+                found = game.found,
+                selection = state.selection,
+                onTap = onTap,
+                onDragStart = onDragStart,
+                onDrag = onDrag,
+                onDragEnd = onDragEnd,
+            )
+        }
     }
     Column(
         modifier = Modifier.padding(horizontal = 4.dp),
@@ -228,23 +339,27 @@ internal fun Page(content: @Composable () -> Unit) {
     }
 }
 
-/** The name tag, a short line above the title, and the title. */
+/** The name tag and the menu button, a short line above the title, and the title. */
 @Composable
 internal fun Header(title: String, greeting: String) {
     Column(
         modifier = Modifier.padding(horizontal = 4.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(
-            text = stringResource(R.string.app_name),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.ExtraBold,
-            color = MaterialTheme.colorScheme.onPrimary,
-            modifier = Modifier
-                .rotate(-3f)
-                .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(50))
-                .padding(horizontal = 12.dp, vertical = 4.dp),
-        )
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = stringResource(R.string.app_name),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.ExtraBold,
+                color = MaterialTheme.colorScheme.onPrimary,
+                modifier = Modifier
+                    .rotate(-3f)
+                    .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(50))
+                    .padding(horizontal = 12.dp, vertical = 4.dp),
+            )
+            Spacer(modifier = Modifier.weight(1f))
+            LocalMenu.current?.let { MenuButton(it) }
+        }
         Text(
             text = greeting,
             style = MaterialTheme.typography.bodyLarge,
@@ -409,6 +524,9 @@ private fun WordList(game: GameState, showing: Boolean, onToggle: () -> Unit) {
 }
 
 private const val WORD_LIST_COLUMNS = 4
+
+/** The side of one letter's square with large letters on: a full touch target. */
+private val LARGE_CELL = 48.dp
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

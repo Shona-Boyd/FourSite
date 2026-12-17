@@ -91,12 +91,16 @@ private val FourSiteTypography = Typography().let { base ->
 }
 
 /**
- * Follows the phone's light or dark setting. It deliberately ignores wallpaper-based dynamic color,
+ * Follows the phone's light or dark setting, with a high contrast version of each. It deliberately ignores wallpaper-based dynamic color,
  * so FourSite always looks like itself (NFR-7).
  */
 @Composable
-fun FourSiteTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    val palette = if (darkTheme) Palette.Dark else Palette.Light
+fun FourSiteTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    highContrast: Boolean = false,
+    content: @Composable () -> Unit,
+) {
+    val palette = Palette.of(darkTheme, highContrast)
     val scheme = if (darkTheme) {
         darkColorScheme(
             primary = Color(palette.accent),
