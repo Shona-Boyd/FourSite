@@ -5,7 +5,7 @@ FourSite is an Android puzzle game where 16 words hide in a letter grid, and the
 [![CI](https://github.com/Shona-Boyd/foursite/actions/workflows/ci.yml/badge.svg)](https://github.com/Shona-Boyd/foursite/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/code-MIT-blue)
 
-> **Status:** Week 3 of 4. All 30 puzzles play in order from the pack screen, progress is saved, the grid plays with TalkBack, and testers can send feedback from the app. The look of the pack screen, dark mode, the icon, and the store listing are next. See the [release plan](docs/product/prd.md#release-plan).
+> **Status:** Week 3 of 4. All 30 puzzles play in order from the pack screen, progress is saved, the grid plays with TalkBack, testers can send feedback from the app, and an Accessibility page has six options. The look of the pack screen, dark mode, the icon, and the store listing are next. See the [release plan](docs/product/prd.md#release-plan).
 
 <!-- Gameplay GIF goes here in week 4. -->
 
@@ -65,7 +65,7 @@ flowchart LR
     vm -.->|rules and scoring| core(["core"])
 ```
 
-The pack screen opens each puzzle once the one before it is finished. The app saves after every move, so a puzzle picks up where the player left off, and time with the app closed doesn't count. The puzzle and results screens have a Send feedback link that opens the tester form with the puzzle number and app version filled in.
+The pack screen opens each puzzle once the one before it is finished. The app saves after every move, so a puzzle picks up where the player left off, and time with the app closed doesn't count. The menu on every screen holds Send feedback, which opens the tester form with the puzzle number and app version filled in, and the Accessibility page.
 
 All game rules live in `core`, which has no Android code. The app and the puzzle tool share it, so they can't disagree about the rules, and its tests run in seconds without an emulator. See [ADR 0005](docs/decisions/0005-kotlin-compose-pure-core.md).
 
@@ -129,6 +129,7 @@ Prerequisites: JDK 21 or later and the Android SDK (Android Studio installs it).
 - Accessibility is part of every screen, not a final pass. Screen tests open the real app under Robolectric, play a puzzle start to finish, and run Google's Accessibility Test Framework on each screen, plus checks for TalkBack labels, 48 dp touch targets, headings, and 200% text size. Lint treats its accessibility warnings as errors.
 - The grid is a 12 by 12 table for TalkBack. Each letter reads its row, column, and state, and a double tap picks it. A screen test plays a word with double taps only. Grid letters are held to 24 dp, every other target to 48 dp. See [ADR 0013](docs/decisions/0013-grid-letters-with-talkback.md).
 - `core` tests that saved progress comes back exactly and that a damaged save starts fresh, and app tests check that time in the background isn't counted.
+- A menu on every screen opens Send feedback and an Accessibility page: larger letters, high contrast at 7 to 1, shapes on groups, reduce motion, hide the timer, and vibration. A screen test turns every option on and plays a whole puzzle with them. A unit test checks the high contrast colors against WCAG AAA.
 - CodeQL scans the Kotlin code for security problems on each push to main, on pull requests, and once a week. FourSite stays on Kotlin 2.4 until CodeQL can read 2.5. See [ADR 0012](docs/decisions/0012-kotlin-2-4-for-codeql.md).
 - Dependabot opens a weekly pull request when a library or GitHub Action has an update. It skips Kotlin 2.5 until CodeQL can read it.
 

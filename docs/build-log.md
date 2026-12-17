@@ -97,3 +97,5 @@ Overnight the assistant built, one item at a time, and merged each only after th
 - The grid as a table TalkBack can play with double taps ([ADR 0013](decisions/0013-grid-letters-with-talkback.md)), waiting on her okay and a test on her phone.
 
 Held for her: dark mode, the icon, the store listing, the privacy page wording, and anything that makes a signing key or a release.
+
+Later that night she asked for a menu that holds feedback and accessibility options, and for all of them to go in. The menu now opens Send feedback and an Accessibility page with six switches: larger letters, high contrast, shapes on groups, reduce motion, hide the timer, and vibration. TalkBack and text size stay with the phone's own settings, and the app follows them. The page is a first draft of the design for her markup.
