@@ -104,10 +104,15 @@ class SystemBarsTest {
             .setInsets(WindowInsetsCompat.Type.statusBars(), Insets.of(0, (STATUS_BAR_DP * density).toInt(), 0, 0))
             .setInsets(WindowInsetsCompat.Type.navigationBars(), Insets.of(0, 0, 0, (BUTTON_BAR_DP * density).toInt()))
             .build()
-        rule.runOnUiThread {
-            ViewCompat.dispatchApplyWindowInsets(rule.activity.window.decorView, insets)
+        // The first round lets any opening animation finish, since a layout during one can bring
+        // Robolectric's empty insets back. The second round then stays.
+        repeat(2) {
+            rule.waitForIdle()
+            rule.runOnUiThread {
+                ViewCompat.dispatchApplyWindowInsets(rule.activity.window.decorView, insets)
+            }
+            rule.waitForIdle()
         }
-        rule.waitForIdle()
     }
 
     /** The scrolling area starts below the status bar and ends above the button bar. */
