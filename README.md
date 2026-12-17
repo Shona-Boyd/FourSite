@@ -77,6 +77,7 @@ All game rules live in `core`, which has no Android code. The app and the puzzle
 | Use a warm, playful look with smooth loops | [ADR 0009](docs/decisions/0009-warm-hand-drawn-look.md) |
 | Price the word list and give points back for real words | [ADR 0010](docs/decisions/0010-word-list-and-points-back.md) |
 | Check AI-drafted puzzles for microaggressions as well as accuracy | [ADR 0011](docs/decisions/0011-check-ai-drafts-for-microaggressions.md) |
+| Stay on Kotlin 2.4 so the security scan can run | [ADR 0012](docs/decisions/0012-kotlin-2-4-for-codeql.md) |
 
 The product requirements are in the [PRD](docs/product/prd.md), and the work is broken into [user stories](docs/product/stories.md).
 
@@ -107,7 +108,8 @@ Prerequisites: JDK 21 or later and the Android SDK (Android Studio installs it).
 - The app has a unit test that checks every text color in both themes against WCAG 2.2 AA contrast (4.5 to 1).
 - CI builds, tests, lints, and checks every puzzle on each push and pull request, and keeps a debug APK from each run for playtests.
 - Accessibility is part of every screen, not a final pass. Screen tests open the real app under Robolectric, play a puzzle start to finish, and run Google's Accessibility Test Framework on each screen, plus checks for TalkBack labels, 48 dp touch targets, headings, and 200% text size. Lint treats its accessibility warnings as errors.
-- Dependabot opens a weekly pull request when a library or GitHub Action has an update.
+- CodeQL scans the Kotlin code for security problems on each push to main, on pull requests, and once a week. FourSite stays on Kotlin 2.4 until CodeQL can read 2.5. See [ADR 0012](docs/decisions/0012-kotlin-2-4-for-codeql.md).
+- Dependabot opens a weekly pull request when a library or GitHub Action has an update. It skips Kotlin 2.5 until CodeQL can read it.
 
 ## Roadmap
 
