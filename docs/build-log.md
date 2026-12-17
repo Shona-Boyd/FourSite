@@ -84,3 +84,16 @@ Each time a cut left a group short, the assistant picked a replacement from her 
 In her words, after the last puzzle was built: "I didnt think doing 30 puzzles would take so long. I really think it is because of the care I took with word choices. I had a vision for something fun, not pedantic, and [never] could be offensive in anyway, while working against the inherit microagressions and blinders that are inately built into AI."
 
 The time went into the word choices. The build itself was the fast part.
+
+## December 16 to 17, 2026: overnight build
+
+Before bed she made two calls and handed off the rest: move Kotlin back to 2.4 so the security scan can run (the assistant had suggested waiting for the scan to catch up, and she chose not to wait on an unknown date), and give testers a short form for feedback. Her words: "get through as much as you can without me please."
+
+Overnight the assistant built, one item at a time, and merged each only after the build, tests, and accessibility checks passed:
+
+- Kotlin 2.4, with CodeQL scanning again and reporting no findings ([ADR 0012](decisions/0012-kotlin-2-4-for-codeql.md)).
+- A Send feedback link on the puzzle and results screens. The form address is one setting, left blank until she sets up the form's questions.
+- Saved progress and a pack screen, so the 30 puzzles play in order and a puzzle picks up where it was left. The pack screen is a first draft for her to mark up.
+- The grid as a table TalkBack can play with double taps ([ADR 0013](decisions/0013-grid-letters-with-talkback.md)), waiting on her okay and a test on her phone.
+
+Held for her: dark mode, the icon, the store listing, the privacy page wording, and anything that makes a signing key or a release.

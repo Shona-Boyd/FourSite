@@ -5,7 +5,7 @@ FourSite is an Android puzzle game where 16 words hide in a letter grid, and the
 [![CI](https://github.com/Shona-Boyd/foursite/actions/workflows/ci.yml/badge.svg)](https://github.com/Shona-Boyd/foursite/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/code-MIT-blue)
 
-> **Status:** Week 3 of 4. The whole puzzle plays on a phone: find all 16 words, sort them into four groups, and see your score. Saved progress and the accessibility pass are next. See the [release plan](docs/product/prd.md#release-plan).
+> **Status:** Week 3 of 4. All 30 puzzles play in order from the pack screen, progress is saved, the grid plays with TalkBack, and testers can send feedback from the app. The look of the pack screen, dark mode, the icon, and the store listing are next. See the [release plan](docs/product/prd.md#release-plan).
 
 <!-- Gameplay GIF goes here in week 4. -->
 
@@ -48,6 +48,24 @@ puzzles/built/*.json                 grid, placements, and groups
         ▼  app (Android)             bundles the built puzzles and runs a game
 core (plain Kotlin)                  grid, selection, content rules, game state and scoring
 ```
+
+How a game moves through the app:
+
+```mermaid
+flowchart LR
+    pack["Pack screen<br/>30 puzzles in order"] -->|open a puzzle| find["Find<br/>16 words in the grid"]
+    find -->|all 16 found| sort["Sort<br/>four groups of four"]
+    sort -->|all groups solved| results["Results<br/>score and share text"]
+    results -->|next puzzle| find
+    find -->|back| pack
+    sort -->|back| pack
+    results -->|all puzzles| pack
+    vm(["GameViewModel"]) -.->|saves after every move| file[("progress.json<br/>on the phone")]
+    file -.->|read at start| vm
+    vm -.->|rules and scoring| core(["core"])
+```
+
+The pack screen opens each puzzle once the one before it is finished. The app saves after every move, so a puzzle picks up where the player left off, and time with the app closed doesn't count. The puzzle and results screens have a Send feedback link that opens the tester form with the puzzle number and app version filled in.
 
 All game rules live in `core`, which has no Android code. The app and the puzzle tool share it, so they can't disagree about the rules, and its tests run in seconds without an emulator. See [ADR 0005](docs/decisions/0005-kotlin-compose-pure-core.md).
 
@@ -109,14 +127,17 @@ Prerequisites: JDK 21 or later and the Android SDK (Android Studio installs it).
 - The app has a unit test that checks every text color in both themes against WCAG 2.2 AA contrast (4.5 to 1).
 - CI builds, tests, lints, and checks every puzzle on each push and pull request, and keeps a debug APK from each run for playtests.
 - Accessibility is part of every screen, not a final pass. Screen tests open the real app under Robolectric, play a puzzle start to finish, and run Google's Accessibility Test Framework on each screen, plus checks for TalkBack labels, 48 dp touch targets, headings, and 200% text size. Lint treats its accessibility warnings as errors.
+- The grid is a 12 by 12 table for TalkBack. Each letter reads its row, column, and state, and a double tap picks it. A screen test plays a word with double taps only. Grid letters are held to 24 dp, every other target to 48 dp. See [ADR 0013](docs/decisions/0013-grid-letters-with-talkback.md).
+- `core` tests that saved progress comes back exactly and that a damaged save starts fresh, and app tests check that time in the background isn't counted.
 - CodeQL scans the Kotlin code for security problems on each push to main, on pull requests, and once a week. FourSite stays on Kotlin 2.4 until CodeQL can read 2.5. See [ADR 0012](docs/decisions/0012-kotlin-2-4-for-codeql.md).
 - Dependabot opens a weekly pull request when a library or GitHub Action has an update. It skips Kotlin 2.5 until CodeQL can read it.
 
 ## Roadmap
 
 - **Week 2 (done):** playable find phase on a phone, with its own light and dark theme
-- **Week 3 (in progress):** the warmer look, the sort phase, sort hints, and the results screen with icon share text are in the app
-- **Week 3:** saved progress, playing the pack in order, accessibility pass
+- **Week 3 (done):** the warmer look, the sort phase, sort hints, and the results screen with icon share text are in the app
+- **Week 3 (done):** saved progress, playing the pack in order, TalkBack on the grid, Send feedback
+- **Week 3 (next):** the owner's design pass on the pack screen, warm dark mode, icon
 - **Week 4:** store listing and a Google Play closed test
 - **After launch:** more puzzle packs, then a daily puzzle
 
