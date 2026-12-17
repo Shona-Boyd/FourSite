@@ -1,5 +1,6 @@
 package foursite.app.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -53,6 +54,8 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import foursite.app.Feedback
 import foursite.app.GameViewModel
@@ -65,7 +68,12 @@ import foursite.core.Phase
 fun GameScreen(viewModel: GameViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onPause() }
+        LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onResume() }
+        // Back from a puzzle goes to the pack, with the puzzle saved where it stands.
+        BackHandler(enabled = state is ScreenState.Playing) { viewModel.onBackToPack() }
         when (val current = state) {
+            is ScreenState.Pack -> PackScreen(state = current, onOpen = viewModel::onOpenPuzzle)
             ScreenState.Loading -> Centered {
                 CircularProgressIndicator()
                 Text(stringResource(R.string.loading), modifier = Modifier.padding(top = 16.dp))
@@ -78,6 +86,7 @@ fun GameScreen(viewModel: GameViewModel) {
                     state = current,
                     onNextPuzzle = viewModel::onNextPuzzle,
                     onPlayAgain = viewModel::onPlayAgain,
+                    onAllPuzzles = viewModel::onBackToPack,
                 )
             } else {
                 Playing(
@@ -87,6 +96,7 @@ fun GameScreen(viewModel: GameViewModel) {
                     onDrag = viewModel::onDrag,
                     onDragEnd = viewModel::onDragEnd,
                     onToggleWordList = viewModel::onToggleWordList,
+                    onAllPuzzles = viewModel::onBackToPack,
                     sort = SortActions(
                         onPick = viewModel::onPickWord,
                         onCheck = viewModel::onCheckGroup,
@@ -117,6 +127,7 @@ private fun Playing(
     onDrag: (foursite.core.Cell) -> Unit,
     onDragEnd: () -> Unit,
     onToggleWordList: () -> Unit,
+    onAllPuzzles: () -> Unit,
     sort: SortActions,
 ) {
     Page {
@@ -125,7 +136,7 @@ private fun Playing(
         } else {
             FindContent(state, onTap, onDragStart, onDrag, onDragEnd, onToggleWordList)
         }
-        FeedbackButton(puzzleId = state.puzzle.id)
+        BottomLinks(puzzleId = state.puzzle.id, onAllPuzzles = onAllPuzzles)
     }
 }
 

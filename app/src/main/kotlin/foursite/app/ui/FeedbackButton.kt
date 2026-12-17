@@ -4,6 +4,8 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.AlertDialog
@@ -19,10 +21,34 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import foursite.app.FeedbackLink
 import foursite.app.R
+
+/** The two quiet links at the bottom of the puzzle and finish screens. */
+@Composable
+internal fun BottomLinks(puzzleId: String, onAllPuzzles: () -> Unit) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        QuietLink(stringResource(R.string.all_puzzles), onAllPuzzles, Modifier.weight(1f))
+        FeedbackButton(puzzleId, Modifier.weight(1f))
+    }
+}
+
+@Composable
+private fun QuietLink(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    TextButton(onClick = onClick, modifier = modifier.heightIn(min = 48.dp)) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground,
+            textDecoration = TextDecoration.Underline,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
 
 /**
  * Send feedback (FR-18): opens the tester feedback form in the browser, with the puzzle and the app
@@ -30,7 +56,7 @@ import foursite.app.R
  * address is blank it says so instead of opening an empty page.
  */
 @Composable
-internal fun FeedbackButton(puzzleId: String) {
+internal fun FeedbackButton(puzzleId: String, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val template = stringResource(R.string.feedback_form_url)
     val notReady = stringResource(R.string.feedback_not_ready)
@@ -50,23 +76,11 @@ internal fun FeedbackButton(puzzleId: String) {
         }
     }
 
-    TextButton(
-        onClick = open,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-    ) {
-        Text(
-            text = stringResource(R.string.feedback_button),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground,
-            textDecoration = TextDecoration.Underline,
-        )
-    }
+    QuietLink(stringResource(R.string.feedback_button), open, modifier)
 
     message?.let { text ->
         AlertDialog(
             onDismissRequest = { message = null },
-            title = { Text(stringResource(R.string.feedback_not_ready_title)) },
             text = { Text(text) },
             confirmButton = {
                 TextButton(onClick = { message = null }) { Text(stringResource(R.string.feedback_ok)) }

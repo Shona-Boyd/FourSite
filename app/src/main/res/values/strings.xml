@@ -131,8 +131,26 @@
 
     <!-- Tester feedback (FR-18) -->
     <string name="feedback_button">Send feedback</string>
-    <string name="feedback_not_ready_title">Feedback form coming soon</string>
     <string name="feedback_not_ready">The feedback form isn\'t set up yet. Please check back in the next build.</string>
     <string name="feedback_no_browser">There\'s no browser on this phone to open the feedback form.</string>
     <string name="feedback_ok">OK</string>
+
+    <!-- Pack screen (WP-15). First drafts for Shona. -->
+    <string name="pack_title">The pack</string>
+    <string name="pack_greeting">Thirty puzzles, one after another.</string>
+    <string name="pack_list_heading">Puzzles</string>
+    <plurals name="pack_progress">
+        <item quantity="one">%1$d of %2$d puzzle finished</item>
+        <item quantity="other">%1$d of %2$d puzzles finished</item>
+    </plurals>
+    <string name="pack_locked_title">Finish puzzle %1$d to open</string>
+    <string name="pack_status_locked">Locked</string>
+    <string name="pack_status_new">New</string>
+    <string name="pack_status_in_progress">In progress</string>
+    <string name="pack_status_best">Best %1$d</string>
+    <string name="pack_spoken_locked">Puzzle %1$d, locked. Finish puzzle %2$d to open it.</string>
+    <string name="pack_spoken_new">Puzzle %1$d, %2$s, not started</string>
+    <string name="pack_spoken_in_progress">Puzzle %1$d, %2$s, in progress</string>
+    <string name="pack_spoken_finished">Puzzle %1$d, %2$s, finished, best score %3$d</string>
+    <string name="all_puzzles">All puzzles</string>
 </resources>

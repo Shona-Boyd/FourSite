@@ -58,11 +58,23 @@ class ScreenAccessibilityTest {
         }
         rule.waitForIdle()
         val bundled = PuzzleLibrary(rule.activity.assets).names()
-        assertTrue("The puzzle didn't open. Bundled puzzles: $bundled", viewModel.state.value is ScreenState.Playing)
+        assertTrue("The pack didn't open. Bundled puzzles: $bundled", viewModel.state.value is ScreenState.Pack)
+    }
+
+    private fun openFirstPuzzle() {
+        rule.runOnIdle { viewModel.onOpenPuzzle(0) }
+        rule.waitForIdle()
+        assertTrue("The first puzzle didn't open", viewModel.state.value is ScreenState.Playing)
+    }
+
+    @Test
+    fun packScreen() {
+        check("pack screen", hasFeedback = false)
     }
 
     @Test
     fun findScreen() {
+        openFirstPuzzle()
         check("find screen")
         rule.runOnIdle { viewModel.onToggleWordList() }
         check("find screen with the word list open")
@@ -70,6 +82,7 @@ class ScreenAccessibilityTest {
 
     @Test
     fun sortScreen() {
+        openFirstPuzzle()
         findEveryWord()
         assertEquals(Phase.SORT, playing().game.phase)
         check("sort screen")
@@ -86,6 +99,7 @@ class ScreenAccessibilityTest {
     @Test
     @Config(fontScale = 2.0f)
     fun sortScreenWithLargeText() {
+        openFirstPuzzle()
         findEveryWord()
         rule.runOnIdle { playing().tiles.take(2).forEach(viewModel::onPickWord) }
         check("sort screen at 200% text size")
@@ -93,6 +107,7 @@ class ScreenAccessibilityTest {
 
     @Test
     fun resultsScreen() {
+        openFirstPuzzle()
         findEveryWord()
         playing().puzzle.groups.forEach { solve(it.words) }
         assertEquals(Phase.FINISHED, playing().game.phase)
@@ -114,7 +129,7 @@ class ScreenAccessibilityTest {
         viewModel.onCheckGroup()
     }
 
-    private fun check(screen: String) {
+    private fun check(screen: String, hasFeedback: Boolean = true) {
         rule.waitForIdle()
         rule.onRoot().tryPerformAccessibilityChecks()
 
@@ -137,8 +152,10 @@ class ScreenAccessibilityTest {
         }
 
         // Testers can send feedback from every screen (FR-18).
-        val feedback = rule.onAllNodes(hasText(rule.activity.getString(R.string.feedback_button))).fetchSemanticsNodes()
-        assertTrue("$screen has no Send feedback button", feedback.isNotEmpty())
+        if (hasFeedback) {
+            val feedback = rule.onAllNodes(hasText(rule.activity.getString(R.string.feedback_button))).fetchSemanticsNodes()
+            assertTrue("$screen has no Send feedback button", feedback.isNotEmpty())
+        }
 
         val headings = rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
             .fetchSemanticsNodes()

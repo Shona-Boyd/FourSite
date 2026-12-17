@@ -22,7 +22,12 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             FourSiteTheme {
-                val gameViewModel = viewModel { GameViewModel(PuzzleLibrary(applicationContext.assets)) }
+                val gameViewModel = viewModel {
+                    GameViewModel(
+                        library = PuzzleLibrary(applicationContext.assets),
+                        store = ProgressStore.InFile(applicationContext.filesDir.resolve("progress.json")),
+                    )
+                }
                 GameScreen(gameViewModel)
             }
         }

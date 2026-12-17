@@ -40,7 +40,12 @@ import foursite.app.ShareText
  * the groups in the order they were solved, and the spoiler-free share text (FR-9).
  */
 @Composable
-internal fun Results(state: ScreenState.Playing, onNextPuzzle: () -> Unit, onPlayAgain: () -> Unit) {
+internal fun Results(
+    state: ScreenState.Playing,
+    onNextPuzzle: () -> Unit,
+    onPlayAgain: () -> Unit,
+    onAllPuzzles: () -> Unit,
+) {
     val game = state.game
     val colors = LocalGameColors.current
     val context = LocalContext.current
@@ -133,7 +138,7 @@ internal fun Results(state: ScreenState.Playing, onNextPuzzle: () -> Unit, onPla
                 }
             }
         }
-        FeedbackButton(puzzleId = state.puzzle.id)
+        BottomLinks(puzzleId = state.puzzle.id, onAllPuzzles = onAllPuzzles)
     }
 }
 

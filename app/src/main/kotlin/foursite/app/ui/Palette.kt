@@ -41,6 +41,7 @@ data class Palette(
             "ink on selection" to (ink to selected),
             "muted on background" to (muted to background),
             "muted on surface" to (muted to surface),
+            "muted on grid" to (muted to cellFill),
             "text on accent" to (onAccent to accent),
             "text on chip" to (onChip to chip),
         ) + circles.mapIndexed { i, circle -> "ink on circle ${i + 1}" to (ink to circle) } +
