@@ -81,6 +81,7 @@ v1 has no analytics, so the closed test measures success with Play Console data 
 | FR-15 | During the find phase, offer a Show word list button. The first look costs 1 point per word still hidden. After that, hiding and showing it is free. Found words show as ticked. | Must |
 | FR-16 | When the player selects a real word of 4 or more letters that isn't a hidden word, say so kindly and give back 2 points, up to what hints, mistakes, and the word list have cost. A word that sits inside a hidden word doesn't count. | Must |
 | FR-17 | After each solved group, and as the finish screen's headline, show one line picked at random from a list of 20 to 50 that the owner writes. | Should |
+| FR-18 | On the puzzle and finish screens, offer Send feedback. It opens the tester feedback form in the browser with the puzzle and the app version filled in, and asks for no name or other personal details. The form address is one config value. | Should |
 
 ### Puzzle content rules
 

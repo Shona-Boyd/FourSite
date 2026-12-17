@@ -125,6 +125,7 @@ private fun Playing(
         } else {
             FindContent(state, onTap, onDragStart, onDrag, onDragEnd, onToggleWordList)
         }
+        FeedbackButton(puzzleId = state.puzzle.id)
     }
 }
 

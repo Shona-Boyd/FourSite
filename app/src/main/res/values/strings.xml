@@ -128,4 +128,11 @@
         <item>Another one in the books.</item>
         <item>Now that felt good.</item>
     </string-array>
+
+    <!-- Tester feedback (FR-18) -->
+    <string name="feedback_button">Send feedback</string>
+    <string name="feedback_not_ready_title">Feedback form coming soon</string>
+    <string name="feedback_not_ready">The feedback form isn\'t set up yet. Please check back in the next build.</string>
+    <string name="feedback_no_browser">There\'s no browser on this phone to open the feedback form.</string>
+    <string name="feedback_ok">OK</string>
 </resources>

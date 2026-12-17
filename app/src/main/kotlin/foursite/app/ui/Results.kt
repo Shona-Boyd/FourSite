@@ -133,6 +133,7 @@ internal fun Results(state: ScreenState.Playing, onNextPuzzle: () -> Unit, onPla
                 }
             }
         }
+        FeedbackButton(puzzleId = state.puzzle.id)
     }
 }
 

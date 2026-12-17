@@ -4,6 +4,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
@@ -12,6 +13,7 @@ import androidx.lifecycle.ViewModelProvider
 import foursite.app.GameViewModel
 import foursite.app.MainActivity
 import foursite.app.PuzzleLibrary
+import foursite.app.R
 import foursite.app.ScreenState
 import foursite.core.Phase
 import org.junit.Assert.assertEquals
@@ -133,6 +135,10 @@ class ScreenAccessibilityTest {
                 width >= MIN_TARGET_DP && height >= MIN_TARGET_DP,
             )
         }
+
+        // Testers can send feedback from every screen (FR-18).
+        val feedback = rule.onAllNodes(hasText(rule.activity.getString(R.string.feedback_button))).fetchSemanticsNodes()
+        assertTrue("$screen has no Send feedback button", feedback.isNotEmpty())
 
         val headings = rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
             .fetchSemanticsNodes()

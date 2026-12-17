@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      The tester feedback form (FR-18). Paste the form's pre-filled link here: in Google Forms, open
+      the form's menu, choose "Get pre-filled link", answer the puzzle question PUZZLE_ID and the
+      app version question APP_VERSION, then copy the link. The app swaps in the real values.
+      While this is blank, Send feedback says the form isn't ready yet.
+    -->
+    <string name="feedback_form_url" translatable="false"></string>
+</resources>
