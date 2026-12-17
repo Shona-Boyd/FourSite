@@ -5,7 +5,12 @@ plugins {
 
 android {
     namespace = "foursite.app"
-    compileSdk = 37
+    // The 2026.12 Compose libraries need Android 37.1 to build against. targetSdk stays 36.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "io.github.shonaboyd.foursite"
