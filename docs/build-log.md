@@ -40,3 +40,47 @@ The assistant's checks caught problems in her edits as well as its own:
 - A word in a "shares this root" group that doesn't come from that root.
 
 She took each correction and picked the replacement.
+
+## December 15, 2026: the drafts stop working
+
+**Where it ended:** still 16 of 30. All five drafts for puzzles 17 to 21 were dropped, and the way the work was split changed.
+
+She rejected all five drafts. In her words: "I dont like these 5 and Claude chat is spewing microagressions and nonsense."
+
+The checks from December 14 weren't enough. The assistant could avoid slang and identity-based categories and still pick themes she found flat, off or quietly insulting. So she changed the split. In her words: "How about you give me 10 Fun themes that are worthy of my effort and I will look for categories and words." From here on, the creative calls were hers, and the assistant's job was options, checks and the build.
+
+## December 16, 2026: her themes, the full pack
+
+**Where it ended:** all 30 puzzles are built into the private pack, three days before the December 20 batch date. The pack has 480 answers with none repeated, every grid passed the offensive-word scan, and the app build passed.
+
+### How the work was split
+
+She set aside the assistant's theme list and wrote ten themes of her own, each with its categories, in her own voice. Her rules for the assistant: "I will make the final decision, no microagressions, keep a redherring and embrace different cultures."
+
+For each category the assistant offered more word options than a group needs, checked against every answer already in the pack, with a red herring marked. She picked the words, often more than four, and added her own. In her words: "If I leave more than 4 words, I leave it to you to pick... I am okay with all of them." Every title and group name in puzzles 17 to 30 is hers.
+
+When she dropped two of her themes, she asked for seven more to choose from, picked from them, and wrote her own extra groups and red herrings into those.
+
+### Pushback from the assistant
+
+The checks ran on every puzzle before it was built:
+
+- Words cut because they contain a crude word or a slur, read forward or backward, or are close to one in another language.
+- Words that repeated an answer from an earlier puzzle.
+- Words too long for the 12 by 12 grid's 9-letter limit.
+- Words that contain another answer in the same puzzle, which makes the word search ambiguous.
+- Words in a hidden-word group that don't actually hide the word.
+
+Each time a cut left a group short, the assistant picked a replacement from her list where it could. Where it had to add a word of its own, it flagged the word and asked her okay before the puzzle went out. She okayed them.
+
+### Pushback from her
+
+- She caught a word the assistant had kept from her list after she'd decided it should go, and it was replaced.
+- When the assistant dropped one of her groups to keep a puzzle at four, she said which group she liked better, and her pick went in.
+- She dropped two themes that didn't feel right to her rather than force them into the pack.
+
+### Looking back
+
+In her words, after the last puzzle was built: "I didnt think doing 30 puzzles would take so long. I really think it is because of the care I took with word choices. I had a vision for something fun, not pedantic, and could be offensive in anyway, while working against the inherit microagressions and blinders that are inately built into AI."
+
+The time went into the word choices. The build itself was the fast part.
