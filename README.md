@@ -7,14 +7,16 @@ FourSite is an Android puzzle game where 16 words hide in a letter grid, and the
 
 > **Status:** Week 3 of 4. All 30 puzzles play in order from the pack screen, progress is saved, the grid plays with TalkBack, testers can send feedback from the app, and an Accessibility page has six options. The look of the pack screen, dark mode, the icon, and the store listing are next. See the [release plan](docs/product/prd.md#release-plan).
 
-<!-- Gameplay GIF goes here in week 4. -->
+<img src="docs/media/gameplay.gif" width="300" alt="A 16-second clip of FourSite on a phone, playing the sample puzzle Under lock and key. The player finds the last hidden word in a letter grid with the word list open, then moves to the sort phase, taps four words, checks the group, and solves two of the four groups.">
+
+_The clip shows the sample puzzle. The 30 pack puzzles stay private._
 
 ## How to play
 
 1. Search the grid for 16 hidden words. They run across, down, or diagonally, forward or backward. If you're stuck, you can open the word list for 1 point per word you haven't found.
 2. Select a word by dragging across it or by tapping its first and last letter.
 3. When you've found all 16, sort them into four groups of four. Tap four words and check them. Solved groups take their color from the order you solve them, so a color never tells you how hard a group was.
-4. Your score starts at 100. Each wrong group costs 10 points and each hint costs 15. If you find a real word that isn't one of the 16, you win back 2 points, up to what you've spent. You can't lose; you can only finish with a better or worse score.
+4. Your score starts at 100. Each wrong group costs 10 points and each hint costs 5. If you find a real word that isn't one of the 16, you win back 2 points, up to what you've spent. You can't lose; you can only finish with a better or worse score.
 
 ## Why I built it
 
