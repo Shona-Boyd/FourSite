@@ -22,7 +22,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -47,6 +46,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
@@ -315,9 +315,9 @@ private fun FindContent(
 }
 
 /**
- * The paper and the scrolling column every screen sits in. The top and sides keep clear of the
- * status bar and cutouts. The bottom inset goes inside the scroll, so the last item can scroll up
- * past the button bar instead of stopping at a hard edge above it.
+ * The paper and the scrolling column every screen sits in. The paper runs behind the status bar
+ * and the button bar, but the scrolling area stops at their edges on all four sides, so no letter,
+ * link or button ever sits under a system bar, even part way through a scroll.
  */
 @Composable
 internal fun Page(content: @Composable () -> Unit) {
@@ -325,9 +325,9 @@ internal fun Page(content: @Composable () -> Unit) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+                .testTag(PAGE_SCROLL_TAG)
                 .verticalScroll(rememberScrollState())
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
                 .padding(start = 16.dp, end = 16.dp, top = 32.dp, bottom = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -338,6 +338,9 @@ internal fun Page(content: @Composable () -> Unit) {
         }
     }
 }
+
+/** Lets tests find the scrolling area of a page. */
+internal const val PAGE_SCROLL_TAG = "page"
 
 /** The name tag and the menu button, a short line above the title, and the title. */
 @Composable
