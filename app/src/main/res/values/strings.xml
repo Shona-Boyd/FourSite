@@ -15,7 +15,12 @@
         <item quantity="other">points</item>
     </plurals>
     <string name="left_label">left</string>
-    <string name="grid_description">Letter grid, %1$d by %1$d. Drag across letters, or tap the first and last letter of a word.</string>
+    <string name="grid_description">Letter grid, %1$d by %1$d. Drag across letters, or pick the first and last letter of a word.</string>
+    <!-- One letter in the grid, for TalkBack (WP-16): the letter, then its row and column. -->
+    <string name="grid_cell">%1$s, row %2$d, column %3$d</string>
+    <string name="grid_cell_picked">picked</string>
+    <string name="grid_cell_found">in a found word</string>
+    <string name="grid_cell_action">pick this letter</string>
     <string name="feedback_found">Found %1$s</string>
     <string name="feedback_already_found">You already found that one.</string>
     <plurals name="feedback_extra_find">
@@ -48,7 +53,7 @@
         <item quantity="other">Pick %1$d more</item>
     </plurals>
     <string name="sort_shuffle">Shuffle</string>
-    <string name="sort_hint">Hint (\u221215)</string>
+    <string name="sort_hint">Hint (\u22125)</string>
     <string name="sort_clear">Clear</string>
     <string name="sort_wrong">Not quite. 10 points off.</string>
     <string name="sort_already_tried">You already tried that group, so no points come off.</string>
@@ -128,4 +133,51 @@
         <item>Another one in the books.</item>
         <item>Now that felt good.</item>
     </string-array>
+
+    <!-- Tester feedback (FR-18) -->
+    <string name="feedback_button">Send feedback</string>
+    <string name="feedback_not_ready">The feedback form isn\'t set up yet. Please check back in the next build.</string>
+    <string name="feedback_no_browser">There\'s no browser on this phone to open the feedback form.</string>
+    <string name="feedback_ok">OK</string>
+    <string name="grid_large_note">Drag to move around the grid. Tap the first and last letter of a word to pick it.</string>
+
+    <!-- Menu and Accessibility page (FR-19). First drafts for the owner's markup. -->
+    <string name="menu_button">Menu</string>
+    <string name="menu_accessibility">Accessibility</string>
+    <string name="a11y_title">Accessibility</string>
+    <string name="a11y_greeting">Make FourSite work your way.</string>
+    <string name="a11y_phone_note">TalkBack and text size come from your phone\'s settings, and FourSite follows them. If your phone\'s animations are off, FourSite\'s motion stays off too.</string>
+    <string name="a11y_large_title">Larger letters</string>
+    <string name="a11y_large_detail">A bigger grid that you drag to move around. Pick a word by tapping its first and last letters.</string>
+    <string name="a11y_contrast_title">High contrast</string>
+    <string name="a11y_contrast_detail">Darker text, stronger colors, and a plain background.</string>
+    <string name="a11y_symbols_title">Shapes on groups</string>
+    <string name="a11y_symbols_detail">Each solved group gets a shape as well as a color: %1$s.</string>
+    <string name="a11y_motion_title">Reduce motion</string>
+    <string name="a11y_motion_detail">Stops stickers from popping in.</string>
+    <string name="a11y_motion_detail_phone">Already on, because your phone\'s animations are off.</string>
+    <string name="a11y_timer_title">Hide the timer</string>
+    <string name="a11y_timer_detail">Leaves your time off the results and the share text.</string>
+    <string name="a11y_vibration_title">Vibration</string>
+    <string name="a11y_vibration_detail">A short buzz when you find a word or solve a group, and a different one for a wrong group.</string>
+    <string name="a11y_done">Done</string>
+
+    <!-- Pack screen (WP-15). First drafts for Shona. -->
+    <string name="pack_title">The pack</string>
+    <string name="pack_greeting">Thirty puzzles, one after another.</string>
+    <string name="pack_list_heading">Puzzles</string>
+    <plurals name="pack_progress">
+        <item quantity="one">%1$d of %2$d puzzle finished</item>
+        <item quantity="other">%1$d of %2$d puzzles finished</item>
+    </plurals>
+    <string name="pack_locked_title">Finish puzzle %1$d to open</string>
+    <string name="pack_status_locked">Locked</string>
+    <string name="pack_status_new">New</string>
+    <string name="pack_status_in_progress">In progress</string>
+    <string name="pack_status_best">Best %1$d</string>
+    <string name="pack_spoken_locked">Puzzle %1$d, locked. Finish puzzle %2$d to open it.</string>
+    <string name="pack_spoken_new">Puzzle %1$d, %2$s, not started</string>
+    <string name="pack_spoken_in_progress">Puzzle %1$d, %2$s, in progress</string>
+    <string name="pack_spoken_finished">Puzzle %1$d, %2$s, finished, best score %3$d</string>
+    <string name="all_puzzles">All puzzles</string>
 </resources>

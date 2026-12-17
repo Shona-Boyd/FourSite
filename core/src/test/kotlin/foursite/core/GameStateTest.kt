@@ -92,17 +92,22 @@ class GameStateTest {
     }
 
     @Test
-    fun `a find hint reveals a first letter and costs 15 points`() {
+    fun `there are no hints in the find phase, and asking costs nothing`() {
         val outcome = GameState(puzzle).hint()
-        assertEquals(Hint.FirstLetter(puzzle.placements.first().start), outcome.result)
-        assertEquals(85, outcome.state.score)
+        assertEquals(Hint.NoneLeft, outcome.result)
+        assertEquals(100, outcome.state.score)
     }
 
     @Test
-    fun `a sort hint reveals a word from the easiest unsolved group`() {
+    fun `a sort hint costs 5 points`() {
+        assertEquals(95, allFound().hint().state.score)
+    }
+
+    @Test
+    fun `a sort hint reveals a word from the first unsolved group, in the order the author wrote them`() {
         val outcome = allFound().hint()
-        val tier1 = puzzle.groups.first { it.tier == 1 }
-        assertEquals(Hint.GroupWord(tier1.words.first(), tier1.category), outcome.result)
+        val first = puzzle.groups.first()
+        assertEquals(Hint.GroupWord(first.words.first(), first.category), outcome.result)
     }
 
     @Test

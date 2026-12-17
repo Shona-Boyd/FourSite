@@ -6,7 +6,7 @@ import org.junit.Test
 
 /** FR-17: the sticker's line comes from the first, middle, or last set by when the group was solved. */
 class LineSetTest {
-    private val group = Group(category = "Anything", tier = 1, words = listOf("A", "B", "C", "D"))
+    private val group = Group(category = "Anything", words = listOf("A", "B", "C", "D"))
 
     @Test
     fun picksTheSetBySolveOrder() {

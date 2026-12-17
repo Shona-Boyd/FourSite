@@ -10,7 +10,6 @@ object ContentRules {
     const val GROUP_COUNT = 4
     const val WORDS_PER_GROUP = 4
     val WORD_LENGTH = 3..9
-    val TIERS = 1..4
 
     fun check(puzzle: AuthoredPuzzle): List<Violation> = buildList {
         if (puzzle.id.isBlank()) add(Violation("FORMAT", "The puzzle needs an id."))
@@ -45,12 +44,6 @@ object ContentRules {
             if (outer != inner && (outer.contains(inner) || outer.contains(inner.reversed()))) {
                 add(Violation("CR-3", "$outer contains $inner, so $inner would appear twice in the grid."))
             }
-        }
-
-        // CR-7: one group in each tier.
-        val tiers = puzzle.groups.map { it.tier }
-        if (tiers.sorted() != TIERS.toList()) {
-            add(Violation("CR-7", "Groups need one each of tiers 1 to 4; found ${tiers.sorted()}."))
         }
     }
 

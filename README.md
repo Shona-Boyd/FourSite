@@ -5,7 +5,7 @@ FourSite is an Android puzzle game where 16 words hide in a letter grid, and the
 [![CI](https://github.com/Shona-Boyd/foursite/actions/workflows/ci.yml/badge.svg)](https://github.com/Shona-Boyd/foursite/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/code-MIT-blue)
 
-> **Status:** Week 3 of 4. The whole puzzle plays on a phone: find all 16 words, sort them into four groups, and see your score. Saved progress and the accessibility pass are next. See the [release plan](docs/product/prd.md#release-plan).
+> **Status:** Week 3 of 4. All 30 puzzles play in order from the pack screen, progress is saved, the grid plays with TalkBack, testers can send feedback from the app, and an Accessibility page has six options. The look of the pack screen, dark mode, the icon, and the store listing are next. See the [release plan](docs/product/prd.md#release-plan).
 
 <!-- Gameplay GIF goes here in week 4. -->
 
@@ -18,6 +18,8 @@ FourSite is an Android puzzle game where 16 words hide in a letter grid, and the
 
 ## Why I built it
 
+The reason why I wanted to make the app is not only because I wanted to showcase my skills, but that most apps on the market are not geared toward me in this space: a consumer who likes language challenges, the need to pull out a dictionary, and who is not satisfied with basic knowledge.
+
 Most word searches hand you the word list, so the only challenge is scanning. Most grouping puzzles hand you the words, so the only challenge is the links. I wanted a puzzle that makes you think about meaning while you search, with categories that are hard because they're clever, not because the words are obscure.
 
 I also built it the way I'd build any product: a PRD, user stories with acceptance criteria, and a decision record for each tradeoff. Those live in [`docs/`](docs/) next to the code.
@@ -28,7 +30,7 @@ A puzzle is hard in a good way when:
 
 - Every word is one a general adult reader knows. The difficulty is in the link: "things with keys" (piano, map, Florida, answer) beats "musical instruments."
 - At least two words plausibly fit two groups.
-- Groups run from tier 1 (direct) to tier 4 (wordplay, such as hidden words).
+- Groups have no difficulty ranking. Each puzzle mixes straight links with wordplay by feel, and some words fit two groups on purpose.
 - Words run in all eight directions and cross where they share letters.
 
 The puzzle tool checks the rules code can check, and a human playtest checks the rest. See [content rules](docs/product/prd.md#puzzle-content-rules) and [how to write a puzzle](content/README.md).
@@ -46,6 +48,24 @@ puzzles/built/*.json                 grid, placements, and groups
         ▼  app (Android)             bundles the built puzzles and runs a game
 core (plain Kotlin)                  grid, selection, content rules, game state and scoring
 ```
+
+How a game moves through the app:
+
+```mermaid
+flowchart LR
+    pack["Pack screen<br/>30 puzzles in order"] -->|open a puzzle| find["Find<br/>16 words in the grid"]
+    find -->|all 16 found| sort["Sort<br/>four groups of four"]
+    sort -->|all groups solved| results["Results<br/>score and share text"]
+    results -->|next puzzle| find
+    find -->|back| pack
+    sort -->|back| pack
+    results -->|all puzzles| pack
+    vm(["GameViewModel"]) -.->|saves after every move| file[("progress.json<br/>on the phone")]
+    file -.->|read at start| vm
+    vm -.->|rules and scoring| core(["core"])
+```
+
+The pack screen opens each puzzle once the one before it is finished. The app saves after every move, so a puzzle picks up where the player left off, and time with the app closed doesn't count. The menu on every screen holds Send feedback, which opens the tester form with the puzzle number and app version filled in, and the Accessibility page.
 
 All game rules live in `core`, which has no Android code. The app and the puzzle tool share it, so they can't disagree about the rules, and its tests run in seconds without an emulator. See [ADR 0005](docs/decisions/0005-kotlin-compose-pure-core.md).
 
@@ -74,12 +94,19 @@ All game rules live in `core`, which has no Android code. The app and the puzzle
 | Use a 12 by 12 grid with space between words | [ADR 0008](docs/decisions/0008-bigger-grid-with-space-between-words.md) |
 | Use a warm, playful look with smooth loops | [ADR 0009](docs/decisions/0009-warm-hand-drawn-look.md) |
 | Price the word list and give points back for real words | [ADR 0010](docs/decisions/0010-word-list-and-points-back.md) |
+| Check AI-drafted puzzles for microaggressions as well as accuracy | [ADR 0011](docs/decisions/0011-check-ai-drafts-for-microaggressions.md) |
+| Stay on Kotlin 2.4 so the security scan can run | [ADR 0012](docs/decisions/0012-kotlin-2-4-for-codeql.md) |
+| Make grid letters playable with TalkBack, at 24 dp | [ADR 0013](docs/decisions/0013-grid-letters-with-talkback.md) |
 
 The product requirements are in the [PRD](docs/product/prd.md), and the work is broken into [user stories](docs/product/stories.md).
 
 ## Design process
 
 The look came out of six rounds of mockups and feedback, from muted first drafts to a warm, playful page with smooth loops. The [design log](docs/design/design-log.md) walks through each round, and [visual direction](docs/design/visual-direction.md) has the colors, type, and layout.
+
+## Build log
+
+The [build log](docs/build-log.md) records what got done each day, who made each call, and why, including how AI drafts are directed and checked.
 
 ## Build and run
 
@@ -100,13 +127,18 @@ Prerequisites: JDK 21 or later and the Android SDK (Android Studio installs it).
 - The app has a unit test that checks every text color in both themes against WCAG 2.2 AA contrast (4.5 to 1).
 - CI builds, tests, lints, and checks every puzzle on each push and pull request, and keeps a debug APK from each run for playtests.
 - Accessibility is part of every screen, not a final pass. Screen tests open the real app under Robolectric, play a puzzle start to finish, and run Google's Accessibility Test Framework on each screen, plus checks for TalkBack labels, 48 dp touch targets, headings, and 200% text size. Lint treats its accessibility warnings as errors.
-- Dependabot opens a weekly pull request when a library or GitHub Action has an update.
+- The grid is a 12 by 12 table for TalkBack. Each letter reads its row, column, and state, and a double tap picks it. A screen test plays a word with double taps only. Grid letters are held to 24 dp, every other target to 48 dp. See [ADR 0013](docs/decisions/0013-grid-letters-with-talkback.md).
+- `core` tests that saved progress comes back exactly and that a damaged save starts fresh, and app tests check that time in the background isn't counted.
+- A menu on every screen opens Send feedback and an Accessibility page: larger letters, high contrast at 7 to 1, shapes on groups, reduce motion, hide the timer, and vibration. A screen test turns every option on and plays a whole puzzle with them. A unit test checks the high contrast colors against WCAG AAA.
+- CodeQL scans the Kotlin code for security problems on each push to main, on pull requests, and once a week. FourSite stays on Kotlin 2.4 until CodeQL can read 2.5. See [ADR 0012](docs/decisions/0012-kotlin-2-4-for-codeql.md).
+- Dependabot opens a weekly pull request when a library or GitHub Action has an update. It skips Kotlin 2.5 until CodeQL can read it.
 
 ## Roadmap
 
 - **Week 2 (done):** playable find phase on a phone, with its own light and dark theme
-- **Week 3 (in progress):** the warmer look, the sort phase, sort hints, and the results screen with icon share text are in the app
-- **Week 3:** saved progress, playing the pack in order, accessibility pass
+- **Week 3 (done):** the warmer look, the sort phase, sort hints, and the results screen with icon share text are in the app
+- **Week 3 (done):** saved progress, playing the pack in order, TalkBack on the grid, Send feedback
+- **Week 3 (next):** the owner's design pass on the pack screen, warm dark mode, icon
 - **Week 4:** store listing and a Google Play closed test
 - **After launch:** more puzzle packs, then a daily puzzle
 

@@ -32,10 +32,8 @@ sealed interface GroupResult {
     data object NotInSortPhase : GroupResult
 }
 
+/** Hints are for the sort phase. In the find phase, the word list (FR-15) is the help instead. */
 sealed interface Hint {
-    /** The first letter of a word the player hasn't found. */
-    data class FirstLetter(val cell: Cell) : Hint
-
     /** One word of a group the player hasn't solved, and that group's category. */
     data class GroupWord(val word: String, val category: String) : Hint
     data object NoneLeft : Hint
@@ -45,7 +43,7 @@ sealed interface Hint {
  * The state of one puzzle in play. Every move returns a new state, which keeps the rules
  * easy to test and lets the app save and restore a puzzle at any point.
  *
- * Scoring follows ADR 0002 and ADR 0010: start at 100, lose 10 per wrong group, 15 per hint, and 1
+ * Scoring follows ADR 0002 and ADR 0010: start at 100, lose 10 per wrong group, 5 per hint, and 1
  * per word still hidden when the player opens the word list. Each extra find wins back 2 points,
  * but only up to what those costs took, so the score never goes above 100 or below 0.
  */
@@ -55,7 +53,6 @@ data class GameState(
     val solved: List<Group> = emptyList(),
     val wrongGroups: Set<Set<String>> = emptySet(),
     val hintsUsed: Int = 0,
-    val revealedFirstLetters: Set<Cell> = emptySet(),
     val revealedGroupWords: Set<String> = emptySet(),
     /** Real words found that aren't hidden words, in the order found. */
     val extraFinds: List<String> = emptyList(),
@@ -143,19 +140,9 @@ data class GameState(
     }
 
     fun hint(): Outcome<Hint> = when (phase) {
-        Phase.FIND -> {
-            val next = puzzle.placements.firstOrNull { it.word !in found && it.start !in revealedFirstLetters }
-            if (next == null) {
-                Outcome(this, Hint.NoneLeft)
-            } else {
-                Outcome(
-                    copy(hintsUsed = hintsUsed + 1, revealedFirstLetters = revealedFirstLetters + next.start),
-                    Hint.FirstLetter(next.start),
-                )
-            }
-        }
+        Phase.FIND -> Outcome(this, Hint.NoneLeft)
         Phase.SORT -> {
-            val group = puzzle.groups.filter { it !in solved }.minByOrNull { it.tier }
+            val group = puzzle.groups.firstOrNull { it !in solved }
             val word = group?.words?.firstOrNull { it !in revealedGroupWords }
             if (group == null || word == null) {
                 Outcome(this, Hint.NoneLeft)
@@ -172,7 +159,7 @@ data class GameState(
     companion object {
         const val START_SCORE = 100
         const val WRONG_GROUP_COST = 10
-        const val HINT_COST = 15
+        const val HINT_COST = 5
         const val WORD_LIST_COST_PER_WORD = 1
         const val EXTRA_FIND_POINTS = 2
     }

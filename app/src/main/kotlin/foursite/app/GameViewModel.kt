@@ -10,6 +10,8 @@ import foursite.core.GameState
 import foursite.core.Group
 import foursite.core.GroupResult
 import foursite.core.Hint
+import foursite.core.PackProgress
+import foursite.core.SavedGame
 import foursite.core.Phase
 import foursite.core.SelectionResult
 import foursite.core.cellsBetween
@@ -18,6 +20,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -60,8 +63,15 @@ sealed interface ScreenState {
     data object Loading : ScreenState
     data object Failed : ScreenState
 
+    /** The pack screen (WP-15): every puzzle in order, with where the player stands on each. */
+    data class Pack(val entries: List<PackEntry>) : ScreenState {
+        val finished: Int get() = entries.count { it.status is PuzzleStatus.Finished }
+    }
+
     data class Playing(
         val game: GameState,
+        /** The puzzle's place in the pack, from 0. */
+        val index: Int = 0,
         /** The first letter of a two-tap selection, until the second tap. */
         val anchor: Cell? = null,
         /** The line under the player's finger while they drag. */
@@ -77,8 +87,13 @@ sealed interface ScreenState {
         val sortFeedback: SortFeedback? = null,
         /** The latest sort hint, until the player solves a group. */
         val sortHint: Hint? = null,
-        /** When play started, on the clock that [GameViewModel] reads. */
+        /**
+         * When play started, on the clock that [GameViewModel] reads, moved later by any time the
+         * app spent in the background, so the timer only counts play.
+         */
         val startedAt: Long = 0,
+        /** When the app went to the background, or null while it's showing. */
+        val pausedAt: Long? = null,
         /** How long the puzzle took, set when the last group is solved. */
         val finishedSeconds: Long? = null,
         /** Picks the results headline. */
@@ -111,6 +126,7 @@ sealed interface ScreenState {
  */
 class GameViewModel(
     private val library: PuzzleLibrary,
+    private val store: ProgressStore = ProgressStore.InMemory(),
     private val random: Random = Random.Default,
     /** Milliseconds on a clock that only moves forward. */
     private val clock: () -> Long = { SystemClock.elapsedRealtime() },
@@ -121,44 +137,138 @@ class GameViewModel(
     /** Empty until the word list loads, so play can start right away. */
     private var dictionary: Dictionary = Dictionary.Empty
 
-    private var names: List<String> = emptyList()
-    private var current = 0
+    private var puzzles: List<BuiltPuzzle> = emptyList()
+    private var progress = PackProgress()
+
+    /** The latest progress to write. Writes happen off the main thread, newest first. */
+    private val toWrite = MutableStateFlow<PackProgress?>(null)
 
     init {
         viewModelScope.launch {
-            names = try {
-                withContext(Dispatchers.IO) { library.names() }
-            } catch (e: Exception) {
-                emptyList()
+            puzzles = withContext(Dispatchers.IO) {
+                val names = try {
+                    library.names()
+                } catch (e: Exception) {
+                    emptyList()
+                }
+                // A puzzle that fails to load or breaks the rules is left out, not the whole pack.
+                names.mapNotNull { name -> runCatching { library.load(name) }.getOrNull() }
             }
-            open(0)
+            progress = withContext(Dispatchers.IO) { store.read() }
+            _state.value = if (puzzles.isEmpty()) ScreenState.Failed else pack()
             dictionary = try {
                 withContext(Dispatchers.IO) { library.dictionary() }
             } catch (e: Exception) {
                 Dictionary.Empty
             }
         }
-    }
-
-    private suspend fun open(index: Int) {
-        _state.value = try {
-            val puzzle = withContext(Dispatchers.IO) { library.load(names[index]) }
-            current = index
-            ScreenState.Playing(GameState(puzzle), startedAt = clock(), hasNext = names.size > 1)
-        } catch (e: Exception) {
-            ScreenState.Failed
+        viewModelScope.launch(Dispatchers.IO) {
+            toWrite.filterNotNull().collect { runCatching { store.write(it) } }
         }
     }
 
-    /** Opens the next bundled puzzle, back to the first after the last. */
-    fun onNextPuzzle() {
-        if (names.isEmpty()) return
-        viewModelScope.launch { open((current + 1) % names.size) }
+    private fun pack(): ScreenState.Pack {
+        val ids = puzzles.map { it.id }
+        val entries = puzzles.mapIndexed { index, puzzle ->
+            val record = progress.record(puzzle.id)
+            val best = record.bestScore
+            val status = when {
+                !progress.isOpen(ids, index) -> PuzzleStatus.Locked
+                best != null -> PuzzleStatus.Finished(best)
+                record.game != null -> PuzzleStatus.InProgress
+                else -> PuzzleStatus.New
+            }
+            PackEntry(index = index, title = puzzle.title, status = status)
+        }
+        return ScreenState.Pack(entries)
     }
 
-    /** Starts the same puzzle again from the find phase. */
+    /**
+     * Opens the puzzle at [index] where the player left it, or fresh. A locked puzzle stays shut.
+     * A finished puzzle opens on its results, with Play again to replay it (FR-13).
+     */
+    fun onOpenPuzzle(index: Int) {
+        if (index !in puzzles.indices || !progress.isOpen(puzzles.map { it.id }, index)) return
+        val puzzle = puzzles[index]
+        val saved = progress.record(puzzle.id).game
+        val restored = saved?.restore(puzzle)
+        val game = restored ?: GameState(puzzle)
+        val elapsed = if (restored != null) saved.elapsedMillis else 0L
+        val now = clock()
+        _state.value = ScreenState.Playing(
+            game = game,
+            index = index,
+            sortOrder = if (game.phase == Phase.SORT) restoredOrder(saved, game) else emptyList(),
+            startedAt = now - elapsed,
+            finishedSeconds = if (game.phase == Phase.FINISHED) elapsed / 1000 else null,
+            headline = random.nextInt(LINE_PICK),
+            hasNext = index < puzzles.lastIndex,
+        )
+        save()
+    }
+
+    /** The saved tile order, if it still matches the words left to sort, or a fresh shuffle. */
+    private fun restoredOrder(saved: SavedGame?, game: GameState): List<String> {
+        val order = saved?.sortOrder.orEmpty()
+        return if (order.toSet() == game.found.toSet()) order else game.found.shuffled(random)
+    }
+
+    /** Saves the puzzle in play and goes back to the pack screen. */
+    fun onBackToPack() {
+        save()
+        if (puzzles.isNotEmpty()) _state.value = pack()
+    }
+
+    /** Opens the next puzzle in the pack. Finishing this one has just opened it. */
+    fun onNextPuzzle() {
+        val playing = _state.value as? ScreenState.Playing ?: return
+        save()
+        onOpenPuzzle(playing.index + 1)
+    }
+
+    /** Starts the same puzzle again from the find phase. The best score stays. */
     fun onPlayAgain() = updatePlaying { playing ->
-        ScreenState.Playing(GameState(playing.puzzle), startedAt = clock(), hasNext = playing.hasNext)
+        ScreenState.Playing(
+            game = GameState(playing.puzzle),
+            index = playing.index,
+            startedAt = clock(),
+            hasNext = playing.hasNext,
+        )
+    }
+
+    /** The app went to the background: stop the timer and save. */
+    fun onPause() {
+        val now = clock()
+        _state.update { state ->
+            if (state is ScreenState.Playing && state.pausedAt == null) state.copy(pausedAt = now) else state
+        }
+        save()
+    }
+
+    /** The app is showing again: start the timer from where it stopped. */
+    fun onResume() {
+        val now = clock()
+        _state.update { state ->
+            val paused = (state as? ScreenState.Playing)?.pausedAt
+            if (state is ScreenState.Playing && paused != null) {
+                state.copy(startedAt = state.startedAt + (now - paused), pausedAt = null)
+            } else {
+                state
+            }
+        }
+    }
+
+    /** Play time so far, leaving out time in the background. */
+    private fun elapsed(playing: ScreenState.Playing): Long =
+        playing.finishedSeconds?.let { it * 1000 } ?: ((playing.pausedAt ?: clock()) - playing.startedAt).coerceAtLeast(0)
+
+    /** Records the puzzle in play, and its finish if it's done, then queues a write. */
+    private fun save() {
+        val playing = _state.value as? ScreenState.Playing ?: return
+        val id = playing.puzzle.id
+        progress = progress.withGame(id, SavedGame.from(playing.game, playing.sortOrder, elapsed(playing)))
+        if (playing.game.phase == Phase.FINISHED) progress = progress.withFinish(id, playing.game.score)
+        toWrite.value = progress
     }
 
     /** Picks or unpicks a word for the next group check. Four is the most. */
@@ -196,7 +306,7 @@ class GameViewModel(
                 )
                 if (outcome.state.phase == Phase.FINISHED) {
                     next.copy(
-                        finishedSeconds = (clock() - playing.startedAt).coerceAtLeast(0) / 1000,
+                        finishedSeconds = elapsed(playing) / 1000,
                         headline = random.nextInt(LINE_PICK),
                     )
                 } else {
@@ -262,7 +372,11 @@ class GameViewModel(
     }
 
     private fun updatePlaying(change: (ScreenState.Playing) -> ScreenState.Playing) {
+        val before = _state.value as? ScreenState.Playing
         _state.update { state -> if (state is ScreenState.Playing) change(state) else state }
+        val after = _state.value as? ScreenState.Playing
+        // Drags and picks change nothing worth keeping. Moves, hints, and shuffles do.
+        if (after != null && (after.game != before?.game || after.sortOrder != before.sortOrder)) save()
     }
 
     private companion object {

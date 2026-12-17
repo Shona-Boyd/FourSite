@@ -2,11 +2,10 @@ package foursite.core
 
 import kotlinx.serialization.Serializable
 
-/** One category of four words. Tier 1 is the most direct link and tier 4 is built on wordplay. */
+/** One category of four words. Groups have no difficulty ranking: the author orders them however they like. */
 @Serializable
 data class Group(
     val category: String,
-    val tier: Int,
     val words: List<String>,
 )
 

@@ -12,7 +12,7 @@ Puzzle content, the game's name, and its art are all rights reserved. They aren'
 ## Write a puzzle
 
 1. Copy `puzzles/authored/sample-001.json` and give it a new `id`.
-2. Write four groups of four words. Give each group a `category` and a `tier` from 1 (most direct) to 4 (wordplay).
+2. Write four groups of four words. Give each group a `category`. Groups have no difficulty ranking.
 3. Build it:
 
    ```
@@ -30,6 +30,5 @@ Puzzle content, the game's name, and its art are all rights reserved. They aren'
 | CR-2 | Each word is 3 to 9 letters, A to Z only |
 | CR-3 | No word contains another word from the same puzzle, forward or backward |
 | CR-4 | Each word appears in the grid exactly once |
-| CR-7 | One group in each tier, 1 to 4 |
 
 The full list, including the rules that need a person to judge, is in the [PRD](../docs/product/prd.md#puzzle-content-rules).

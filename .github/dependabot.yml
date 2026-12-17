@@ -7,6 +7,10 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    # Kotlin stays on 2.4 until CodeQL can read 2.5 (ADR 0012). Remove this ignore then.
+    ignore:
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions: [">= 2.5.0"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]

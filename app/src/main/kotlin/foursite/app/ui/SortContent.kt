@@ -140,8 +140,9 @@ internal fun GroupCard(group: Group, slot: Int, compact: Boolean = false) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
+        val symbol = if (LocalUiSettings.current.groupSymbols) groupSymbolFor(slot) + "  " else ""
         Text(
-            text = group.category,
+            text = symbol + group.category,
             style = if (compact) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.ExtraBold,
             color = MaterialTheme.colorScheme.onBackground,
@@ -223,7 +224,7 @@ private fun Tile(word: String, picked: Boolean, tilt: Float, onPick: () -> Unit,
 
 /**
  * The sticker after a correct group: a dark, tilted card with a line from the right set, edged in
- * the group's color. It pops in each time a group is solved.
+ * the group's color. It pops in each time a group is solved, unless motion is off (FR-19).
  */
 @Composable
 private fun Sticker(feedback: SortFeedback.Solved, set: LineSet) {
@@ -238,9 +239,12 @@ private fun Sticker(feedback: SortFeedback.Solved, set: LineSet) {
     val line = lines[feedback.line % lines.size]
     val edge = colors.groupEdgeFor(feedback.slot)
     val rim = colors.groupCardFor(feedback.slot)
-    val scale = remember(feedback) { Animatable(0.6f) }
+    val motion = LocalUiSettings.current.motion
+    val scale = remember(feedback) { Animatable(if (motion) 0.6f else 1f) }
     LaunchedEffect(feedback) {
-        scale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium))
+        if (motion) {
+            scale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium))
+        }
     }
     Column(
         modifier = Modifier
@@ -267,7 +271,8 @@ private fun Sticker(feedback: SortFeedback.Solved, set: LineSet) {
             overflow = TextOverflow.Ellipsis,
         )
         Text(
-            text = feedback.group.category,
+            text = (if (LocalUiSettings.current.groupSymbols) groupSymbolFor(feedback.slot) + "  " else "") +
+                feedback.group.category,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
             color = colors.onChip,

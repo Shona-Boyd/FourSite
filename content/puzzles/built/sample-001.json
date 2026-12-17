@@ -4,7 +4,6 @@
     "groups": [
         {
             "category": "Things with keys",
-            "tier": 1,
             "words": [
                 "PIANO",
                 "MAP",
@@ -14,7 +13,6 @@
         },
         {
             "category": "___ cake",
-            "tier": 2,
             "words": [
                 "SPONGE",
                 "CUP",
@@ -24,7 +22,6 @@
         },
         {
             "category": "Things you can draw",
-            "tier": 3,
             "words": [
                 "BATH",
                 "SWORD",
@@ -34,7 +31,6 @@
         },
         {
             "category": "Hidden body parts",
-            "tier": 4,
             "words": [
                 "CHINA",
                 "LEGEND",

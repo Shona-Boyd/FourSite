@@ -3,6 +3,7 @@ package foursite.app.ui
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,7 +32,14 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CollectionInfo
+import androidx.compose.ui.semantics.CollectionItemInfo
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.collectionInfo
+import androidx.compose.ui.semantics.collectionItemInfo
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -44,8 +52,10 @@ import kotlin.math.atan2
 /**
  * The letter grid. A player selects a word by dragging across it, or by tapping its first and
  * last letters (WP-8). Each found word gets a smooth loop in its own color, and its letters turn
- * bold, so color is never the only sign that a word is found (NFR-6). The grid draws no background
- * of its own: the screen puts it on a card.
+ * bold, so color is never the only sign that a word is found (NFR-6). With TalkBack, each letter
+ * says its row and column and whether it's picked or in a found word, and a double tap picks it.
+ * With large letters on, each letter is 48 dp, the grid scrolls, and words are picked by taps only.
+ * The grid draws no background of its own: the screen puts it on a card.
  */
 @Composable
 fun WordGrid(
@@ -57,6 +67,7 @@ fun WordGrid(
     onDrag: (Cell) -> Unit,
     onDragEnd: () -> Unit,
     modifier: Modifier = Modifier,
+    large: Boolean = false,
 ) {
     val colors = LocalGameColors.current
     val grid = puzzle.grid
@@ -84,7 +95,12 @@ fun WordGrid(
             .fillMaxWidth()
             .aspectRatio(1f)
             .onSizeChanged { widthPx = it.width }
-            .pointerInput(size) {
+            .pointerInput(size, large) {
+                if (large) {
+                    // Large letters scroll, so only taps pick. Drags are left for the scroll.
+                    detectTapGestures(onTap = { tap(cellAt(it)) })
+                    return@pointerInput
+                }
                 awaitEachGesture {
                     val down = awaitFirstDown()
                     down.consume()
@@ -117,15 +133,42 @@ fun WordGrid(
                 loop(placement.cells, cellPx, colors.loopFor(found.indexOf(placement.word)), loopWidth)
             }
         }
-        Column(modifier = Modifier.fillMaxSize()) {
+        val foundCells = foundPlacements.flatMap { it.cells }.toSet()
+        val pickedFirst = stringResource(R.string.grid_cell_picked)
+        val inFoundWord = stringResource(R.string.grid_cell_found)
+        val pickAction = stringResource(R.string.grid_cell_action)
+        // With TalkBack, every letter is its own item in a 12 by 12 table. Double-tapping a letter
+        // picks it, the same as a tap: pick the first letter, then the last (WP-16).
+        Column(modifier = Modifier.fillMaxSize().semantics { collectionInfo = CollectionInfo(size, size) }) {
             for (row in 0 until size) {
                 Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
                     for (col in 0 until size) {
                         val cell = Cell(row, col)
-                        Box(modifier = Modifier.weight(1f).fillMaxSize(), contentAlignment = Alignment.Center) {
+                        val letter = grid[cell].toString()
+                        val spoken = stringResource(R.string.grid_cell, letter, row + 1, col + 1)
+                        val cellState = when {
+                            cell in selection -> pickedFirst
+                            cell in foundCells -> inFoundWord
+                            else -> null
+                        }
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxSize()
+                                .clearAndSetSemantics {
+                                    contentDescription = spoken
+                                    if (cellState != null) stateDescription = cellState
+                                    collectionItemInfo = CollectionItemInfo(row, 1, col, 1)
+                                    onClick(label = pickAction) {
+                                        tap(cell)
+                                        true
+                                    }
+                                },
+                            contentAlignment = Alignment.Center,
+                        ) {
                             Text(
-                                text = grid[cell].toString(),
-                                style = MaterialTheme.typography.titleMedium.copy(fontSize = 15.sp),
+                                text = letter,
+                                style = MaterialTheme.typography.titleMedium.copy(fontSize = if (large) 24.sp else 15.sp),
                                 fontWeight = if (cell in boldCells) FontWeight.ExtraBold else FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )

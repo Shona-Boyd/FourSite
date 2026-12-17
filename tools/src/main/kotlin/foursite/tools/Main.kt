@@ -104,8 +104,8 @@ internal fun render(puzzle: BuiltPuzzle): String = buildString {
     appendLine(puzzle.title)
     puzzle.rows.forEach { appendLine("  " + it.toList().joinToString(" ")) }
     appendLine()
-    puzzle.groups.sortedBy { it.tier }.forEach { group ->
-        appendLine("  Tier ${group.tier}: ${group.category}")
+    puzzle.groups.forEach { group ->
+        appendLine("  ${group.category}")
         group.words.forEach { word ->
             val p = puzzle.placements.first { it.word == word.uppercase() }
             appendLine("    ${word.padEnd(10)} row ${p.start.row + 1}, column ${p.start.col + 1}, ${p.direction.name.lowercase()}")
