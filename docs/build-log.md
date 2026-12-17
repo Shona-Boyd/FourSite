@@ -71,7 +71,7 @@ The checks ran on every puzzle before it was built:
 - Words that contain another answer in the same puzzle, which makes the word search ambiguous.
 - Words in a hidden-word group that don't actually hide the word.
 
-Each time a cut left a group short, the assistant picked a replacement from her list where it could. Where it had to add a word of its own, it flagged the word and asked her okay before the puzzle went out. She okayed them.
+Each time a cut left a group short, the assistant picked a replacement from her list where it could. Where it had to add a word of its own, it flagged the word for her. She okayed each one she was asked about.
 
 ### Pushback from her
 
@@ -81,6 +81,6 @@ Each time a cut left a group short, the assistant picked a replacement from her 
 
 ### Looking back
 
-In her words, after the last puzzle was built: "I didnt think doing 30 puzzles would take so long. I really think it is because of the care I took with word choices. I had a vision for something fun, not pedantic, and could be offensive in anyway, while working against the inherit microagressions and blinders that are inately built into AI."
+In her words, after the last puzzle was built: "I didnt think doing 30 puzzles would take so long. I really think it is because of the care I took with word choices. I had a vision for something fun, not pedantic, and [never] could be offensive in anyway, while working against the inherit microagressions and blinders that are inately built into AI."
 
 The time went into the word choices. The build itself was the fast part.
