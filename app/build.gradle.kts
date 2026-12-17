@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "foursite.app"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "io.github.shonaboyd.foursite"
