@@ -26,11 +26,14 @@ class SettingsTest {
     @Test
     fun choicesAreKeptBetweenVisits() {
         SettingsStore.OnPhone.from(context).update {
-            it.copy(largeLetters = false, highContrast = true, groupSymbols = true, reduceMotion = true, hideTimer = true, vibration = false)
+            it.copy(largeLetters = false, highContrast = true, groupSymbols = true, reduceMotion = true, hideTimer = true, vibration = false, theme = ThemeChoice.DARK)
         }
         val next = SettingsStore.OnPhone.from(context).settings.value
         assertEquals(
-            Settings(largeLetters = false, highContrast = true, groupSymbols = true, reduceMotion = true, hideTimer = true, vibration = false),
+            Settings(
+                largeLetters = false, highContrast = true, groupSymbols = true, reduceMotion = true, hideTimer = true,
+                vibration = false, theme = ThemeChoice.DARK,
+            ),
             next,
         )
     }
@@ -41,5 +44,15 @@ class SettingsTest {
         assertTrue(Settings().largeLettersFor(1.5f))
         assertFalse(Settings(largeLetters = false).largeLettersFor(2f))
         assertTrue(Settings(largeLetters = true).largeLettersFor(1f))
+    }
+
+    /** FR-20: the theme follows the phone until the player picks light or dark. */
+    @Test
+    fun themeFollowsThePhoneUntilChosen() {
+        assertEquals(ThemeChoice.SYSTEM, Settings().theme)
+        assertTrue(ThemeChoice.SYSTEM.isDark(phoneIsDark = true))
+        assertFalse(ThemeChoice.SYSTEM.isDark(phoneIsDark = false))
+        assertTrue(ThemeChoice.DARK.isDark(phoneIsDark = false))
+        assertFalse(ThemeChoice.LIGHT.isDark(phoneIsDark = true))
     }
 }

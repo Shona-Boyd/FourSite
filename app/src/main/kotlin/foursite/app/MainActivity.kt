@@ -7,6 +7,8 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -25,7 +27,18 @@ class MainActivity : ComponentActivity() {
         val settingsStore = SettingsStore.OnPhone.from(applicationContext)
         setContent {
             val settings by settingsStore.settings.collectAsStateWithLifecycle()
-            FourSiteTheme(highContrast = settings.highContrast) {
+            val dark = settings.theme.isDark(isSystemInDarkTheme())
+            // The bar icons follow the app's theme, not only the phone's, so they stay readable
+            // when the player picks a theme the phone isn't using.
+            LaunchedEffect(dark) {
+                val bars = if (dark) {
+                    SystemBarStyle.dark(Color.TRANSPARENT)
+                } else {
+                    SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                }
+                enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
+            }
+            FourSiteTheme(darkTheme = dark, highContrast = settings.highContrast) {
                 val gameViewModel = viewModel {
                     GameViewModel(
                         library = PuzzleLibrary(applicationContext.assets),

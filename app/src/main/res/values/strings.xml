@@ -160,6 +160,11 @@
     <string name="a11y_timer_detail">Leaves your time off the results and the share text.</string>
     <string name="a11y_vibration_title">Vibration</string>
     <string name="a11y_vibration_detail">A short buzz when you find a word or solve a group, and a different one for a wrong group.</string>
+    <string name="a11y_theme_title">Theme</string>
+    <string name="a11y_theme_detail">Light or dark. Both keep FourSite\'s warm colors.</string>
+    <string name="a11y_theme_system">Match my phone</string>
+    <string name="a11y_theme_light">Light</string>
+    <string name="a11y_theme_dark">Dark</string>
     <string name="a11y_done">Done</string>
 
     <!-- Pack screen (WP-15). First drafts for Shona. -->

@@ -132,11 +132,12 @@ class ScreenAccessibilityTest {
             R.string.a11y_timer_title,
         ).forEach { rule.onNodeWithText(string(it)).performClick() }
         rule.onNodeWithText(string(R.string.a11y_vibration_title)).performClick()
+        rule.onNodeWithText(string(R.string.a11y_theme_dark)).performClick()
         rule.waitForIdle()
         check("accessibility screen with every option changed", hasMenu = false)
         rule.onNodeWithText(string(R.string.a11y_done)).performClick()
         rule.waitForIdle()
-        check("pack screen in high contrast")
+        check("pack screen in dark high contrast")
 
         openFirstPuzzle()
         rule.onNodeWithText(string(R.string.grid_large_note)).assertExists()
@@ -162,6 +163,24 @@ class ScreenAccessibilityTest {
         rule.onAllNodes(hasText(GROUP_SYMBOLS.first(), substring = true)).fetchSemanticsNodes().let {
             assertTrue("Solved groups show no shapes", it.isNotEmpty())
         }
+    }
+
+    /** FR-20: the warm dark theme, played from the find phase to the results. */
+    @Test
+    fun darkThemeScreens() {
+        openAccessibility()
+        rule.onNodeWithText(string(R.string.a11y_theme_dark)).performClick()
+        rule.waitForIdle()
+        check("accessibility screen in dark", hasMenu = false)
+        rule.onNodeWithText(string(R.string.a11y_done)).performClick()
+        rule.waitForIdle()
+        check("pack screen in dark")
+        openFirstPuzzle()
+        check("find screen in dark")
+        findEveryWord()
+        check("sort screen in dark")
+        playing().puzzle.groups.forEach { solve(it.words) }
+        check("results screen in dark")
     }
 
     @Test

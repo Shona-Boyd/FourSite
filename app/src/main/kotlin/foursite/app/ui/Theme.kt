@@ -91,7 +91,7 @@ private val FourSiteTypography = Typography().let { base ->
 }
 
 /**
- * Follows the phone's light or dark setting, with a high contrast version of each. It deliberately ignores wallpaper-based dynamic color,
+ * Light or dark, as the player picked or the phone says, with a high contrast version of each. It deliberately ignores wallpaper-based dynamic color,
  * so FourSite always looks like itself (NFR-7).
  */
 @Composable
@@ -101,29 +101,28 @@ fun FourSiteTheme(
     content: @Composable () -> Unit,
 ) {
     val palette = Palette.of(darkTheme, highContrast)
-    val scheme = if (darkTheme) {
-        darkColorScheme(
-            primary = Color(palette.accent),
-            onPrimary = Color(palette.onAccent),
-            background = Color(palette.background),
-            onBackground = Color(palette.ink),
-            surface = Color(palette.surface),
-            onSurface = Color(palette.ink),
-            surfaceVariant = Color(palette.cellFill),
-            onSurfaceVariant = Color(palette.muted),
-        )
-    } else {
-        lightColorScheme(
-            primary = Color(palette.accent),
-            onPrimary = Color(palette.onAccent),
-            background = Color(palette.background),
-            onBackground = Color(palette.ink),
-            surface = Color(palette.surface),
-            onSurface = Color(palette.ink),
-            surfaceVariant = Color(palette.cellFill),
-            onSurfaceVariant = Color(palette.muted),
-        )
-    }
+    val base = if (darkTheme) darkColorScheme() else lightColorScheme()
+    // Menus, dialogs and switches draw from the surface slots, so they get the paper's own colors
+    // instead of Material's default grays.
+    val scheme = base.copy(
+        primary = Color(palette.accent),
+        onPrimary = Color(palette.onAccent),
+        background = Color(palette.background),
+        onBackground = Color(palette.ink),
+        surface = Color(palette.surface),
+        onSurface = Color(palette.ink),
+        surfaceVariant = Color(palette.cellFill),
+        onSurfaceVariant = Color(palette.muted),
+        surfaceContainerLowest = Color(palette.surface),
+        surfaceContainerLow = Color(palette.surface),
+        surfaceContainer = Color(palette.surface),
+        surfaceContainerHigh = Color(palette.surface),
+        surfaceContainerHighest = Color(palette.cellFill),
+        surfaceBright = Color(palette.surface),
+        surfaceDim = Color(palette.background),
+        outline = Color(palette.muted),
+        outlineVariant = Color(palette.selected),
+    )
     CompositionLocalProvider(LocalGameColors provides palette.toGameColors()) {
         MaterialTheme(colorScheme = scheme, typography = FourSiteTypography, content = content)
     }

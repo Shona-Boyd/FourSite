@@ -11,6 +11,12 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
+import foursite.app.ThemeChoice
+import androidx.compose.ui.semantics.heading
+import androidx.compose.material3.RadioButtonDefaults
+import androidx.compose.material3.RadioButton
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
@@ -131,6 +137,7 @@ internal fun AccessibilityScreen(
             color = LocalGameColors.current.muted,
             modifier = Modifier.padding(horizontal = 4.dp),
         )
+        ThemeCard(choice = settings.theme, onPick = { picked -> onChange { it.copy(theme = picked) } })
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SettingRow(
                 title = stringResource(R.string.a11y_large_title),
@@ -182,6 +189,59 @@ internal fun AccessibilityScreen(
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.ExtraBold,
             )
+        }
+    }
+}
+
+/** Light, dark, or whatever the phone uses (FR-20). Three radio rows, each a full-width target. */
+@Composable
+private fun ThemeCard(choice: ThemeChoice, onPick: (ThemeChoice) -> Unit) {
+    val colors = LocalGameColors.current
+    val shape = RoundedCornerShape(14.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .shadow(elevation = 1.dp, shape = shape)
+            .background(colors.cellFill, shape)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.a11y_theme_title),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.ExtraBold,
+            modifier = Modifier.semantics { heading() },
+        )
+        Text(
+            text = stringResource(R.string.a11y_theme_detail),
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.muted,
+        )
+        Column(modifier = Modifier.selectableGroup().padding(top = 4.dp)) {
+            listOf(
+                ThemeChoice.SYSTEM to R.string.a11y_theme_system,
+                ThemeChoice.LIGHT to R.string.a11y_theme_light,
+                ThemeChoice.DARK to R.string.a11y_theme_dark,
+            ).forEach { (option, label) ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .selectable(selected = choice == option, role = Role.RadioButton, onClick = { onPick(option) }),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    RadioButton(
+                        selected = choice == option,
+                        onClick = null,
+                        colors = RadioButtonDefaults.colors(
+                            selectedColor = MaterialTheme.colorScheme.primary,
+                            unselectedColor = colors.muted,
+                        ),
+                    )
+                    Text(text = stringResource(label), style = MaterialTheme.typography.bodyLarge)
+                }
+            }
         }
     }
 }

@@ -83,6 +83,7 @@ v1 has no analytics, so the closed test measures success with Play Console data 
 | FR-17 | After each solved group, and as the finish screen's headline, show one line picked at random from a list of 20 to 50 that the owner writes. | Should |
 | FR-18 | From the menu on every screen, offer Send feedback. It opens the tester feedback form in the browser with the puzzle and the app version filled in, and asks for no name or other personal details. The form address is one config value. | Should |
 | FR-19 | From the menu on every screen, open an Accessibility page with six switches: larger letters (a bigger grid that scrolls, picked by taps), high contrast (text at 7 to 1), shapes on solved groups, reduce motion, hide the timer, and vibration. Choices are kept between visits. The app follows the phone's TalkBack, text size, and animation settings rather than copying them. | Should |
+| FR-20 | Dark mode keeps the warm look (cocoa paper, cream ink, warm accents), never a cold gray, and meets the same contrast as light in normal and high contrast. It follows the phone's setting until the player picks Light or Dark on the Accessibility page; the choice is kept between visits. | Should |
 
 ### Puzzle content rules
 

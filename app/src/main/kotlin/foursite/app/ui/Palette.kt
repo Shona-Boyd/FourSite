@@ -10,8 +10,9 @@ package foursite.app.ui
  *
  * Solved groups take [groupCards] in the order the player solves them, not by difficulty, so a
  * color never gives away how hard a group was (NFR-7). Each card also names its category, so color
- * is never the only way to tell groups apart (NFR-6). The dark palette keeps the week 2 colors until
- * a warm dark theme is designed.
+ * is never the only way to tell groups apart (NFR-6). The dark palette is the same warm look at
+ * night: cocoa paper, cream ink, and the light theme's apricot, rose and honey turned down, never a
+ * cold gray (FR-20).
  */
 data class Palette(
     val background: Long,
@@ -96,20 +97,23 @@ data class Palette(
             groupEdges = listOf(0xFF6B4A00, 0xFF8A2A06, 0xFF7A1D1D, 0xFF1F5139),
         )
 
-        /** High contrast for dark mode: white ink on black, with the same rules as [LightHighContrast]. */
+        /**
+         * High contrast for dark mode: warm white ink on a near-black cocoa, with the same rules as
+         * [LightHighContrast].
+         */
         val DarkHighContrast = Palette(
-            background = 0xFF000000,
-            surface = 0xFF14100D,
-            cellFill = 0xFF1E1814,
-            ink = 0xFFFFFFFF,
-            muted = 0xFFEADFD6,
-            accent = 0xFFFFC2A3,
+            background = 0xFF140A06,
+            surface = 0xFF1E130D,
+            cellFill = 0xFF241710,
+            ink = 0xFFFFF7F0,
+            muted = 0xFFF3E2D4,
+            accent = 0xFFFFC4A3,
             onAccent = 0xFF2A0D02,
-            chip = 0xFFFFFFFF,
-            onChip = 0xFF000000,
+            chip = 0xFFFFF7F0,
+            onChip = 0xFF140A06,
             selected = 0xFF5A2A12,
             paperDots = 0x00000000,
-            circles = listOf(0xFF000000, 0xFF000000, 0xFF000000),
+            circles = listOf(0xFF140A06, 0xFF140A06, 0xFF140A06),
             loops = listOf(0xFFFFB3D0, 0xFFFFBE96, 0xFFF5D98C, 0xFFFFB1A9, 0xFFE9C2F2),
             groupCards = listOf(0xFF3A2A06, 0xFF3D1E0C, 0xFF3D1A16, 0xFF0F3222),
             groupEdges = listOf(0xFFF5D98C, 0xFFFFBE96, 0xFFFFB1A9, 0xFF9FE3C2),
@@ -123,22 +127,23 @@ data class Palette(
             else -> Light
         }
 
+        /** The warm dark theme (FR-20): a first draft for the owner's markup. */
         val Dark = Palette(
-            background = 0xFF16120F,
-            surface = 0xFF221C18,
-            cellFill = 0xFF3A2E27,
-            ink = 0xFFF2EBE4,
-            muted = 0xFFC2B6AC,
-            accent = 0xFFFFB08A,
-            onAccent = 0xFF4A1A06,
-            chip = 0xFFF2EBE4,
-            onChip = 0xFF16120F,
-            selected = 0xFF7A3F22,
-            paperDots = 0x14FFFFFF,
-            circles = listOf(0xFF2A1F1A, 0xFF2E1E1C, 0xFF2C2418),
-            loops = listOf(0xFFFF8FB8, 0xFFFFA06B, 0xFFE8C25A, 0xFFFF8A80, 0xFFD9A0E8),
-            groupCards = listOf(0xFF4A3812, 0xFF4F2A14, 0xFF4F2420, 0xFF1C4232),
-            groupEdges = listOf(0xFFE8C25A, 0xFFFFA06B, 0xFFFF8A80, 0xFF7FD1A8),
+            background = 0xFF2B1A13,
+            surface = 0xFF3A251B,
+            cellFill = 0xFF402A1F,
+            ink = 0xFFFFE9DA,
+            muted = 0xFFE6C6B0,
+            accent = 0xFFFF9B6A,
+            onAccent = 0xFF3A1204,
+            chip = 0xFFFFE9DA,
+            onChip = 0xFF2B1A13,
+            selected = 0xFF7A3A1C,
+            paperDots = 0x1FFFD9BF,
+            circles = listOf(0xFF5A3020, 0xFF5C2A2A, 0xFF54401C),
+            loops = listOf(0xFFFF8FB8, 0xFFFFA06B, 0xFFF2C75C, 0xFFFF8A80, 0xFFDDA6EC),
+            groupCards = listOf(0xFF5A4415, 0xFF603218, 0xFF5E2B26, 0xFF1F4A38),
+            groupEdges = listOf(0xFFF2C75C, 0xFFFFA06B, 0xFFFF8A80, 0xFF7FD1A8),
         )
     }
 }

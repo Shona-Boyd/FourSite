@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * The player's accessibility choices (FR-19). They stay on the phone and are kept between visits.
+ * The player's accessibility and theme choices (FR-19, FR-20). They stay on the phone and are kept between visits.
  *
  * TalkBack and text size belong to the phone, not the app, so they aren't here: FourSite follows
  * them. [largeLetters] is null until the player chooses, and until then it follows the phone's text
@@ -20,6 +20,7 @@ data class Settings(
     val reduceMotion: Boolean = false,
     val hideTimer: Boolean = false,
     val vibration: Boolean = true,
+    val theme: ThemeChoice = ThemeChoice.SYSTEM,
 ) {
     /** Large letters as the player sees them: their choice, or the phone's text size if they haven't chosen. */
     fun largeLettersFor(fontScale: Float): Boolean = largeLetters ?: (fontScale >= LARGE_TEXT_SCALE)
@@ -27,6 +28,21 @@ data class Settings(
     companion object {
         /** From this text size up, the grid starts with large letters until the player says otherwise. */
         const val LARGE_TEXT_SCALE = 1.3f
+    }
+}
+
+/** Light or dark. Both are warm; the phone's own setting decides until the player picks one. */
+enum class ThemeChoice {
+    SYSTEM,
+    LIGHT,
+    DARK,
+    ;
+
+    /** Whether to draw the dark theme, given the phone's own light or dark setting. */
+    fun isDark(phoneIsDark: Boolean): Boolean = when (this) {
+        SYSTEM -> phoneIsDark
+        LIGHT -> false
+        DARK -> true
     }
 }
 
@@ -50,6 +66,7 @@ interface SettingsStore {
                 putBoolean(MOTION, next.reduceMotion)
                 putBoolean(TIMER, next.hideTimer)
                 putBoolean(VIBRATION, next.vibration)
+                putString(THEME, next.theme.name)
             }.apply()
         }
 
@@ -60,6 +77,7 @@ interface SettingsStore {
             reduceMotion = prefs.getBoolean(MOTION, false),
             hideTimer = prefs.getBoolean(TIMER, false),
             vibration = prefs.getBoolean(VIBRATION, true),
+            theme = ThemeChoice.entries.firstOrNull { it.name == prefs.getString(THEME, null) } ?: ThemeChoice.SYSTEM,
         )
 
         companion object {
@@ -70,6 +88,7 @@ interface SettingsStore {
             private const val MOTION = "reduce_motion"
             private const val TIMER = "hide_timer"
             private const val VIBRATION = "vibration"
+            private const val THEME = "theme"
         }
     }
 
