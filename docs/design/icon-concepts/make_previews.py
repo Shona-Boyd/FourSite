@@ -1,6 +1,8 @@
+"""Draws the icon idea previews. Run: python3 make_previews.py preview.png . (needs Pillow)."""
 import math, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-FONT='/home/claude/foursite/app/src/main/res/font/bricolage_grotesque.ttf'
+import pathlib
+FONT=str(pathlib.Path(__file__).resolve().parents[3]/'app/src/main/res/font/bricolage_grotesque.ttf')
 S=8  # pixels per icon unit; layer is 108 units
 N=108*S
 def font(size, weight=800):
