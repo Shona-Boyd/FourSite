@@ -171,9 +171,10 @@ class GameViewModel(
         val ids = puzzles.map { it.id }
         val entries = puzzles.mapIndexed { index, puzzle ->
             val record = progress.record(puzzle.id)
+            val best = record.bestScore
             val status = when {
                 !progress.isOpen(ids, index) -> PuzzleStatus.Locked
-                record.bestScore != null -> PuzzleStatus.Finished(record.bestScore)
+                best != null -> PuzzleStatus.Finished(best)
                 record.game != null -> PuzzleStatus.InProgress
                 else -> PuzzleStatus.New
             }
