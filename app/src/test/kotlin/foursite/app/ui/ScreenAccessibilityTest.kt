@@ -4,7 +4,12 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performSemanticsAction
+import com.google.android.apps.common.testing.accessibility.framework.AccessibilityCheckResultUtils.matchesChecks
+import com.google.android.apps.common.testing.accessibility.framework.checks.TouchTargetSizeCheck
+import com.google.android.apps.common.testing.accessibility.framework.integrations.espresso.AccessibilityValidator
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
@@ -16,6 +21,7 @@ import foursite.app.PuzzleLibrary
 import foursite.app.R
 import foursite.app.ScreenState
 import foursite.core.Phase
+import org.hamcrest.CoreMatchers.equalTo
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -46,7 +52,12 @@ class ScreenAccessibilityTest {
 
     @Before
     fun startPuzzle() {
-        rule.enableAccessibilityChecks()
+        // Google's size check can't tell grid letters apart, so our own check above does sizes.
+        rule.enableAccessibilityChecks(
+            AccessibilityValidator()
+                .setRunChecksFromRootView(true)
+                .setSuppressingResultMatcher(matchesChecks(equalTo<Any>(TouchTargetSizeCheck::class.java))),
+        )
         rule.waitForIdle()
         viewModel = ViewModelProvider(rule.activity)[GameViewModel::class.java]
         // The puzzle loads on a background thread and lands on the main thread. Robolectric only
@@ -78,6 +89,20 @@ class ScreenAccessibilityTest {
         check("find screen")
         rule.runOnIdle { viewModel.onToggleWordList() }
         check("find screen with the word list open")
+    }
+
+    @Test
+    fun gridPlaysWithTalkBackDoubleTaps() {
+        openFirstPuzzle()
+        val placement = playing().puzzle.placements.first()
+        val grid = playing().puzzle.grid
+        listOf(placement.start, placement.cells.last()).forEach { cell ->
+            val spoken = rule.activity.getString(R.string.grid_cell, grid[cell].toString(), cell.row + 1, cell.col + 1)
+            rule.onNode(hasContentDescription(spoken)).performSemanticsAction(SemanticsActions.OnClick)
+        }
+        rule.waitForIdle()
+        assertTrue("Picking the first and last letter didn't find ${placement.word}", placement.word in playing().game.found)
+        check("find screen after a word found with TalkBack")
     }
 
     @Test
@@ -137,6 +162,14 @@ class ScreenAccessibilityTest {
             .fetchSemanticsNodes()
         assertTrue("$screen has nothing to tap", tappable.isNotEmpty())
         tappable.forEach { node ->
+            // Letters in the 12 by 12 grid can't each be 48 dp on a phone. They meet WCAG 2.5.8's
+            // 24 by 24 minimum instead, checked below. Every other target still needs 48 (ADR 0013).
+            if (node.config.getOrNull(SemanticsProperties.CollectionItemInfo) != null) {
+                val density = node.layoutInfo.density.density
+                val side = minOf(node.boundsInRoot.width, node.boundsInRoot.height) / density
+                assertTrue("$screen: a grid letter is ${"%.0f".format(side)} dp, under 24", side >= MIN_GRID_DP)
+                return@forEach
+            }
             val words = node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() +
                 node.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text }
             assertTrue("$screen has something to tap that TalkBack can't name", words.any { it.isNotBlank() })
@@ -167,5 +200,8 @@ class ScreenAccessibilityTest {
 
         /** A hair under 48, so rounding from pixels to dp never fails a 48 dp target. */
         const val MIN_TARGET_DP = 47.5f
+
+        /** WCAG 2.5.8 target size, for the letters in the grid only. */
+        const val MIN_GRID_DP = 24f
     }
 }

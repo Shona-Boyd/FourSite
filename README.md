@@ -78,6 +78,7 @@ All game rules live in `core`, which has no Android code. The app and the puzzle
 | Price the word list and give points back for real words | [ADR 0010](docs/decisions/0010-word-list-and-points-back.md) |
 | Check AI-drafted puzzles for microaggressions as well as accuracy | [ADR 0011](docs/decisions/0011-check-ai-drafts-for-microaggressions.md) |
 | Stay on Kotlin 2.4 so the security scan can run | [ADR 0012](docs/decisions/0012-kotlin-2-4-for-codeql.md) |
+| Make grid letters playable with TalkBack, at 24 dp | [ADR 0013](docs/decisions/0013-grid-letters-with-talkback.md) |
 
 The product requirements are in the [PRD](docs/product/prd.md), and the work is broken into [user stories](docs/product/stories.md).
 

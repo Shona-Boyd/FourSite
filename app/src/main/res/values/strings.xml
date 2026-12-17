@@ -15,7 +15,12 @@
         <item quantity="other">points</item>
     </plurals>
     <string name="left_label">left</string>
-    <string name="grid_description">Letter grid, %1$d by %1$d. Drag across letters, or tap the first and last letter of a word.</string>
+    <string name="grid_description">Letter grid, %1$d by %1$d. Drag across letters, or pick the first and last letter of a word.</string>
+    <!-- One letter in the grid, for TalkBack (WP-16): the letter, then its row and column. -->
+    <string name="grid_cell">%1$s, row %2$d, column %3$d</string>
+    <string name="grid_cell_picked">picked</string>
+    <string name="grid_cell_found">in a found word</string>
+    <string name="grid_cell_action">pick this letter</string>
     <string name="feedback_found">Found %1$s</string>
     <string name="feedback_already_found">You already found that one.</string>
     <plurals name="feedback_extra_find">
