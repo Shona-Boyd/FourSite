@@ -1,6 +1,10 @@
 # Icon ideas (first drafts)
 
-Status: for the owner to pick from. The app still uses its current icon; nothing here is wired in.
+Status: not chosen. On Dec 18, 2026 the owner decided to keep the current icon (four tiles, one of them a lens). These drafts stay here only as a record; none of them is wired in.
+
+Why not: A's letters get too small at launcher size, C reads too close to an existing comic-book logo, and B's shapes only mean something to people who turn on Shapes on groups.
+
+The Play store icon is `app/src/main/ic_launcher-playstore.png`, a 512 x 512 export of the current icon.
 
 ![Three icon ideas shown at launcher size in round and rounded-square masks, on light and dark home screens](preview.png)
 
