@@ -22,5 +22,5 @@
         android:strokeColor="@color/ic_launcher_tile"
         android:strokeWidth="4"
         android:strokeLineCap="round"
-        android:pathData="M74,73L79,78" />
+        android:pathData="M74,73L76.4,75.4" />
 </vector>
