@@ -4,7 +4,7 @@ Status: not chosen. On Dec 18, 2026 the owner decided to keep the current icon (
 
 Why not: A's letters get too small at launcher size, C reads too close to an existing comic-book logo, and B's shapes only mean something to people who turn on Shapes on groups.
 
-The Play store icon is `app/src/main/ic_launcher-playstore.png`, a 512 x 512 export of the current icon.
+A 512 x 512 store export of the current icon was made for Google Play. After the owner decided not to release, it moved to her private puzzle repo with the other release files.
 
 ![Three icon ideas shown at launcher size in round and rounded-square masks, on light and dark home screens](preview.png)
 

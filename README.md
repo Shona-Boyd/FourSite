@@ -140,9 +140,9 @@ Prerequisites: JDK 21 or later and the Android SDK (Android Studio installs it).
 - **Week 2 (done):** playable find phase on a phone, with its own light and dark theme
 - **Week 3 (done):** the warmer look, the sort phase, sort hints, and the results screen with icon share text are in the app
 - **Week 3 (done):** saved progress, playing the pack in order, TalkBack on the grid, Send feedback
-- **Week 3 (next):** the owner's design pass on the pack screen, warm dark mode, icon
-- **Week 4:** store listing and a Google Play closed test
-- **After launch:** more puzzle packs, then a daily puzzle
+- **Week 3 (done):** warm dark mode with a Theme choice, and the owner's own icon
+- **Week 4 (dropped):** store listing and a Google Play closed test. On December 18, 2026 the owner decided not to release; see the [build log](docs/build-log.md).
+- **Next:** the owner keeps adding her own puzzles to the private pack
 
 ## License
 

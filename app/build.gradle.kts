@@ -20,33 +20,9 @@ android {
         versionName = "0.3.0"
     }
 
-    // The release build is signed with the owner's upload key, read from four environment values
-    // that a GitHub Actions run fills from repository secrets. No key or password lives in the
-    // repo. Without them, a release build is made unsigned, so every other build works as before.
-    // The steps to make the key and add the secrets are in docs/release/signing.md.
-    val keystoreFile = providers.environmentVariable("FOURSITE_KEYSTORE_FILE").orNull
-    val keystorePassword = providers.environmentVariable("FOURSITE_KEYSTORE_PASSWORD").orNull
-    val uploadKeyAlias = providers.environmentVariable("FOURSITE_KEY_ALIAS").orNull
-    val uploadKeyPassword = providers.environmentVariable("FOURSITE_KEY_PASSWORD").orNull
-    val canSign = listOf(keystoreFile, keystorePassword, uploadKeyAlias, uploadKeyPassword).all { !it.isNullOrBlank() }
-
-    signingConfigs {
-        if (canSign) {
-            create("upload") {
-                storeFile = file(keystoreFile!!)
-                storePassword = keystorePassword
-                keyAlias = uploadKeyAlias
-                keyPassword = uploadKeyPassword
-            }
-        }
-    }
-
     buildTypes {
         release {
             isMinifyEnabled = false
-            if (canSign) {
-                signingConfig = signingConfigs.getByName("upload")
-            }
         }
     }
 
