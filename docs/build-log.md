@@ -99,3 +99,42 @@ Overnight the assistant built, one item at a time, and merged each only after th
 Held for her: dark mode, the icon, the store listing, the privacy page wording, and anything that makes a signing key or a release.
 
 Later that night she asked for a menu that holds feedback and accessibility options, and for all of them to go in. The menu now opens Send feedback and an Accessibility page with six switches: larger letters, high contrast, shapes on groups, reduce motion, hide the timer, and vibration. TalkBack and text size stay with the phone's own settings, and the app follows them. The page is a first draft of the design for her markup.
+
+## December 17, 2026: the build list closes
+
+**Where it ended:** every item on the build list is done and every check passed. The release drafts (store listing, privacy page, signing steps) wait on her. That evening a Play Store app with a similar name turned up.
+
+### From the night before
+
+The overnight entry above covers what was already in place by the morning: Kotlin 2.4 with the security scan running again, the menu with Send feedback and an Accessibility page with six options, saved progress and the pack screen, and the grid playable with TalkBack. An empty feedback form sits in her Google account. Until it has its questions, the Send feedback address stays blank, and tapping Send feedback shows a short message instead of opening the form.
+
+### Protecting the main branch
+
+She added a branch ruleset to the default branch that blocks deleting it and blocks force pushes, so main can only move forward. The assistant kept merging only after checks passed.
+
+### Library updates
+
+Dependabot opened two updates, and she said to handle both. The JUnit update merged as it was. The Compose update needed a newer Android version to build against, so she said to try Android 37; with that, the build and the security scan passed and it merged. The app still targets Android 16.
+
+### Finishing the build list
+
+- **Navigation bar fix:** every screen now stays clear of the phone's button bar, with or without larger letters, and a test checks the pack, find, sort and results screens.
+- **Warm dark mode:** dark brown with cream text in place of plain black, plus a Theme choice on the Accessibility page: match my phone, light or dark. A first draft for her to judge on her phone.
+- **README clip:** made from her own screen recording, showing only the sample puzzle, with alt text that describes it.
+- **Release drafts:** a store listing, a privacy page draft and step-by-step signing instructions. The assistant made no signing key and sent nothing to Google Play; both stayed hers.
+
+### The icon
+
+The assistant drafted three icons: the name looped on a grid, four colored stickers with shapes, and a circled four. She turned down all three and kept the placeholder icon she already had. In her words: "The first one is the most logical. but hate that the letters being small. The four with a circle reminds me of the Fantastic 4 logo. and the shapes only make sense if someone uses that accessibiity feature. Why can't we keep the current place holder logo. I actually really like that"
+
+Her icon passed Android's checks as it was: it has no text to shrink and already had a layer for themed icons. The assistant added the 512 pixel store version. One catch came up: the tip of the magnifying glass handle sat past the safe zone, so round icons trimmed it. She chose to shorten the handle, and nothing else changed.
+
+### A name close to hers
+
+That evening she found a Play Store app named FourSight, from another developer, that sorts given words into four groups. FourSite has players find the words in a grid first, but the names are close. She asked for the official US trademark search. It found no live trademark for FourSite or FourSight covering games or apps, and nothing filed by that developer. That search covers federal filings only, not rights from use alone.
+
+## December 18, 2026: not releasing
+
+She decided not to release FourSite on Google Play. In her words: "Strategically it doesn't make sense. I have always been honest that I am building it for myself to challenge myself. I did the hard part but I think just because you put effort into building something doesnt mean you cant decide not to GA it."
+
+The repo stays public to show her process. She keeps adding her own puzzles to the private pack, using the guide in that repo, and plays them from test builds on her phone. The release drafts stay in the repo for now, as part of the record, until she decides what to keep.

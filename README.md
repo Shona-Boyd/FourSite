@@ -5,7 +5,7 @@ FourSite is an Android puzzle game where 16 words hide in a letter grid, and the
 [![CI](https://github.com/Shona-Boyd/foursite/actions/workflows/ci.yml/badge.svg)](https://github.com/Shona-Boyd/foursite/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/code-MIT-blue)
 
-> **Status:** Week 3 of 4. All 30 puzzles play in order from the pack screen, progress is saved, the grid plays with TalkBack, testers can send feedback from the app, and an Accessibility page has six options. The look of the pack screen, dark mode, the icon, and the store listing are next. See the [release plan](docs/product/prd.md#release-plan).
+> **Status:** Built, and not going to Google Play. On December 18, 2026 the owner decided not to release FourSite publicly; this repo stays up as a record of how it was built. All 30 puzzles play in order from the pack screen, progress is saved, the grid plays with TalkBack, and an Accessibility page has six options. See the [build log](docs/build-log.md).
 
 <img src="docs/media/gameplay.gif" width="300" alt="A 16-second clip of FourSite on a phone, playing the sample puzzle Under lock and key. The player finds the last hidden word in a letter grid with the word list open, then moves to the sort phase, taps four words, checks the group, and solves two of the four groups.">
 
@@ -37,7 +37,7 @@ A puzzle is hard in a good way when:
 
 The puzzle tool checks the rules code can check, and a human playtest checks the rest. See [content rules](docs/product/prd.md#puzzle-content-rules) and [how to write a puzzle](content/README.md).
 
-The shipped puzzles live in a separate private repo, because every puzzle file holds its answers. This repo has one sample puzzle so the tools and tests run for anyone. See [ADR 0007](docs/decisions/0007-private-puzzle-pack.md).
+The shipped puzzles live in a separate private repo, because every puzzle file holds its answers. This repo has one sample puzzle so the tools and tests run for anyone. See [ADR 0007](docs/decisions/0007-private-puzzle-pack.md). The owner's guide to adding puzzles, [ADDING-PUZZLES.md](https://github.com/Shona-Boyd/foursite-puzzles/blob/main/ADDING-PUZZLES.md), lives in that private repo, so only she can open it.
 
 ## Architecture
 
